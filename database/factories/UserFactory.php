@@ -30,7 +30,7 @@ class UserFactory extends Factory
             'registration_date' => now(),
             'last_login' => now(),
             'status' => 'active',
-            'profile_image' => $this->faker->imageUrl(),
+            'profile_image' => "https://dummyimage.com/420x420/eee/aa",
             'is_active' => true,
             'activation_token' => Str::random(60),
             'email_verified_at' => now(),
