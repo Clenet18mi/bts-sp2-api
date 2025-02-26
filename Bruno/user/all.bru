@@ -1,0 +1,15 @@
+meta {
+  name: all
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{complete-url}}/user/all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

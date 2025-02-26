@@ -1,0 +1,15 @@
+meta {
+  name: car Part
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{complete-url}}/vehicles/parts
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

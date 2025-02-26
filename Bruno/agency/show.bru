@@ -1,0 +1,15 @@
+meta {
+  name: show
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{complete-url}}/agencies/5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

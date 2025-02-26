@@ -1,0 +1,21 @@
+meta {
+  name: client
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{complete-url}}/login
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  email: client99@seven.fr
+  password: 12345678
+}
+
+script:post-response {
+  bru.setEnvVar('token', res.body.data.token);
+  
+}

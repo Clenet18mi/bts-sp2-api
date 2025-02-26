@@ -1,0 +1,15 @@
+meta {
+  name: cancel
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{complete-url}}/bookings/cancel
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
