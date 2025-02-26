@@ -53,7 +53,7 @@ class UserSeeder extends Seeder
             'borrow_vinyls', 'rate_vinyls'
         ]);
 
-        $numUsers = rand(1, 5);
+        $numUsers = rand(10, 15);
 
         $roles = ['gestionnaire', 'personnel', 'utilisateur'];
 

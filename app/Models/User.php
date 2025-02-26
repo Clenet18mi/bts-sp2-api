@@ -12,7 +12,6 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable, HasRoles;
 
-    // The attributes that are mass assignable.
     protected $fillable = [
         'username',
         'email',
@@ -32,25 +31,15 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    // The attributes that should be hidden for arrays.
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    // The attributes that should be cast to native types.
     protected $casts = [
         'email_verified_at' => 'datetime',
         'birth_date' => 'date',
         'registration_date' => 'datetime',
         'last_login' => 'datetime',
     ];
-
-    // If you need any custom attributes or methods, you can add them here.
-
-    // Example: Mutator for password attribute to hash it before saving
-    public function setPasswordAttribute($value)
-    {
-        $this->attributes['password'] = bcrypt($value);
-    }
 }

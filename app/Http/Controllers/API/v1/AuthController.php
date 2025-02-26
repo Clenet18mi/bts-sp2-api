@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\API\v1;
 
-use App\Http\Controllers\API\v2\BaseController as BaseController;
+use App\Http\Controllers\API\v1\BaseController as BaseController;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -49,28 +49,43 @@ class AuthController extends BaseController
     public function login(Request $request): JsonResponse
     {
         try {
+            // Validate the request data
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'password' => 'required',
+            ]);
+
+            // Check if validation fails
+            if ($validator->fails()) {
+                return $this->sendError('Validation Error', $validator->errors(), 422);
+            }
+
+            // Attempt to authenticate the user
             if (Auth::attempt(['email' => $request->email, 'password' => $request->password])) {
                 $user = Auth::user();
 
+                // Check if the user account is active
                 if ($user['active'] == 1) {
                     // Update the last_connexion field
                     $user->last_connexion = now();
                     $user->save();
 
+                    // Generate a new token for the user
                     $success['token'] = $user->createToken('MyApp')->plainTextToken;
                     $success['firstname'] = $user->firstname;
                     $success['lastname'] = $user->lastname;
 
-                    return $this->sendResponse($success);
+                    return $this->sendResponse($success, 'Login successful.');
                 } else {
-                    return $this->sendError('Inactive account.');
+                    return $this->sendError('Inactive account.', [], 403);
                 }
             } else {
-                return $this->sendError('Attempt fail');
+                return $this->sendError('Invalid credentials.', [], 401);
             }
         } catch (\Exception $e) {
+            // Log the error and return a generic error message
             Log::error('Login failed: ' . $e->getMessage());
-            return $this->sendError('Internal Server Error');
+            return $this->sendError('Internal Server Error', [], 500);
         }
     }
 }

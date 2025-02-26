@@ -16,7 +16,7 @@ class UserFactory extends Factory
         return [
             'username' => $this->faker->userName,
             'email' => $this->faker->unique()->safeEmail,
-            'password' => bcrypt('password123'),
+            'password' => bcrypt('12345678'),
             'last_name' => $this->faker->lastName,
             'first_name' => $this->faker->firstName,
             'phone' => $this->faker->phoneNumber,
