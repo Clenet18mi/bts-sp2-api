@@ -22,6 +22,7 @@ return new class extends Migration
             $table->json('address')->nullable();
             $table->date('birth_date')->nullable();
             $table->date('registration_date')->nullable();
+            $table->date('last_connexion')->nullable();
             $table->timestamp('last_login')->nullable();
             $table->string('status')->default('active');
             $table->string('profile_image')->nullable();

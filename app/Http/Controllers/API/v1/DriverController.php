@@ -64,8 +64,8 @@ class DriverController extends BaseController
             }
 
             $validator = Validator::make($data, [
-                'firstname' => 'sometimes|string|max:255',
-                'lastname' => 'sometimes|string|max:255',
+                'first_name' => 'sometimes|string|max:255',
+                'last_name' => 'sometimes|string|max:255',
                 'role_in_organization' => 'sometimes|string|max:255',
                 'business_email' => 'sometimes|email|max:255',
                 'mobile_number' => 'sometimes|string|max:20',
@@ -89,8 +89,8 @@ class DriverController extends BaseController
     {
         if (Auth::user()->can('drivers-create')) {
             $validator = Validator::make($request->all(), [
-                'firstname' => 'required|string',
-                'lastname' => 'required|string',
+                'first_name' => 'required|string',
+                'last_name' => 'required|string',
                 'business_email' => 'required|email',
                 'mobile_number' => 'required|string',
                 'license_number' => 'required|string',
@@ -111,8 +111,8 @@ class DriverController extends BaseController
             }
 
             $driver = Driver::create($request->only([
-                'firstname',
-                'lastname',
+                'first_name',
+                'last_name',
                 'role_in_organization',
                 'business_email',
                 'mobile_number',

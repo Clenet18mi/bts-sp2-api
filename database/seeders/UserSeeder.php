@@ -3,9 +3,9 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role; // Import Spatie's Role model
-use Spatie\Permission\Models\Permission; // Import Spatie's Permission model
-use App\Models\User; // Import the User model
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+use App\Models\User;
 use Faker\Factory as Faker;
 use Illuminate\Support\Str;
 
@@ -60,9 +60,11 @@ class UserSeeder extends Seeder
         for ($i = 0; $i < $numUsers; $i++) {
             $randomRole = $roles[array_rand($roles)];
 
+            $email = $randomRole . ($i + 1) . '@test.com';
+
             User::factory()
                 ->withRole($randomRole)
-                ->create();
+                ->create(['email' => $email]);
         }
     }
 }

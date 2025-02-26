@@ -34,8 +34,8 @@ class AuthController extends BaseController
         $input['password'] = bcrypt($input['password']);
         $user = User::create($input);
         $success['token'] = $user->createToken('MyApp')->plainTextToken;
-        $success['firstname'] = $user->firstname;
-        $success['lastname'] = $user->lastname;
+        $success['first_name'] = $user->first_name;
+        $success['last_name'] = $user->last_name;
 
         return $this->sendResponse($success);
     }
@@ -65,15 +65,15 @@ class AuthController extends BaseController
                 $user = Auth::user();
 
                 // Check if the user account is active
-                if ($user['active'] == 1) {
+                if ($user->is_active == 1) {
                     // Update the last_connexion field
                     $user->last_connexion = now();
                     $user->save();
 
                     // Generate a new token for the user
                     $success['token'] = $user->createToken('MyApp')->plainTextToken;
-                    $success['firstname'] = $user->firstname;
-                    $success['lastname'] = $user->lastname;
+                    $success['first_name'] = $user->first_name;
+                    $success['last_name'] = $user->last_name;
 
                     return $this->sendResponse($success, 'Login successful.');
                 } else {
@@ -85,7 +85,7 @@ class AuthController extends BaseController
         } catch (\Exception $e) {
             // Log the error and return a generic error message
             Log::error('Login failed: ' . $e->getMessage());
-            return $this->sendError('Internal Server Error', [], 500);
+            return $this->sendError('Internal Server Error' . $e->getMessage(), [], 500);
         }
     }
 }
