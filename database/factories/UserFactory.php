@@ -2,46 +2,47 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
+use Faker\Generator as Faker;
 use Illuminate\Support\Str;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
- */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+    protected $model = User::class;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
-    public function definition(): array
+    public function definition()
     {
         return [
-            'firstname' => fake()->firstname(),
-            'lastname' => fake()->lastname(),
-            'email' => fake()->unique()->safeEmail(),
+            'username' => $this->faker->userName,
+            'email' => $this->faker->unique()->safeEmail,
+            'password' => bcrypt('password123'),
+            'last_name' => $this->faker->lastName,
+            'first_name' => $this->faker->firstName,
+            'phone' => $this->faker->phoneNumber,
+            'address' => json_encode([
+                'street' => $this->faker->streetAddress,
+                'city' => $this->faker->city,
+                'state' => $this->faker->state,
+                'postal_code' => $this->faker->postcode,
+            ]),
+            'birth_date' => $this->faker->date(),
+            'registration_date' => now(),
+            'last_login' => now(),
+            'status' => 'active',
+            'profile_image' => $this->faker->imageUrl(),
+            'is_active' => true,
+            'activation_token' => Str::random(60),
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('12345678'),
-            'active' => true,
             'remember_token' => Str::random(10),
-            'last_connexion' => now(),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    // Add withRole method to assign roles after user creation
+    public function withRole($role)
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
+        return $this->afterCreating(function (User $user) use ($role) {
+            $user->assignRole($role); // Assign the random role to the user
+        });
     }
 }
