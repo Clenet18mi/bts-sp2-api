@@ -13,6 +13,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             UserSeeder::class,
+            ArtistSeeder::class,
+            GenreSeeder::class,
+            VinylSeeder::class,
+            VinylGenresSeeder::class
         ]);
     }
 }

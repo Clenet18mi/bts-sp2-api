@@ -76,9 +76,12 @@ class UserSeeder extends Seeder
     private function createUsersWithRoles()
     {
         $roleDistribution = [
-            'gestionnaire' => 5,
-            'personnel' => 15,
-            'utilisateur' => 500,
+            'gestionnaire' => 1,
+            //'gestionnaire' => 5,
+            'personnel' => 1,
+            //'personnel' => 15,
+            'utilisateur' => 1,
+            //'utilisateur' => 500,
         ];
 
         foreach ($roleDistribution as $role => $count) {
