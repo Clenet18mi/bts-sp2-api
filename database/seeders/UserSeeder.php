@@ -1,13 +1,12 @@
 <?php
-
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use App\Models\User;
-use Faker\Factory as Faker;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class UserSeeder extends Seeder
 {
@@ -18,9 +17,16 @@ class UserSeeder extends Seeder
      */
     public function run()
     {
-        $faker = Faker::create();
+        // Temporarily disable foreign key constraints for faster seeding
+        Schema::disableForeignKeyConstraints();
 
-        // Create permissions
+        // Clear existing data to prevent conflicts
+        DB::table('model_has_roles')->truncate();
+        DB::table('role_has_permissions')->truncate();
+        Permission::query()->delete();
+        Role::query()->delete();
+        User::query()->delete();
+
         $permissions = [
             'manage_users',
             'manage_vinyls',
@@ -32,39 +38,63 @@ class UserSeeder extends Seeder
             'rate_vinyls'
         ];
 
-        foreach ($permissions as $permission) {
-            Permission::create(['name' => $permission]);
+        $permissionRecords = collect($permissions)->map(function ($permission) {
+            return ['name' => $permission, 'guard_name' => 'web', 'created_at' => now(), 'updated_at' => now()];
+        })->toArray();
+
+        Permission::insert($permissionRecords);
+
+        // Create roles with permissions
+        $roles = [
+            'gestionnaire' => [
+                'manage_users', 'manage_vinyls', 'manage_loans',
+                'view_reports', 'moderate_content', 'configure_system'
+            ],
+            'personnel' => [
+                'manage_vinyls', 'manage_loans', 'view_reports'
+            ],
+            'utilisateur' => [
+                'borrow_vinyls', 'rate_vinyls'
+            ]
+        ];
+
+        foreach ($roles as $roleName => $rolePermissions) {
+            $role = Role::create(['name' => $roleName, 'guard_name' => 'web']);
+            $role->givePermissionTo($rolePermissions);
         }
 
-        $gestionnaire = Role::create(['name' => 'gestionnaire']);
-        $personnel = Role::create(['name' => 'personnel']);
-        $utilisateur = Role::create(['name' => 'utilisateur']);
+        // Create users with role-specific counts
+        $this->createUsersWithRoles();
 
-        $gestionnaire->givePermissionTo([
-            'manage_users', 'manage_vinyls', 'manage_loans',
-            'view_reports', 'moderate_content', 'configure_system'
-        ]);
+        // Re-enable foreign key constraints
+        Schema::enableForeignKeyConstraints();
+    }
 
-        $personnel->givePermissionTo([
-            'manage_vinyls', 'manage_loans', 'view_reports'
-        ]);
+    /**
+     * Create users with specific roles and proper email format.
+     */
+    private function createUsersWithRoles()
+    {
+        $roleDistribution = [
+            'gestionnaire' => 5,
+            'personnel' => 15,
+            'utilisateur' => 500,
+        ];
 
-        $utilisateur->givePermissionTo([
-            'borrow_vinyls', 'rate_vinyls'
-        ]);
+        foreach ($roleDistribution as $role => $count) {
+            // Process in chunks of 20 for better memory management
+            $chunks = ceil($count / 20);
 
-        $numUsers = rand(10, 15);
+            for ($i = 0; $i < $chunks; $i++) {
+                $batchSize = min(20, $count - ($i * 20));
 
-        $roles = ['gestionnaire', 'personnel', 'utilisateur'];
+                if ($batchSize <= 0) continue;
 
-        for ($i = 0; $i < $numUsers; $i++) {
-            $randomRole = $roles[array_rand($roles)];
-
-            $email = $randomRole . ($i + 1) . '@test.com';
-
-            User::factory()
-                ->withRole($randomRole)
-                ->create(['email' => $email]);
+                User::factory()
+                    ->count($batchSize)
+                    ->withRole($role)
+                    ->create();
+            }
         }
     }
 }

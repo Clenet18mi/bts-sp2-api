@@ -1,5 +1,4 @@
 <?php
-
 namespace Database\Factories;
 
 use App\Models\User;
@@ -10,17 +9,19 @@ class UserFactory extends Factory
 {
     protected $model = User::class;
 
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
     public function definition()
     {
-        // Generate a unique number for the email
-        static $number = 1;
-
         return [
-            'username' => $this->faker->userName,
-            'email' => 'user' . $number++ . '@test.com', // Static email format
+            'username' => $this->faker->unique()->userName,
+            'email' => null, // Will be set based on role in the withRole method
             'password' => bcrypt('12345678'),
-            'last_name' => $this->faker->last_name,
-            'first_name' => $this->faker->first_name,
+            'last_name' => $this->faker->lastName,
+            'first_name' => $this->faker->firstName,
             'phone' => $this->faker->phoneNumber,
             'address' => json_encode([
                 'street' => $this->faker->streetAddress,
@@ -28,23 +29,79 @@ class UserFactory extends Factory
                 'state' => $this->faker->state,
                 'postal_code' => $this->faker->postcode,
             ]),
-            'birth_date' => $this->faker->date(),
-            'registration_date' => now(),
-            'last_login' => now(),
-            'status' => 'active',
+            'birth_date' => $this->faker->date('Y-m-d', '-18 years'),
+            'registration_date' => $this->faker->dateTimeBetween('-1 year', 'now'),
+            'last_login' => $this->faker->dateTimeBetween('-1 month', 'now'),
+            'status' => $this->faker->randomElement(['active', 'inactive', 'pending']),
             'profile_image' => "https://dummyimage.com/420x420/eee/aa",
-            'is_active' => true,
+            'is_active' => $this->faker->boolean(80), // 80% will be active
             'activation_token' => Str::random(60),
             'email_verified_at' => now(),
             'remember_token' => Str::random(10),
         ];
     }
 
-    // Add withRole method to assign roles after user creation
+    /**
+     * Assign a role to the user after creation and set role-specific email.
+     *
+     * @param string $role
+     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     */
     public function withRole($role)
     {
-        return $this->afterCreating(function (User $user) use ($role) {
-            $user->assignRole($role); // Assign the role to the user
+        static $roleCounts = [
+            'gestionnaire' => 0,
+            'personnel' => 0,
+            'utilisateur' => 0,
+        ];
+
+        return $this->state(function (array $attributes) use ($role, &$roleCounts) {
+            $roleCounts[$role]++;
+            return [
+                'email' => $role . $roleCounts[$role] . '@example.com',
+            ];
+        })->afterCreating(function (User $user) use ($role) {
+            $user->assignRole($role);
         });
+    }
+
+    /**
+     * Define a state for gestionnaire users.
+     *
+     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     */
+    public function gestionnaire()
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'status' => 'active',
+                'is_active' => true,
+            ];
+        })->withRole('gestionnaire');
+    }
+
+    /**
+     * Define a state for personnel users.
+     *
+     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     */
+    public function personnel()
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'status' => 'active',
+                'is_active' => true,
+            ];
+        })->withRole('personnel');
+    }
+
+    /**
+     * Define a state for standard users.
+     *
+     * @return \Illuminate\Database\Eloquent\Factories\Factory
+     */
+    public function utilisateur()
+    {
+        return $this->withRole('utilisateur');
     }
 }
