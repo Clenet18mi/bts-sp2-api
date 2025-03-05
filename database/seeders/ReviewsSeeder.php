@@ -14,38 +14,23 @@ class ReviewsSeeder extends Seeder
         DB::table('reviews')->truncate();
 
         // Get existing vinyls and users
-        $vinyls = DB::table('vinyls')->pluck('id');
-        $users = DB::table('users')->pluck('id');
+        $vinyls = DB::table('vinyls')->pluck('id')->toArray();
+        $users = DB::table('users')->pluck('id')->toArray();
 
-        $reviews = [
-            [
-                'vinyl_id' => $vinyls->random(),
-                'user_id' => $users->random(),
-                'rating' => 5,
-                'content' => 'Amazing vinyl! The sound quality is incredible.',
-                'is_approved' => true,
+        $reviews = [];
+        $reviewsCount = round(count($vinyls)*3);
+
+        for ($i = 0; $i < $reviewsCount; $i++) {
+            $reviews[] = [
+                'vinyl_id' => $vinyls[array_rand($vinyls)],
+                'user_id' => $users[array_rand($users)],
+                'rating' => $i === 0 ? 5 : ($i === 1 ? 4 : 3),
+                'content' => $i === 0 ? 'Vinyle incroyable ! La qualité sonore est incroyable.' : ($i === 1 ? 'Super album, un peu de bruit de surface.' : 'Vinyle correct, pourrait être meilleur.'),
+                'is_approved' => $i !== 2,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
-            ],
-            [
-                'vinyl_id' => $vinyls->random(),
-                'user_id' => $users->random(),
-                'rating' => 4,
-                'content' => 'Great album, minor surface noise.',
-                'is_approved' => true,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ],
-            [
-                'vinyl_id' => $vinyls->random(),
-                'user_id' => $users->random(),
-                'rating' => 3,
-                'content' => 'Decent vinyl, could be better.',
-                'is_approved' => false,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ]
-        ];
+            ];
+        }
 
         DB::table('reviews')->insert($reviews);
     }

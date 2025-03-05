@@ -58,8 +58,9 @@ class VinylCopiesSeeder extends Seeder
         ];
 
         $vinylCopies = [];
+        $copiesCount = 15000;
 
-        for ($i = 0; $i < 50; $i++) {
+        for ($i = 0; $i < $copiesCount; $i++) {
             $acquisitionDate = $faker->optional()->dateTimeBetween('-5 years', 'now');
             $lastInventoryDate = $acquisitionDate ? $faker->optional()->dateTimeBetween($acquisitionDate, 'now') : null;
 

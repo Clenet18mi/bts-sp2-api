@@ -26,7 +26,7 @@ class UserFactory extends Factory
             'address' => json_encode([
                 'street' => $this->faker->streetAddress,
                 'city' => $this->faker->city,
-                'state' => $this->faker->state,
+                'state' => $this->faker->citySuffix,
                 'postal_code' => $this->faker->postcode,
             ]),
             'birth_date' => $this->faker->date('Y-m-d', '-18 years'),

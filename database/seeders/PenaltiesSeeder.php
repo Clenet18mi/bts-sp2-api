@@ -10,24 +10,27 @@ class PenaltiesSeeder extends Seeder
 {
     public function run(): void
     {
-        $loans = DB::table('loans')->pluck('id');
-        $users = DB::table('users')->pluck('id');
+        $loanIds = DB::table('loans')->pluck('id')->toArray();
+        $userIds = DB::table('users')->pluck('id')->toArray();
 
-        $penalties = [
-            [
-                'user_id' => $users->random(),
-                'loan_id' => $loans->random(),
+        $penalties = [];
+        $penaltiesCount = round(count($loanIds)*0.4);
+
+        for ($i = 0; $i < $penaltiesCount; $i++) {
+            $penalties[] = [
+                'user_id' => $userIds[array_rand($userIds)],
+                'loan_id' => $loanIds[array_rand($loanIds)],
                 'type' => 'late_return',
                 'amount' => 10.50,
                 'reason' => 'Vinyl returned after due date',
                 'issue_date' => Carbon::now(),
                 'due_date' => Carbon::now()->addDays(7),
                 'status' => 'pending',
-                'issued_by_user_id' => $users->random(),
+                'issued_by_user_id' => $userIds[array_rand($userIds)],
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
-            ]
-        ];
+            ];
+        }
 
         DB::table('penalties')->insert($penalties);
     }

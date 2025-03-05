@@ -14,7 +14,6 @@ class VinylPublishersSeeder extends Seeder
      */
     public function run(): void
     {
-        // Ensure we have vinyls and publishers to reference
         $vinylIds = DB::table('vinyls')->pluck('id');
         $publisherIds = DB::table('publishers')->pluck('id');
 

@@ -13,7 +13,6 @@ class VinylTagsSeeder extends Seeder
      */
     public function run(): void
     {
-        // Ensure we have vinyls and tags to reference
         $vinylIds = DB::table('vinyls')->pluck('id');
         $tagIds = DB::table('tags')->pluck('id');
 
@@ -32,16 +31,12 @@ class VinylTagsSeeder extends Seeder
         $vinylTags = [];
         $uniqueTagAssociations = [];
 
-        // Generate tag associations
         foreach ($vinylIds as $vinylId) {
-            // Randomly decide how many tags to associate with each vinyl (0-5)
             $tagCount = $faker->numberBetween(0, 5);
 
-            // Randomly select unique tags
             $selectedTags = $faker->randomElements($tagIds, $tagCount);
 
             foreach ($selectedTags as $tagId) {
-                // Ensure unique combinations
                 $key = $vinylId . '-' . $tagId;
                 if (!isset($uniqueTagAssociations[$key])) {
                     $vinylTags[] = [

@@ -10,40 +10,23 @@ class PlaylistsSeeder extends Seeder
 {
     public function run(): void
     {
-        $users = DB::table('users')->pluck('id');
+        $userIds = DB::table('users')->pluck('id')->toArray();
 
-        $playlists = [
-            [
-                'user_id' => $users->random(),
-                'name' => 'Classic Rock Favorites',
-                'description' => 'A collection of timeless rock hits',
-                'is_public' => true,
-                'sort_order' => 1,
-                'is_favorite' => true,
+        $playlists = [];
+        $playlistsCount = round(count($userIds)*0.7);
+
+        for ($i = 0; $i < $playlistsCount; $i++) {
+            $playlists[] = [
+                'user_id' => $userIds[array_rand($userIds)],
+                'name' => $i === 0 ? 'Classic Rock Favorites' : ($i === 1 ? 'Jazz Night' : 'Indie Discoveries'),
+                'description' => $i === 0 ? 'A collection of timeless rock hits' : ($i === 1 ? 'Smooth jazz for relaxing evenings' : 'Emerging indie artists and hidden gems'),
+                'is_public' => $i % 2 === 0,
+                'sort_order' => $i + 1,
+                'is_favorite' => $i === 0,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
-            ],
-            [
-                'user_id' => $users->random(),
-                'name' => 'Jazz Night',
-                'description' => 'Smooth jazz for relaxing evenings',
-                'is_public' => false,
-                'sort_order' => 2,
-                'is_favorite' => false,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ],
-            [
-                'user_id' => $users->random(),
-                'name' => 'Indie Discoveries',
-                'description' => 'Emerging indie artists and hidden gems',
-                'is_public' => true,
-                'sort_order' => 3,
-                'is_favorite' => false,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ]
-        ];
+            ];
+        }
 
         DB::table('playlists')->insert($playlists);
     }

@@ -10,22 +10,24 @@ class LoanExtensionsSeeder extends Seeder
 {
     public function run(): void
     {
-        // Get existing loans
-        $loans = DB::table('loans')->pluck('id');
-        $users = DB::table('users')->pluck('id');
+        $loanIds = DB::table('loans')->pluck('id')->toArray();
+        $userIds = DB::table('users')->pluck('id')->toArray();
 
-        $extensions = [
-            [
-                'loan_id' => $loans->random(),
+        $loanCount = round(count($loanIds)*0.2);
+
+        $extensions = [];
+        for ($i = 0; $i < $loanCount; $i++) {
+            $extensions[] = [
+                'loan_id' => $loanIds[array_rand($loanIds)],
                 'original_due_date' => Carbon::now()->subWeeks(2),
                 'new_due_date' => Carbon::now()->addWeek(),
                 'reason' => 'Borrower requested additional time',
-                'approved_by_user_id' => $users->random(),
+                'approved_by_user_id' => $userIds[array_rand($userIds)],
                 'approved_at' => Carbon::now(),
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
-            ]
-        ];
+            ];
+        }
 
         DB::table('loan_extensions')->insert($extensions);
     }

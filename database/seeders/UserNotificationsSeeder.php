@@ -10,40 +10,29 @@ class UserNotificationsSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clear existing data
         DB::table('user_notifications')->truncate();
 
-        // Get existing users
-        $users = DB::table('users')->pluck('id');
+        $userIds = DB::table('users')->pluck('id')->toArray();
 
-        $notifications = [
-            [
-                'user_id' => $users->random(),
-                'type' => 'loan_reminder',
+        $notifications = [];
+        $notificationsCount = round(count($userIds)*3);
+
+        for ($i = 0; $i < $notificationsCount; $i++) {
+            $notifications[] = [
+                'user_id' => $userIds[array_rand($userIds)],
+                'type' => $i === 0 ? 'rappel_emprunt' : 'réservation_disponible',
                 'content' => json_encode([
-                    'message' => 'Your vinyl is due soon',
-                    'vinyl_name' => 'Greatest Hits Album',
-                    'due_date' => Carbon::now()->addDays(3)->toDateString()
+                    'message' => $i === 0 ? 'Votre vinyle est bientôt dû' : 'Votre vinyle réservé est maintenant disponible',
+                    'vinyl_name' => $i === 0 ? 'Album des Plus Grands Succès' : 'Édition Rare du Collectionneur',
+                    'due_date' => $i === 0 ? Carbon::now()->addDays(3)->toDateString() : null,
+                    'location' => $i === 1 ? 'Bibliothèque Principale' : null
                 ]),
                 'created_at' => Carbon::now(),
-                'read_at' => null,
-                'status' => 'unread',
-                'updated_at' => null
-            ],
-            [
-                'user_id' => $users->random(),
-                'type' => 'reservation_available',
-                'content' => json_encode([
-                    'message' => 'Your reserved vinyl is now available',
-                    'vinyl_name' => 'Rare Collector\'s Edition',
-                    'location' => 'Main Library'
-                ]),
-                'created_at' => Carbon::now(),
-                'read_at' => Carbon::now()->subHour(),
-                'status' => 'read',
-                'updated_at' => Carbon::now()->subHour()
-            ]
-        ];
+                'read_at' => $i === 0 ? null : Carbon::now()->subHour(),
+                'status' => $i === 0 ? 'non_lu' : 'lu',
+                'updated_at' => $i === 0 ? null : Carbon::now()->subHour()
+            ];
+        }
 
         DB::table('user_notifications')->insert($notifications);
     }

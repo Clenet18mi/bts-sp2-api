@@ -48,9 +48,9 @@ class MaintenancesSeeder extends Seeder
         ];
 
         $maintenances = [];
+        $maintenanceCount = 600;
 
-        // Générer 100 enregistrements de maintenance
-        for ($i = 0; $i < 100; $i++) {
+        for ($i = 0; $i < $maintenanceCount; $i++) {
             $startDate = $faker->dateTimeBetween('-2 years', 'now');
             $endDate = $faker->optional(0.7)->dateTimeBetween($startDate, '+3 months');
             $status = $faker->randomElement(array_keys($maintenanceStatuses));

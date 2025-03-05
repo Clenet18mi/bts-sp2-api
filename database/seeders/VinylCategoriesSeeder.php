@@ -13,7 +13,6 @@ class VinylCategoriesSeeder extends Seeder
      */
     public function run(): void
     {
-        // Ensure we have vinyls and categories to reference
         $vinylIds = DB::table('vinyls')->pluck('id');
         $categoryIds = DB::table('categories')->pluck('id');
 
@@ -34,7 +33,7 @@ class VinylCategoriesSeeder extends Seeder
 
         foreach ($vinylIds as $vinylId) {
             // Each vinyl can have 2-4 categories
-            $categoryCount = $faker->numberBetween(2, 4);
+            $categoryCount = $faker->numberBetween(1, 3);
             $selectedCategories = $faker->randomElements($categoryIds, $categoryCount);
 
             foreach ($selectedCategories as $categoryId) {

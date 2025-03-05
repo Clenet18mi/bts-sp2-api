@@ -17,7 +17,6 @@ class CategoriesSeeder extends Seeder
 
         // Main categories
         $mainCategories = [
-            ['name' => 'Genre Musical', 'description' => 'Catégories principales de styles musicaux'],
             ['name' => 'Période', 'description' => 'Époques de production musicale'],
             ['name' => 'Type de Collection', 'description' => 'Classifications pour les collectionneurs'],
             ['name' => 'Origine', 'description' => 'Provenance géographique des enregistrements']
@@ -37,15 +36,6 @@ class CategoriesSeeder extends Seeder
 
         // Subcategories
         $subCategories = [
-            // Genres Musicaux
-            [
-                'parent' => 'Genre Musical',
-                'subcategories' => [
-                    'Rock', 'Jazz', 'Classique', 'Électronique',
-                    'Funk', 'Soul', 'Hip-Hop', 'Punk',
-                    'Blues', 'Folk', 'Métal', 'Disco'
-                ]
-            ],
             // Périodes
             [
                 'parent' => 'Période',

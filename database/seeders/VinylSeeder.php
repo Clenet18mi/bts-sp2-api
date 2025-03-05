@@ -14,12 +14,11 @@ class VinylSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create Faker instance
         $faker = Faker::create();
+        $vinylCount = 2500;
 
-        // Generate vinyl data dynamically using Faker
         $vinyls = [];
-        for ($i = 0; $i < 2; $i++) {
+        for ($i = 0; $i < $vinylCount; $i++) {
             $vinyls[] = [
                 'catalog_number' => $faker->regexify('[A-Z0-9]{3}-[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{1}'),
                 'title' => $faker->word . ' ' . $faker->word,
@@ -45,7 +44,6 @@ class VinylSeeder extends Seeder
 
         $artistIds = DB::table('artists')->pluck('id')->toArray();
 
-        // Vinyl-Artists associations
         $vinylArtists = [];
         foreach ($vinylIds as $vinylId) {
             $vinylArtists[] = [
@@ -57,7 +55,6 @@ class VinylSeeder extends Seeder
             ];
         }
 
-        // Insert vinyl_artists into database
         DB::table('vinyl_artists')->insert($vinylArtists);
     }
 

@@ -17,7 +17,7 @@ class PublishersSeeder extends Seeder
         $faker = Faker::create('fr_FR');
 
         $publishers = [];
-        $publisherCount = 50;
+        $publisherCount = 750;
 
         $countries = [
             'France', 'États-Unis', 'Royaume-Uni', 'Allemagne', 'Italie',

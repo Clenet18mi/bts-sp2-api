@@ -5,41 +5,39 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Faker\Factory as Faker;
+
 class UserChallengeProgressesSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clear existing data
+        $faker = Faker::create('fr_FR');
+
         DB::table('user_challenge_progresses')->truncate();
 
-        // Get existing users and challenges
         $users = DB::table('users')->pluck('id');
         $challenges = DB::table('music_challenges')->pluck('id');
 
-        $progresses = [
-            [
+        $progresses = [];
+        $progressesCount = round(count($users)*0.3);
+        for ($i = 0; $i < $progressesCount; $i++) {
+            $isCompleted = $faker->boolean();
+
+            $progressValue = $isCompleted ? $faker->numberBetween(10, 100) : $faker->numberBetween(1, 9);
+            $earnedPoints = $isCompleted ? $faker->numberBetween(50, 200) : 0;
+
+            $progresses[] = [
                 'user_id' => $users->random(),
                 'challenge_id' => $challenges->random(),
-                'progress_value' => 5,
-                'is_completed' => false,
-                'completed_at' => null,
-                'earned_points' => 50,
-                'badge_awarded' => false,
+                'progress_value' => $progressValue,
+                'is_completed' => $isCompleted,
+                'completed_at' => $isCompleted ? Carbon::now() : null,
+                'earned_points' => $earnedPoints,
+                'badge_awarded' => $isCompleted ? $faker->boolean() : false,
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ],
-            [
-                'user_id' => $users->random(),
-                'challenge_id' => $challenges->random(),
-                'progress_value' => 10,
-                'is_completed' => true,
-                'completed_at' => Carbon::now(),
-                'earned_points' => 100,
-                'badge_awarded' => true,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ]
-        ];
+                'updated_at' => Carbon::now(),
+            ];
+        }
 
         DB::table('user_challenge_progresses')->insert($progresses);
     }

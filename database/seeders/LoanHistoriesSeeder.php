@@ -10,29 +10,23 @@ class LoanHistoriesSeeder extends Seeder
 {
     public function run(): void
     {
-        $loans = DB::table('loans')->pluck('id');
-        $users = DB::table('users')->pluck('id');
+        $loanIds = DB::table('loans')->pluck('id')->toArray();
+        $userIds = DB::table('users')->pluck('id')->toArray();
 
-        $histories = [
-            [
-                'loan_id' => $loans->random(),
-                'action' => 'loan_created',
+        $histories = [];
+        $historyCount = round(count($loanIds)*1.5);
+
+        for ($i = 0; $i < $historyCount; $i++) {
+            $histories[] = [
+                'loan_id' => $loanIds[array_rand($loanIds)],
+                'action' => $i === 0 ? 'loan_created' : 'loan_extended',
                 'action_date' => Carbon::now(),
-                'performed_by_user_id' => $users->random(),
-                'notes' => 'Initial loan creation',
+                'performed_by_user_id' => $userIds[array_rand($userIds)],
+                'notes' => $i === 0 ? 'Initial loan creation' : 'Loan duration extended',
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
-            ],
-            [
-                'loan_id' => $loans->random(),
-                'action' => 'loan_extended',
-                'action_date' => Carbon::now(),
-                'performed_by_user_id' => $users->random(),
-                'notes' => 'Loan duration extended',
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
-            ]
-        ];
+            ];
+        }
 
         DB::table('loan_histories')->insert($histories);
     }

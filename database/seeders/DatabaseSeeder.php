@@ -15,7 +15,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ArtistSeeder::class,
             GenreSeeder::class,
-            RoleSeeder::class
+            RoleSeeder::class,
+            TagsSeeder::class,
+            CategoriesSeeder::class
         ]);
 
         if (config('app.env') == 'production') {
@@ -32,12 +34,10 @@ class DatabaseSeeder extends Seeder
                 VinylGenresSeeder::class,
                 VinylCopiesSeeder ::class,
                 MaintenancesSeeder::class,
-                TagsSeeder::class,
                 VinylTagsSeeder::class,
                 PublishersSeeder::class,
                 PublisherContactsSeeder::class,
                 VinylPublishersSeeder::class,
-                CategoriesSeeder::class,
                 VinylCategoriesSeeder::class,
 
                 //Loans
