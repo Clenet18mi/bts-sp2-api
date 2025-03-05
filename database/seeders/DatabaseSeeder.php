@@ -26,6 +26,23 @@ class DatabaseSeeder extends Seeder
             VinylPublishersSeeder::class,
             CategoriesSeeder::class,
             VinylCategoriesSeeder::class,
+
+            LoansSeeder::class,
+            PenaltiesSeeder::class,
+            LoanExtensionsSeeder::class,
+            LoanHistoriesSeeder::class,
+
+            PlaylistsSeeder::class,
+            UserNotificationsSeeder::class,
+
+            ReviewsSeeder::class,
+            ReservationsSeeder::class,
+            PlaylistVinylsSeeder::class,
+            ReservationNotificationsSeeder::class,
+
+            UserPreferencesSeeder::class,
+            MusicChallengesSeeder::class,
+            UserChallengeProgressesSeeder::class
         ]);
     }
 }
