@@ -16,7 +16,16 @@ class DatabaseSeeder extends Seeder
             ArtistSeeder::class,
             GenreSeeder::class,
             VinylSeeder::class,
-            VinylGenresSeeder::class
+            VinylGenresSeeder::class,
+            VinylCopiesSeeder ::class,
+            MaintenancesSeeder::class,
+            TagsSeeder::class,
+            VinylTagsSeeder::class,
+            PublishersSeeder::class,
+            PublisherContactsSeeder::class,
+            VinylPublishersSeeder::class,
+            CategoriesSeeder::class,
+            VinylCategoriesSeeder::class,
         ]);
     }
 }
