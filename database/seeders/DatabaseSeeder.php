@@ -11,38 +11,52 @@ class DatabaseSeeder extends Seeder
 {
     public function run()
     {
+        // In production & test
         $this->call([
-            UserSeeder::class,
             ArtistSeeder::class,
             GenreSeeder::class,
-            VinylSeeder::class,
-            VinylGenresSeeder::class,
-            VinylCopiesSeeder ::class,
-            MaintenancesSeeder::class,
-            TagsSeeder::class,
-            VinylTagsSeeder::class,
-            PublishersSeeder::class,
-            PublisherContactsSeeder::class,
-            VinylPublishersSeeder::class,
-            CategoriesSeeder::class,
-            VinylCategoriesSeeder::class,
-
-            LoansSeeder::class,
-            PenaltiesSeeder::class,
-            LoanExtensionsSeeder::class,
-            LoanHistoriesSeeder::class,
-
-            PlaylistsSeeder::class,
-            UserNotificationsSeeder::class,
-
-            ReviewsSeeder::class,
-            ReservationsSeeder::class,
-            PlaylistVinylsSeeder::class,
-            ReservationNotificationsSeeder::class,
-
-            UserPreferencesSeeder::class,
-            MusicChallengesSeeder::class,
-            UserChallengeProgressesSeeder::class
+            RoleSeeder::class
         ]);
+
+        if (config('app.env') == 'production') {
+            // ONLY in production
+            $this->call([ ]);
+        } else {
+            // ONLY in other than production ex: Local
+            $this->call([
+                // User
+                UserSeeder::class,
+
+                //Vinyl
+                VinylSeeder::class,
+                VinylGenresSeeder::class,
+                VinylCopiesSeeder ::class,
+                MaintenancesSeeder::class,
+                TagsSeeder::class,
+                VinylTagsSeeder::class,
+                PublishersSeeder::class,
+                PublisherContactsSeeder::class,
+                VinylPublishersSeeder::class,
+                CategoriesSeeder::class,
+                VinylCategoriesSeeder::class,
+
+                //Loans
+                LoansSeeder::class,
+                PenaltiesSeeder::class,
+                LoanExtensionsSeeder::class,
+                LoanHistoriesSeeder::class,
+                ReservationsSeeder::class,
+
+                //UserFeature
+                PlaylistsSeeder::class,
+                UserNotificationsSeeder::class,
+                ReviewsSeeder::class,
+                PlaylistVinylsSeeder::class,
+                ReservationNotificationsSeeder::class,
+                UserPreferencesSeeder::class,
+                MusicChallengesSeeder::class,
+                UserChallengeProgressesSeeder::class
+            ]);
+        }
     }
 }

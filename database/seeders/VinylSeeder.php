@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Faker\Factory as Faker;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Schema;
 
 class VinylSeeder extends Seeder
 {
@@ -14,546 +14,71 @@ class VinylSeeder extends Seeder
      */
     public function run(): void
     {
-        // Vinyls data
-        $vinyls = [
-            [
-                'catalog_number' => 'PCS-7027',
-                'title' => 'Abbey Road',
-                'album' => 'Abbey Road',
-                'description' => 'Abbey Road is the eleventh studio album by the English rock band the Beatles, released on 26 September 1969 by Apple Records.',
-                'release_date' => '1969-09-26',
-                'edition' => 'First UK Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 47,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Side A:\n1. Come Together\n2. Something\n3. Maxwell's Silver Hammer\n4. Oh! Darling\n5. Octopus's Garden\n6. I Want You (She's So Heavy)\n\nSide B:\n1. Here Comes the Sun\n2. Because\n3. You Never Give Me Your Money\n4. Sun King\n5. Mean Mr. Mustard\n6. Polythene Pam\n7. She Came in Through the Bathroom Window\n8. Golden Slumbers\n9. Carry That Weight\n10. The End\n11. Her Majesty",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'EMI-7243-8-21290-2-3',
-                'title' => 'A Night at the Opera',
-                'album' => 'A Night at the Opera',
-                'description' => 'A Night at the Opera is the fourth studio album by the British rock band Queen, released on 21 November 1975 by EMI Records in the United Kingdom.',
-                'release_date' => '1975-11-21',
-                'edition' => 'Original UK Release',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 43,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'NM',
-                'track_list' => "Side A:\n1. Death on Two Legs (Dedicated to...)\n2. Lazing on a Sunday Afternoon\n3. I'm in Love with My Car\n4. You're My Best Friend\n5. '39\n6. Sweet Lady\n\nSide B:\n1. Seaside Rendezvous\n2. The Prophet's Song\n3. Love of My Life\n4. Good Company\n5. Bohemian Rhapsody\n6. God Save the Queen",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'DGC-24425',
-                'title' => 'Nevermind',
-                'album' => 'Nevermind',
-                'description' => 'Nevermind is the second studio album by American rock band Nirvana, released on September 24, 1991, by DGC Records.',
-                'release_date' => '1991-09-24',
-                'edition' => 'First Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 42,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG',
-                'track_list' => "Side A:\n1. Smells Like Teen Spirit\n2. In Bloom\n3. Come as You Are\n4. Breed\n5. Lithium\n6. Polly\n\nSide B:\n1. Territorial Pissings\n2. Drain You\n3. Lounge Act\n4. Stay Away\n5. On a Plain\n6. Something in the Way",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'TDE-00123',
-                'title' => 'good kid, m.A.A.d city',
-                'album' => 'good kid, m.A.A.d city',
-                'description' => 'good kid, m.A.A.d city is the second studio album by American rapper Kendrick Lamar, released on October 22, 2012, through Top Dawg Entertainment, Aftermath Entertainment and Interscope Records.',
-                'release_date' => '2012-10-22',
-                'edition' => 'Limited Edition',
-                'format' => 'Double LP, 33 RPM',
-                'duration_minutes' => 68,
-                'dimensions' => '12" × 12"',
-                'weight' => 220.00,
-                'cover_condition' => 'NM',
-                'track_list' => "Disc 1, Side A:\n1. Sherane a.k.a. Master Splinter's Daughter\n2. Bitch, Don't Kill My Vibe\n3. Backseat Freestyle\n\nDisc 1, Side B:\n1. The Art of Peer Pressure\n2. Money Trees (featuring Jay Rock)\n3. Poetic Justice (featuring Drake)\n\nDisc 2, Side A:\n1. good kid\n2. m.A.A.d city (featuring MC Eiht)\n3. Swimming Pools (Drank)\n\nDisc 2, Side B:\n1. Sing About Me, I'm Dying of Thirst\n2. Real (featuring Anna Wise)\n3. Compton (featuring Dr. Dre)",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'VMP-001',
-                'title' => 'Random Access Memories',
-                'album' => 'Random Access Memories',
-                'description' => 'Random Access Memories is the fourth studio album by French electronic music duo Daft Punk, released on 17 May 2013 by Columbia Records.',
-                'release_date' => '2013-05-17',
-                'edition' => 'Vinyl Me, Please Edition',
-                'format' => 'Double LP, 33 RPM',
-                'duration_minutes' => 74,
-                'dimensions' => '12" × 12"',
-                'weight' => 220.00,
-                'cover_condition' => 'M',
-                'track_list' => "Disc 1, Side A:\n1. Give Life Back to Music\n2. The Game of Love\n3. Giorgio by Moroder\n\nDisc 1, Side B:\n1. Within\n2. Instant Crush (feat. Julian Casablancas)\n3. Lose Yourself to Dance (feat. Pharrell Williams)\n\nDisc 2, Side A:\n1. Touch (feat. Paul Williams)\n2. Get Lucky (feat. Pharrell Williams)\n\nDisc 2, Side B:\n1. Beyond\n2. Motherboard\n3. Fragments of Time (feat. Todd Edwards)\n4. Doin' It Right (feat. Panda Bear)\n5. Contact",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'BTS-2020-MOTS7',
-                'title' => 'Map of the Soul: 7',
-                'album' => 'Map of the Soul: 7',
-                'description' => 'Map of the Soul: 7 is the fourth Korean-language studio album by South Korean boy band BTS, released on February 21, 2020, by Big Hit Entertainment.',
-                'release_date' => '2020-02-21',
-                'edition' => 'Limited Edition Vinyl Box Set',
-                'format' => 'Triple LP, 33 RPM',
-                'duration_minutes' => 74,
-                'dimensions' => '12" × 12"',
-                'weight' => 350.00,
-                'cover_condition' => 'M',
-                'track_list' => "Disc 1, Side A:\n1. Intro: Persona\n2. Boy With Luv (feat. Halsey)\n3. Make It Right\n4. Jamais Vu\n\nDisc 1, Side B:\n1. Dionysus\n2. Interlude: Shadow\n3. Black Swan\n\nDisc 2, Side A:\n1. Filter\n2. My Time\n3. Louder than bombs\n4. ON\n\nDisc 2, Side B:\n1. UGH!\n2. 00:00 (Zero O'Clock)\n3. Inner Child\n4. Friends\n\nDisc 3, Side A:\n1. Moon\n2. Respect\n3. We are Bulletproof: the Eternal\n\nDisc 3, Side B:\n1. Outro: Ego\n2. ON (feat. Sia)",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'TUFF-GONG-001',
-                'title' => 'Exodus',
-                'album' => 'Exodus',
-                'description' => 'Exodus is the ninth studio album by Jamaican reggae band Bob Marley and the Wailers, first released in June 1977 through Island Records.',
-                'release_date' => '1977-06-03',
-                'edition' => 'Original Jamaican Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 37,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Side A:\n1. Natural Mystic\n2. So Much Things to Say\n3. Guiltiness\n4. The Heathen\n5. Exodus\n\nSide B:\n1. Jamming\n2. Waiting in Vain\n3. Turn Your Lights Down Low\n4. Three Little Birds\n5. One Love/People Get Ready",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'XLCD-210',
-                'title' => 'OK Computer',
-                'album' => 'OK Computer',
-                'description' => 'OK Computer is the third studio album by English rock band Radiohead, released on 16 June 1997.',
-                'release_date' => '1997-06-16',
-                'edition' => 'First UK Pressing',
-                'format' => 'Double LP, 33 RPM',
-                'duration_minutes' => 53,
-                'dimensions' => '12" × 12"',
-                'weight' => 220.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Disc 1, Side A:\n1. Airbag\n2. Paranoid Android\n\nDisc 1, Side B:\n1. Subterranean Homesick Alien\n2. Exit Music (For a Film)\n3. Let Down\n\nDisc 2, Side A:\n1. Karma Police\n2. Fitter Happier\n3. Electioneering\n\nDisc 2, Side B:\n1. Climbing Up the Walls\n2. No Surprises\n3. Lucky\n4. The Tourist",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'COL-88691944991',
-                'title' => 'Lemonade',
-                'album' => 'Lemonade',
-                'description' => 'Lemonade is the sixth studio album by American singer Beyoncé, released on April 23, 2016.',
-                'release_date' => '2016-04-23',
-                'edition' => 'Limited Yellow Vinyl Edition',
-                'format' => 'Double LP, 33 RPM',
-                'duration_minutes' => 45,
-                'dimensions' => '12" × 12"',
-                'weight' => 220.00,
-                'cover_condition' => 'M',
-                'track_list' => "Disc 1, Side A:\n1. Pray You Catch Me\n2. Hold Up\n3. Don't Hurt Yourself (featuring Jack White)\n\nDisc 1, Side B:\n1. Sorry\n2. 6 Inch (featuring The Weeknd)\n3. Daddy Lessons\n\nDisc 2, Side A:\n1. Love Drought\n2. Sandcastles\n3. Forward (featuring James Blake)\n\nDisc 2, Side B:\n1. Freedom (featuring Kendrick Lamar)\n2. All Night\n3. Formation",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'HAR-STBO-11',
-                'title' => 'The Dark Side of the Moon',
-                'album' => 'The Dark Side of the Moon',
-                'description' => 'The Dark Side of the Moon is the eighth studio album by the English rock band Pink Floyd, released on 1 March 1973.',
-                'release_date' => '1973-03-01',
-                'edition' => 'First UK Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 43,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'EX',
-                'track_list' => "Side A:\n1. Speak to Me\n2. Breathe\n3. On the Run\n4. Time\n5. The Great Gig in the Sky\n\nSide B:\n1. Money\n2. Us and Them\n3. Any Colour You Like\n4. Brain Damage\n5. Eclipse",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'EKS-75011',
-                'title' => 'The Doors',
-                'album' => 'The Doors',
-                'description' => 'The Doors is the debut album by American rock band the Doors, released on January 4, 1967.',
-                'release_date' => '1967-01-04',
-                'edition' => 'Original Elektra Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 45,
-                'dimensions' => '12" × 12"',
-                'weight' => 160.00,
-                'cover_condition' => 'VG',
-                'track_list' => "Side A:\n1. Break on Through (To the Other Side)\n2. Soul Kitchen\n3. The Crystal Ship\n4. Twentieth Century Fox\n5. Alabama Song (Whisky Bar)\n6. Light My Fire\n\nSide B:\n1. Back Door Man\n2. I Looked at You\n3. End of the Night\n4. Take It as It Comes\n5. The End",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'METAL-001',
-                'title' => 'Master of Puppets',
-                'album' => 'Master of Puppets',
-                'description' => 'Master of Puppets is the third studio album by American heavy metal band Metallica, released on March 3, 1986.',
-                'release_date' => '1986-03-03',
-                'edition' => 'Original Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 54,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Side A:\n1. Battery\n2. Master of Puppets\n3. The Thing That Should Not Be\n4. Welcome Home (Sanitarium)\n\nSide B:\n1. Disposable Heroes\n2. Leper Messiah\n3. Orion\n4. Damage, Inc.",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'ATL-7567-92439-1',
-                'title' => 'Back in Black',
-                'album' => 'Back in Black',
-                'description' => 'Back in Black is the seventh studio album by Australian rock band AC/DC, released on 25 July 1980.',
-                'release_date' => '1980-07-25',
-                'edition' => 'First Atlantic Records Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 42,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'NM',
-                'track_list' => "Side A:\n1. Hells Bells\n2. Shoot to Thrill\n3. What Do You Do for Money Honey\n4. Given the Dog a Bone\n5. Let Me Put My Love Into You\n\nSide B:\n1. Back in Black\n2. You Shook Me All Night Long\n3. Have a Drink on Me\n4. Shake a Leg\n5. Rock and Roll Ain't Noise Pollution",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'ATL-SD-7208',
-                'title' => 'Led Zeppelin IV',
-                'album' => 'Led Zeppelin IV',
-                'description' => 'Led Zeppelin IV is the untitled fourth studio album by English rock band Led Zeppelin, released on 8 November 1971.',
-                'release_date' => '1971-11-08',
-                'edition' => 'First US Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 42,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Side A:\n1. Black Dog\n2. Rock and Roll\n3. The Battle of Evermore\n4. Stairway to Heaven\n\nSide B:\n1. Misty Mountain Hop\n2. Four Sticks\n3. Going to California\n4. When the Levee Breaks",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'RCA-LSP-4702',
-                'title' => 'The Rise and Fall of Ziggy Stardust and the Spiders from Mars',
-                'album' => 'The Rise and Fall of Ziggy Stardust and the Spiders from Mars',
-                'description' => 'The Rise and Fall of Ziggy Stardust and the Spiders from Mars is the fifth studio album by English musician David Bowie, released on 16 June 1972.',
-                'release_date' => '1972-06-16',
-                'edition' => 'Original RCA Records Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 38,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Side A:\n1. Five Years\n2. Soul Love\n3. Moonage Daydream\n4. Starman\n5. It Ain't Easy\n\nSide B:\n1. Lady Stardust\n2. Star\n3. Hang On to Yourself\n4. Ziggy Stardust\n5. Suffragette City\n6. Rock 'n' Roll Suicide",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'EPIC-34201',
-                'title' => 'Thriller',
-                'album' => 'Thriller',
-                'description' => 'Thriller is the sixth studio album by American singer Michael Jackson, released on November 30, 1982, by Epic Records.',
-                'release_date' => '1982-11-30',
-                'edition' => 'First US Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 42,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG+',
-                'track_list' => "Side A:\n1. Wanna Be Startin' Somethin'\n2. Baby Be Mine\n3. The Girl Is Mine (with Paul McCartney)\n4. Thriller\n\nSide B:\n1. Beat It\n2. Billie Jean\n3. Human Nature\n4. P.Y.T. (Pretty Young Thing)\n5. The Lady in My Life",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'JUN-BOWIE-HEROES',
-                'title' => 'Heroes',
-                'album' => 'Heroes',
-                'description' => '"Heroes" is the 12th studio album by English musician David Bowie, released on 14 October 1977.',
-                'release_date' => '1977-10-14',
-                'edition' => 'German RCA Victor Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 40,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'EX',
-                'track_list' => "Side A:\n1. Beauty and the Beast\n2. Joe the Lion\n3. \"Heroes\"\n4. Sons of the Silent Age\n5. Blackout\n\nSide B:\n1. V-2 Schneider\n2. Sense of Doubt\n3. Moss Garden\n4. Neuköln\n5. The Secret Life of Arabia",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'POLAR-POLS-282',
-                'title' => 'Arrival',
-                'album' => 'Arrival',
-                'description' => 'Arrival is the fourth studio album by the Swedish pop group ABBA, released on 11 October 1976.',
-                'release_date' => '1976-10-11',
-                'edition' => 'Original Swedish Pressing',
-                'format' => 'LP, 33 RPM',
-                'duration_minutes' => 37,
-                'dimensions' => '12" × 12"',
-                'weight' => 180.00,
-                'cover_condition' => 'VG',
-                'track_list' => "Side A:\n1. When I Kissed the Teacher\n2. Dancing Queen\n3. My Love, My Life\n4. Dum Dum Diddle\n5. Knowing Me, Knowing You\n\nSide B:\n1. Money, Money, Money\n2. That's Me\n3. Why Did It Have to Be Me\n4. Tiger\n5. Arrival",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'OVO-NWTS-2013',
-                'title' => 'Nothing Was the Same',
-                'album' => 'Nothing Was the Same',
-                'description' => 'Nothing Was the Same is the third studio album by Canadian rapper Drake, released on September 24, 2013.',
-                'release_date' => '2013-09-24',
-                'edition' => 'Limited Blue Vinyl Edition',
-                'format' => 'Double LP, 33 RPM',
-                'duration_minutes' => 60,
-                'dimensions' => '12" × 12"',
-                'weight' => 220.00,
-                'cover_condition' => 'NM',
-                'track_list' => "Disc 1, Side A:\n1. Tuscan Leather\n2. Furthest Thing\n3. Started from the Bottom\n\nDisc 1, Side B:\n1. Wu-Tang Forever\n2. Own It\n3. Worst Behavior\n\nDisc 2, Side A:\n1. From Time (featuring Jhené Aiko)\n2. Hold On, We're Going Home (featuring Majid Jordan)\n3. Connect\n\nDisc 2, Side B:\n1. The Language\n2. 305 to My City (featuring Detail)\n3. Too Much (featuring Sampha)\n4. Pound Cake / Paris Morton Music 2 (featuring Jay-Z)",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'catalog_number' => 'TS-1989-2014',
-                'title' => '1989',
-                'album' => '1989',
-                'description' => '1989 is the fifth studio album by American singer-songwriter Taylor Swift, released on October 27, 2014.',
-                'release_date' => '2014-10-27',
-                'edition' => 'Limited Clear Vinyl Edition',
-                'format' => 'Double LP, 33 RPM',
-                'duration_minutes' => 48,
-                'dimensions' => '12" × 12"',
-                'weight' => 220.00,
-                'cover_condition' => 'NM',
-                'track_list' => "Disc 1, Side A:\n1. Welcome to New York\n2. Blank Space\n3. Style\n\nDisc 1, Side B:\n1. Out of the Woods\n2. All You Had to Do Was Stay\n3. Shake It Off\n\nDisc 2, Side A:\n1. I Wish You Would\n2. Bad Blood\n3. Wildest Dreams\n\nDisc 2, Side B:\n1. How You Get the Girl\n2. This Love\n3. I Know Places\n4. Clean",
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ];
+        // Create Faker instance
+        $faker = Faker::create();
 
-        // Insert vinyls
+        // Generate vinyl data dynamically using Faker
+        $vinyls = [];
+        for ($i = 0; $i < 2; $i++) {
+            $vinyls[] = [
+                'catalog_number' => $faker->regexify('[A-Z0-9]{3}-[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{1}'),
+                'title' => $faker->word . ' ' . $faker->word,
+                'album' => $faker->word . ' ' . $faker->word,
+                'description' => $faker->sentence(15),
+                'release_date' => $faker->date(),
+                'edition' => $faker->randomElement(['First UK Pressing', 'Original US Release', 'Reissue']),
+                'format' => $faker->randomElement(['LP, 33 RPM', 'LP, 45 RPM', 'EP']),
+                'duration_minutes' => $faker->numberBetween(30, 80),
+                'dimensions' => '12" × 12"',
+                'weight' => $faker->randomFloat(2, 150, 300),
+                'cover_condition' => $faker->randomElement(['VG+', 'NM', 'VG', 'M']),
+                'track_list' => $this->generateTrackList($faker),
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+
         DB::table('vinyls')->insert($vinyls);
 
-        // Vinyl-Artists associations
-        $vinylArtists = [
-            // The Beatles - Abbey Road
-            [
-                'vinyl_id' => 1,
-                'artist_id' => 1,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Queen - A Night at the Opera
-            [
-                'vinyl_id' => 2,
-                'artist_id' => 2,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Nirvana - Nevermind
-            [
-                'vinyl_id' => 3,
-                'artist_id' => 3,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Kendrick Lamar - good kid, m.A.A.d city
-            [
-                'vinyl_id' => 4,
-                'artist_id' => 4,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'vinyl_id' => 4,
-                'artist_id' => 17, // Drake
-                'role' => 'Featured Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Daft Punk - Random Access Memories
-            [
-                'vinyl_id' => 5,
-                'artist_id' => 5,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // BTS - Map of the Soul: 7
-            [
-                'vinyl_id' => 6,
-                'artist_id' => 6,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Bob Marley & The Wailers - Exodus
-            [
-                'vinyl_id' => 7,
-                'artist_id' => 7,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Radiohead - OK Computer
-            [
-                'vinyl_id' => 8,
-                'artist_id' => 8,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Beyoncé - Lemonade
-            [
-                'vinyl_id' => 9,
-                'artist_id' => 9,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'vinyl_id' => 9,
-                'artist_id' => 4, // Kendrick Lamar
-                'role' => 'Featured Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Pink Floyd - The Dark Side of the Moon
-            [
-                'vinyl_id' => 10,
-                'artist_id' => 10,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // The Doors
-            [
-                'vinyl_id' => 11,
-                'artist_id' => 12, // The Doors
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Metallica - Master of Puppets
-            [
-                'vinyl_id' => 12,
-                'artist_id' => 11,
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // AC/DC - Back in Black
-            [
-                'vinyl_id' => 13,
-                'artist_id' => 13, // AC/DC
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Led Zeppelin - Led Zeppelin IV
-            [
-                'vinyl_id' => 14,
-                'artist_id' => 14, // Led Zeppelin
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // David Bowie - Ziggy Stardust
-            [
-                'vinyl_id' => 15,
-                'artist_id' => 15, // David Bowie
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Michael Jackson - Thriller
-            [
-                'vinyl_id' => 16,
-                'artist_id' => 16, // Michael Jackson
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'vinyl_id' => 16,
-                'artist_id' => 1, // Paul McCartney (The Beatles)
-                'role' => 'Featured Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // David Bowie - Heroes
-            [
-                'vinyl_id' => 17,
-                'artist_id' => 15, // David Bowie
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // ABBA - Arrival
-            [
-                'vinyl_id' => 18,
-                'artist_id' => 18, // ABBA
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Drake - Nothing Was the Same
-            [
-                'vinyl_id' => 19,
-                'artist_id' => 17, // Drake
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'vinyl_id' => 19,
-                'artist_id' => 19, // Jay-Z
-                'role' => 'Featured Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            // Taylor Swift - 1989
-            [
-                'vinyl_id' => 20,
-                'artist_id' => 20, // Taylor Swift
-                'role' => 'Primary Artist',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ];
+        $vinylIds = DB::table('vinyls')->pluck('id')->toArray();
 
-        // Insert vinyl_artists
+        $artistIds = DB::table('artists')->pluck('id')->toArray();
+
+        // Vinyl-Artists associations
+        $vinylArtists = [];
+        foreach ($vinylIds as $vinylId) {
+            $vinylArtists[] = [
+                'vinyl_id' => $vinylId,
+                'artist_id' => $artistIds[array_rand($artistIds)],
+                'role' => 'Primary Artist',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+
+        // Insert vinyl_artists into database
         DB::table('vinyl_artists')->insert($vinylArtists);
+    }
+
+    /**
+     * Generate a sample track list for a vinyl.
+     *
+     * @param \Faker\Generator $faker
+     * @return string
+     */
+    private function generateTrackList($faker): string
+    {
+        $trackList = "Side A:\n";
+        for ($i = 1; $i <= 6; $i++) {
+            $trackList .= $i . '. ' . $faker->sentence(3) . "\n";
+        }
+
+        $trackList .= "\nSide B:\n";
+        for ($i = 7; $i <= 12; $i++) {
+            $trackList .= $i . '. ' . $faker->sentence(3) . "\n";
+        }
+
+        return $trackList;
     }
 }
