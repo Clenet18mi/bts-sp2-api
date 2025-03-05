@@ -25,7 +25,7 @@ class VinylSeeder extends Seeder
                 'album' => $faker->word . ' ' . $faker->word,
                 'description' => $faker->sentence(15),
                 'release_date' => $faker->date(),
-                'edition' => $faker->randomElement(['First UK Pressing', 'Original US Release', 'Reissue']),
+                'edition' => $faker->randomElement(['Première Pression UK', 'Sortie Originale US', 'Réédition']),
                 'format' => $faker->randomElement(['LP, 33 RPM', 'LP, 45 RPM', 'EP']),
                 'duration_minutes' => $faker->numberBetween(30, 80),
                 'dimensions' => '12" × 12"',
@@ -49,7 +49,7 @@ class VinylSeeder extends Seeder
             $vinylArtists[] = [
                 'vinyl_id' => $vinylId,
                 'artist_id' => $artistIds[array_rand($artistIds)],
-                'role' => 'Primary Artist',
+                'role' => 'Artiste Principal',
                 'created_at' => now(),
                 'updated_at' => now(),
             ];

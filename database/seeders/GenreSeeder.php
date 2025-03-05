@@ -11,47 +11,45 @@ class GenreSeeder extends Seeder
 {
     public function run()
     {
-        // Parent genres with subgenres
+        // Genres parents avec sous-genres
         $genres = [
-            // Parent genres
-            ['name' => 'Rock', 'description' => 'Rock music genre', 'parent_genre_id' => null],
-            ['name' => 'Alternative', 'description' => 'Alternative rock genre', 'parent_genre_id' => null],
-            ['name' => 'Hip Hop', 'description' => 'Hip hop music genre', 'parent_genre_id' => null],
-            ['name' => 'Electronic', 'description' => 'Electronic music genre', 'parent_genre_id' => null],
-            ['name' => 'Pop', 'description' => 'Pop music genre', 'parent_genre_id' => null],
-            ['name' => 'Reggae', 'description' => 'Reggae music genre', 'parent_genre_id' => null],
-            ['name' => 'K-Pop', 'description' => 'Korean pop music genre', 'parent_genre_id' => null],
-            ['name' => 'R&B', 'description' => 'R&B music genre', 'parent_genre_id' => null],
-            ['name' => 'Progressive Rock', 'description' => 'Progressive rock music genre', 'parent_genre_id' => null],
-            ['name' => 'Metal', 'description' => 'Metal music genre', 'parent_genre_id' => null],
-            ['name' => 'Hard Rock', 'description' => 'Hard rock music genre', 'parent_genre_id' => null],
-            ['name' => 'Glam Rock', 'description' => 'Glam rock music genre', 'parent_genre_id' => null],
-            ['name' => 'Art Rock', 'description' => 'Art rock music genre', 'parent_genre_id' => null],
-            ['name' => 'Disco', 'description' => 'Disco music genre', 'parent_genre_id' => null],
+            // Genres parents
+            ['name' => 'Rock', 'description' => 'Genre musical rock', 'parent_genre_id' => null],
+            ['name' => 'Alternative', 'description' => 'Genre musical rock alternatif', 'parent_genre_id' => null],
+            ['name' => 'Hip Hop', 'description' => 'Genre musical hip hop', 'parent_genre_id' => null],
+            ['name' => 'Electronic', 'description' => 'Genre musical électronique', 'parent_genre_id' => null],
+            ['name' => 'Pop', 'description' => 'Genre musical pop', 'parent_genre_id' => null],
+            ['name' => 'Reggae', 'description' => 'Genre musical reggae', 'parent_genre_id' => null],
+            ['name' => 'K-Pop', 'description' => 'Genre musical pop coréen', 'parent_genre_id' => null],
+            ['name' => 'R&B', 'description' => 'Genre musical R&B', 'parent_genre_id' => null],
+            ['name' => 'Progressive Rock', 'description' => 'Genre musical rock progressif', 'parent_genre_id' => null],
+            ['name' => 'Metal', 'description' => 'Genre musical métal', 'parent_genre_id' => null],
+            ['name' => 'Hard Rock', 'description' => 'Genre musical hard rock', 'parent_genre_id' => null],
+            ['name' => 'Glam Rock', 'description' => 'Genre musical glam rock', 'parent_genre_id' => null],
+            ['name' => 'Art Rock', 'description' => 'Genre musical art rock', 'parent_genre_id' => null],
+            ['name' => 'Disco', 'description' => 'Genre musical disco', 'parent_genre_id' => null],
 
-            // Subgenres
-            ['name' => 'Classic Rock', 'description' => 'Classic rock music genre', 'parent_genre_id' => 1],  // Parent: Rock
-            ['name' => 'Punk Rock', 'description' => 'Punk rock music genre', 'parent_genre_id' => 1],  // Parent: Rock
-            ['name' => 'Post-punk', 'description' => 'Post-punk music genre', 'parent_genre_id' => 2],  // Parent: Alternative
-            ['name' => 'Trap', 'description' => 'Trap music genre', 'parent_genre_id' => 3],  // Parent: Hip Hop
-            ['name' => 'Techno', 'description' => 'Techno music genre', 'parent_genre_id' => 4],  // Parent: Electronic
-            ['name' => 'Synthwave', 'description' => 'Synthwave music genre', 'parent_genre_id' => 4],  // Parent: Electronic
-            ['name' => 'J-Pop', 'description' => 'Japanese pop music genre', 'parent_genre_id' => 7],  // Parent: K-Pop
-            ['name' => 'Contemporary R&B', 'description' => 'Contemporary R&B genre', 'parent_genre_id' => 8],  // Parent: R&B
-            ['name' => 'Death Metal', 'description' => 'Death metal music genre', 'parent_genre_id' => 10],  // Parent: Metal
-            ['name' => 'Black Metal', 'description' => 'Black metal music genre', 'parent_genre_id' => 10],  // Parent: Metal
+            // Sous-genres
+            ['name' => 'Classic Rock', 'description' => 'Genre musical classic rock', 'parent_genre_id' => 1],  // Parent : Rock
+            ['name' => 'Punk Rock', 'description' => 'Genre musical punk rock', 'parent_genre_id' => 1],  // Parent : Rock
+            ['name' => 'Post-punk', 'description' => 'Genre musical post-punk', 'parent_genre_id' => 2],  // Parent : Alternative
+            ['name' => 'Trap', 'description' => 'Genre musical trap', 'parent_genre_id' => 3],  // Parent : Hip Hop
+            ['name' => 'Techno', 'description' => 'Genre musical techno', 'parent_genre_id' => 4],  // Parent : Electronic
+            ['name' => 'Synthwave', 'description' => 'Genre musical synthwave', 'parent_genre_id' => 4],  // Parent : Electronic
+            ['name' => 'J-Pop', 'description' => 'Genre musical pop japonaise', 'parent_genre_id' => 7],  // Parent : K-Pop
+            ['name' => 'Contemporary R&B', 'description' => 'Genre musical R&B contemporain', 'parent_genre_id' => 8],  // Parent : R&B
+            ['name' => 'Death Metal', 'description' => 'Genre musical death metal', 'parent_genre_id' => 10],  // Parent : Metal
+            ['name' => 'Black Metal', 'description' => 'Genre musical black metal', 'parent_genre_id' => 10],  // Parent : Metal
         ];
 
-        // Insert genres using Eloquent model
         try {
-            // Use transaction for consistency and performance
             DB::transaction(function () use ($genres) {
                 foreach ($genres as $genre) {
-                    Genre::create($genre);  // This will take care of inserting data into the genres table
+                    Genre::create($genre);
                 }
             });
         } catch (\Exception $e) {
-            Log::error('Error inserting genres: ' . $e->getMessage());
+            Log::error('Erreur lors de l\'insertion des genres : ' . $e->getMessage());
         }
     }
 }

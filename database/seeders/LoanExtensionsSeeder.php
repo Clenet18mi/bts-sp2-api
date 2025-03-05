@@ -21,7 +21,7 @@ class LoanExtensionsSeeder extends Seeder
                 'loan_id' => $loanIds[array_rand($loanIds)],
                 'original_due_date' => Carbon::now()->subWeeks(2),
                 'new_due_date' => Carbon::now()->addWeek(),
-                'reason' => 'Borrower requested additional time',
+                'reason' => 'L\'emprunteur a demandé du temps supplémentaire',
                 'approved_by_user_id' => $userIds[array_rand($userIds)],
                 'approved_at' => Carbon::now(),
                 'created_at' => Carbon::now(),

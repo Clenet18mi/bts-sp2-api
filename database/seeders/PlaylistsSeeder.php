@@ -18,8 +18,8 @@ class PlaylistsSeeder extends Seeder
         for ($i = 0; $i < $playlistsCount; $i++) {
             $playlists[] = [
                 'user_id' => $userIds[array_rand($userIds)],
-                'name' => $i === 0 ? 'Classic Rock Favorites' : ($i === 1 ? 'Jazz Night' : 'Indie Discoveries'),
-                'description' => $i === 0 ? 'A collection of timeless rock hits' : ($i === 1 ? 'Smooth jazz for relaxing evenings' : 'Emerging indie artists and hidden gems'),
+                'name' => $i === 0 ? 'Favoris Rock Classique' : ($i === 1 ? 'Soirée Jazz' : 'Découvertes Indie'),
+                'description' => $i === 0 ? 'Une collection de classiques du rock intemporels' : ($i === 1 ? 'Jazz doux pour des soirées relaxantes' : 'Artistes indie émergents et pépites cachées'),
                 'is_public' => $i % 2 === 0,
                 'sort_order' => $i + 1,
                 'is_favorite' => $i === 0,

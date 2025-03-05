@@ -22,7 +22,7 @@ class PenaltiesSeeder extends Seeder
                 'loan_id' => $loanIds[array_rand($loanIds)],
                 'type' => 'late_return',
                 'amount' => 10.50,
-                'reason' => 'Vinyl returned after due date',
+                'reason' => 'Vinyle retourné après la date limite',
                 'issue_date' => Carbon::now(),
                 'due_date' => Carbon::now()->addDays(7),
                 'status' => 'pending',

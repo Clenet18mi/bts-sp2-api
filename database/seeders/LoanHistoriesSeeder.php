@@ -22,7 +22,7 @@ class LoanHistoriesSeeder extends Seeder
                 'action' => $i === 0 ? 'loan_created' : 'loan_extended',
                 'action_date' => Carbon::now(),
                 'performed_by_user_id' => $userIds[array_rand($userIds)],
-                'notes' => $i === 0 ? 'Initial loan creation' : 'Loan duration extended',
+                'notes' => $i === 0 ? 'Création initiale du prêt' : 'Durée du prêt prolongée',
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ];
