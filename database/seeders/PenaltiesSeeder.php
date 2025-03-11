@@ -14,7 +14,8 @@ class PenaltiesSeeder extends Seeder
         $userIds = DB::table('users')->pluck('id')->toArray();
 
         $penalties = [];
-        $penaltiesCount = round(count($loanIds)*0.4);
+        $penaltiesCount = round(count($loanIds) * 0.2);
+        $batchSize = 500;
 
         for ($i = 0; $i < $penaltiesCount; $i++) {
             $penalties[] = [
@@ -28,10 +29,13 @@ class PenaltiesSeeder extends Seeder
                 'status' => 'pending',
                 'issued_by_user_id' => $userIds[array_rand($userIds)],
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('penalties')->insert($penalties);
+            if (($i + 1) % $batchSize === 0 || $i === $penaltiesCount - 1) {
+                DB::table('penalties')->insert($penalties);
+                $penalties = [];
+            }
+        }
     }
 }

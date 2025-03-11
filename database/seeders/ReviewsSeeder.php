@@ -10,15 +10,12 @@ class ReviewsSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clear existing data
-        DB::table('reviews')->truncate();
-
-        // Get existing vinyls and users
         $vinyls = DB::table('vinyls')->pluck('id')->toArray();
         $users = DB::table('users')->pluck('id')->toArray();
 
         $reviews = [];
-        $reviewsCount = round(count($vinyls)*3);
+        $reviewsCount = round(count($vinyls) * 13);
+        $batchSize = 500;
 
         for ($i = 0; $i < $reviewsCount; $i++) {
             $reviews[] = [
@@ -28,10 +25,13 @@ class ReviewsSeeder extends Seeder
                 'content' => $i === 0 ? 'Vinyle incroyable ! La qualité sonore est incroyable.' : ($i === 1 ? 'Super album, un peu de bruit de surface.' : 'Vinyle correct, pourrait être meilleur.'),
                 'is_approved' => $i !== 2,
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('reviews')->insert($reviews);
+            if (($i + 1) % $batchSize === 0 || $i === $reviewsCount - 1) {
+                DB::table('reviews')->insert($reviews);
+                $reviews = [];
+            }
+        }
     }
 }

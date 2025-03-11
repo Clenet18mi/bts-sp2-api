@@ -10,7 +10,6 @@ class VinylGenresSeeder extends Seeder
     public function run()
     {
         $vinylIds = DB::table('vinyls')->pluck('id')->toArray();
-
         $genreIds = DB::table('genres')->pluck('id')->toArray();
 
         $vinylGenres = [];
@@ -24,6 +23,9 @@ class VinylGenresSeeder extends Seeder
             ];
         }
 
-        DB::table('vinyl_genres')->insert($vinylGenres);
+        $batchSize = 500;
+        foreach (array_chunk($vinylGenres, $batchSize) as $batch) {
+            DB::table('vinyl_genres')->insert($batch);
+        }
     }
 }

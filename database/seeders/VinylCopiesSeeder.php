@@ -14,7 +14,6 @@ class VinylCopiesSeeder extends Seeder
      */
     public function run(): void
     {
-        // First, ensure we have some vinyl records to reference
         $vinylIds = DB::table('vinyls')->pluck('id');
 
         if ($vinylIds->isEmpty()) {
@@ -58,7 +57,7 @@ class VinylCopiesSeeder extends Seeder
         ];
 
         $vinylCopies = [];
-        $copiesCount = 15000;
+        $copiesCount = 35000;
 
         for ($i = 0; $i < $copiesCount; $i++) {
             $acquisitionDate = $faker->optional()->dateTimeBetween('-5 years', 'now');

@@ -19,15 +19,8 @@ class UserSeeder extends Seeder
         // Temporarily disable foreign key constraints for faster seeding
         Schema::disableForeignKeyConstraints();
 
-        // Clear existing data to prevent conflicts
-        DB::table('model_has_roles')->truncate();
-        DB::table('role_has_permissions')->truncate();
-        User::query()->delete();
-
-        // Create users with role-specific counts
         $this->createUsersWithRoles();
 
-        // Re-enable foreign key constraints
         Schema::enableForeignKeyConstraints();
     }
 
@@ -37,13 +30,18 @@ class UserSeeder extends Seeder
     private function createUsersWithRoles()
     {
         $roleDistribution = [
+            'gestionnaire' => 5,
+            'personnel' => 80,
+            'utilisateur' => 600,
+        ];
+
+        /*$roleDistribution = [
             'gestionnaire' => 1,
             'personnel' => 1,
             'utilisateur' => 1,
-        ];
+        ];*/
 
         foreach ($roleDistribution as $role => $count) {
-            // Process in chunks of 20 for better memory management
             $chunks = ceil($count / 20);
 
             for ($i = 0; $i < $chunks; $i++) {

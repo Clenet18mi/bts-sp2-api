@@ -14,7 +14,8 @@ class ReservationsSeeder extends Seeder
         $userIds = DB::table('users')->pluck('id')->toArray();
 
         $reservations = [];
-        $reservationsCount = round(count($vinylIds)*0.65);
+        $reservationsCount = round(count($vinylIds) * 0.65);
+        $batchSize = 500;
 
         for ($i = 0; $i < $reservationsCount; $i++) {
             $reservations[] = [
@@ -26,10 +27,14 @@ class ReservationsSeeder extends Seeder
                 'status' => $i === 0 ? 'pending' : 'active',
                 'notes' => $i === 0 ? 'First reservation request' : 'High priority reservation',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('reservations')->insert($reservations);
+            // Insert in batches to avoid memory issues
+            if (($i + 1) % $batchSize === 0 || $i === $reservationsCount - 1) {
+                DB::table('reservations')->insert($reservations);
+                $reservations = [];
+            }
+        }
     }
 }

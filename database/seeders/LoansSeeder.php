@@ -14,7 +14,8 @@ class LoansSeeder extends Seeder
         $vinylCopyIds = DB::table('vinyl_copies')->pluck('id')->toArray();
 
         $loans = [];
-        $loanCount = round(count($vinylCopyIds)*0.4);
+        $loanCount = round(count($vinylCopyIds) * 0.6);
+        $batchSize = 500;
 
         for ($i = 0; $i < $loanCount; $i++) {
             $loans[] = [
@@ -27,10 +28,13 @@ class LoansSeeder extends Seeder
                 'notes' => 'Loan example #' . ($i + 1),
                 'created_by_user_id' => $userIds[array_rand($userIds)],
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('loans')->insert($loans);
+            if (($i + 1) % $batchSize === 0 || $i === $loanCount - 1) {
+                DB::table('loans')->insert($loans);
+                $loans = [];
+            }
+        }
     }
 }

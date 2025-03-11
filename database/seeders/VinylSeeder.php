@@ -15,33 +15,35 @@ class VinylSeeder extends Seeder
     public function run(): void
     {
         $faker = Faker::create();
-        $vinylCount = 2500;
+        $vinylCount = 50000;
+        $batchSize = 500;
 
-        $vinyls = [];
-        for ($i = 0; $i < $vinylCount; $i++) {
-            $vinyls[] = [
-                'catalog_number' => $faker->regexify('[A-Z0-9]{3}-[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{1}'),
-                'title' => $faker->word . ' ' . $faker->word,
-                'album' => $faker->word . ' ' . $faker->word,
-                'description' => $faker->sentence(15),
-                'release_date' => $faker->date(),
-                'edition' => $faker->randomElement(['Première Pression UK', 'Sortie Originale US', 'Réédition']),
-                'format' => $faker->randomElement(['LP, 33 RPM', 'LP, 45 RPM', 'EP']),
-                'duration_minutes' => $faker->numberBetween(30, 80),
-                'dimensions' => '12" × 12"',
-                'weight' => $faker->randomFloat(2, 150, 300),
-                'cover_condition' => $faker->randomElement(['VG+', 'NM', 'VG', 'M']),
-                'track_list' => $this->generateTrackList($faker),
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
+        for ($i = 0; $i < $vinylCount; $i += $batchSize) {
+            $vinyls = [];
+            for ($j = 0; $j < $batchSize; $j++) {
+                $vinyls[] = [
+                    'catalog_number' => $faker->regexify('[A-Z0-9]{3}-[A-Z0-9]{4}-[A-Z0-9]{3}-[A-Z0-9]{1}'),
+                    'title' => $faker->word . ' ' . $faker->word,
+                    'album' => $faker->word . ' ' . $faker->word,
+                    'description' => $faker->sentence(15),
+                    'release_date' => $faker->date(),
+                    'edition' => $faker->randomElement(['Première Pression UK', 'Sortie Originale US', 'Réédition']),
+                    'format' => $faker->randomElement(['LP, 33 RPM', 'LP, 45 RPM', 'EP']),
+                    'duration_minutes' => $faker->numberBetween(30, 80),
+                    'dimensions' => '12" × 12"',
+                    'weight' => $faker->randomFloat(2, 150, 300),
+                    'cover_condition' => $faker->randomElement(['VG+', 'NM', 'VG', 'M']),
+                    'track_list' => $this->generateTrackList($faker),
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+
+            DB::table('vinyls')->insert($vinyls);
         }
 
-        DB::table('vinyls')->insert($vinyls);
-
         $vinylIds = DB::table('vinyls')->pluck('id')->toArray();
-
         $artistIds = DB::table('artists')->pluck('id')->toArray();
 
         $vinylArtists = [];
@@ -55,7 +57,9 @@ class VinylSeeder extends Seeder
             ];
         }
 
-        DB::table('vinyl_artists')->insert($vinylArtists);
+        foreach (array_chunk($vinylArtists, $batchSize) as $batch) {
+            DB::table('vinyl_artists')->insert($batch);
+        }
     }
 
     /**

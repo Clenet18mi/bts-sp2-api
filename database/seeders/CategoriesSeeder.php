@@ -13,8 +13,6 @@ class CategoriesSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Faker::create('fr_FR');
-
         // Main categories
         $mainCategories = [
             ['name' => 'Période', 'description' => 'Époques de production musicale'],

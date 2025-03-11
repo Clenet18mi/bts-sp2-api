@@ -11,7 +11,6 @@ class GenreSeeder extends Seeder
 {
     public function run()
     {
-        // Genres parents avec sous-genres
         $genres = [
             // Genres parents
             ['name' => 'Rock', 'description' => 'Genre musical rock', 'parent_genre_id' => null],
@@ -29,7 +28,7 @@ class GenreSeeder extends Seeder
             ['name' => 'Art Rock', 'description' => 'Genre musical art rock', 'parent_genre_id' => null],
             ['name' => 'Disco', 'description' => 'Genre musical disco', 'parent_genre_id' => null],
 
-            // Sous-genres
+            // Sub-genres
             ['name' => 'Classic Rock', 'description' => 'Genre musical classic rock', 'parent_genre_id' => 1],  // Parent : Rock
             ['name' => 'Punk Rock', 'description' => 'Genre musical punk rock', 'parent_genre_id' => 1],  // Parent : Rock
             ['name' => 'Post-punk', 'description' => 'Genre musical post-punk', 'parent_genre_id' => 2],  // Parent : Alternative

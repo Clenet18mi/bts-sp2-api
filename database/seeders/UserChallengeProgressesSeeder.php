@@ -19,7 +19,7 @@ class UserChallengeProgressesSeeder extends Seeder
         $challenges = DB::table('music_challenges')->pluck('id');
 
         $progresses = [];
-        $progressesCount = round(count($users)*0.3);
+        $progressesCount = round(count($users));
         for ($i = 0; $i < $progressesCount; $i++) {
             $isCompleted = $faker->boolean();
 

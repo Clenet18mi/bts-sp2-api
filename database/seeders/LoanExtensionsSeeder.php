@@ -13,7 +13,8 @@ class LoanExtensionsSeeder extends Seeder
         $loanIds = DB::table('loans')->pluck('id')->toArray();
         $userIds = DB::table('users')->pluck('id')->toArray();
 
-        $loanCount = round(count($loanIds)*0.2);
+        $loanCount = round(count($loanIds) * 0.2);
+        $batchSize = 500;
 
         $extensions = [];
         for ($i = 0; $i < $loanCount; $i++) {
@@ -25,10 +26,13 @@ class LoanExtensionsSeeder extends Seeder
                 'approved_by_user_id' => $userIds[array_rand($userIds)],
                 'approved_at' => Carbon::now(),
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('loan_extensions')->insert($extensions);
+            if (($i + 1) % $batchSize === 0 || $i === $loanCount - 1) {
+                DB::table('loan_extensions')->insert($extensions);
+                $extensions = [];
+            }
+        }
     }
 }

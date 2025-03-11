@@ -14,7 +14,8 @@ class LoanHistoriesSeeder extends Seeder
         $userIds = DB::table('users')->pluck('id')->toArray();
 
         $histories = [];
-        $historyCount = round(count($loanIds)*1.5);
+        $historyCount = round(count($loanIds) * 1.5);
+        $batchSize = 500;
 
         for ($i = 0; $i < $historyCount; $i++) {
             $histories[] = [
@@ -24,10 +25,14 @@ class LoanHistoriesSeeder extends Seeder
                 'performed_by_user_id' => $userIds[array_rand($userIds)],
                 'notes' => $i === 0 ? 'Création initiale du prêt' : 'Durée du prêt prolongée',
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('loan_histories')->insert($histories);
+            // Insert in batches to avoid memory issues
+            if (($i + 1) % $batchSize === 0 || $i === $historyCount - 1) {
+                DB::table('loan_histories')->insert($histories);
+                $histories = [];
+            }
+        }
     }
 }

@@ -15,7 +15,7 @@ class ArtistSeeder extends Seeder
     public function run(): void
     {
         $faker = Faker::create();
-        $artistsCount = 300;
+        $artistsCount = 350;
         $artists = [];
 
         for ($i = 0; $i < $artistsCount; $i++) {
