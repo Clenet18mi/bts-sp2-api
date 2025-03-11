@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('pref_key');
             $table->string('pref_value');
             $table->timestamp('updated_at')->nullable();
+            $table->timestamp('created_at')->nullable();
 
             // Clé composite pour éviter les doublons
             $table->unique(['user_id', 'pref_key']);
