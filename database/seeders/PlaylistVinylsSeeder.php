@@ -15,7 +15,7 @@ class PlaylistVinylsSeeder extends Seeder
 
         $playlistVinyls = [];
         $playlistVinylsCount = round(count($vinyls) * 0.1);
-        $batchSize = 500;
+        $batchSize = 200;
 
         for ($i = 0; $i < $playlistVinylsCount; $i++) {
             $playlistVinyls[] = [
