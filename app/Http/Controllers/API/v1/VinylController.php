@@ -45,15 +45,15 @@ class VinylController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show(Vinyl $vinyl)
+    public function show($id)
     {
-        if (!Auth::user()->can('vinyls_view_any')) {
+        if (!Auth::user()->can('vinyls_show_any')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
-        DB::table('');
 
-        return Vinyl::with([])
-        )
+        return Vinyl::with(['genre'])
+            ->where('id','=',$id)
+            ->get();
     }
 
     /**

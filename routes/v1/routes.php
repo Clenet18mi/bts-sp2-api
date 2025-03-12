@@ -18,6 +18,7 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
+        Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
     });
 });
 
