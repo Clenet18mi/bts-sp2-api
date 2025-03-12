@@ -12,14 +12,18 @@ class VinylController extends BaseController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        if (!Auth::user()->can('vinyls-view-any')) {
+        if (!Auth::user()->can('vinyls_view_any')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        $vinyls = DB::table('vinyls')->get();
-        return $this->sendResponse($vinyls);
+        return $this->filter(
+            $request,
+            new Vinyl(),
+            // Whitelisted columns for filtering
+            []
+        );
     }
 
     /**
