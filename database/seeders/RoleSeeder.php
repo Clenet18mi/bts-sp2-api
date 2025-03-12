@@ -26,7 +26,8 @@ class RoleSeeder extends Seeder
             'borrow_vinyls',
             'rate_vinyls',
             'vinyls_view_any',
-            'vinyls_book_any'
+            'vinyls_book_any',
+            'vinyls_show_any'
         ];
 
         // Create permissions
@@ -41,15 +42,16 @@ class RoleSeeder extends Seeder
             'gestionnaire' => [
                 'manage_users', 'manage_vinyls', 'manage_loans',
                 'view_reports', 'moderate_content', 'configure_system',
-                'vinyls_view_any'
+                'vinyls_view_any','vinyls_show_any'
             ],
             'personnel' => [
                 'manage_vinyls', 'manage_loans', 'view_reports',
-                'vinyls_view_any'
+                'vinyls_view_any','vinyls_show_any'
             ],
             'utilisateur' => [
                 'borrow_vinyls', 'rate_vinyls',
-                'vinyls_view_any'
+                'vinyls_view_any','vinyls_book_any',
+                'vinyls_show_any'
             ]
         ];
 
