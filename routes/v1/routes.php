@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\v1\AuthController;
 use App\Http\Controllers\API\v1\URLDecodeController;
+use App\Http\Controllers\API\v1\VinylController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,9 @@ Route::prefix('v1')->group(function () {
 
     // Private routes
     Route::middleware('auth:sanctum')->group(function () {
+
+        Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
+        Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
     });
 });
 
