@@ -7,9 +7,14 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Faker\Factory as Faker;
 
-class MusicChallengesSeeder extends Seeder
+class MusicChallengesSeeder extends SeederTemplate
 {
-    public function run(): void
+    protected function prepare(): void
+    {
+        $this->totalItems = 5;
+    }
+
+    protected function seed(): void
     {
         $faker = Faker::create('fr_FR');
 
@@ -31,7 +36,8 @@ class MusicChallengesSeeder extends Seeder
         $genreOptions = ['rock', 'jazz', 'pop', 'hip-hop', 'classique', 'blues'];
 
         $challenges = [];
-        for ($i = 0; $i < 5; $i++) {
+
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $challenges[] = [
                 'name' => $faker->randomElement($challengeNames),
                 'description' => $faker->randomElement($challengeDescriptions),
@@ -44,9 +50,12 @@ class MusicChallengesSeeder extends Seeder
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now()
             ];
-        }
 
-        DB::table('music_challenges')->insert($challenges);
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('music_challenges', $challenges);
+                $challenges = [];
+            }
+        }
     }
 
     private function generateChallengeRequirements($faker, $eraOptions, $genreOptions)

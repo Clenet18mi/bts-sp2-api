@@ -7,14 +7,15 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Faker\Factory as Faker;
 
-class MaintenancesSeeder extends Seeder
+class MaintenancesSeeder extends SeederTemplate
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    protected function prepare(): void
     {
-        // Ensure we have vinyl copies and users to reference
+        $this->totalItems = 600;
+    }
+
+    protected function seed(): void
+    {
         $vinylCopyIds = DB::table('vinyl_copies')->pluck('id');
         $userIds = DB::table('users')->pluck('id');
 
@@ -30,7 +31,6 @@ class MaintenancesSeeder extends Seeder
 
         $faker = Faker::create('fr_FR');
 
-        // Maintenance types in French
         $maintenanceTypes = [
             'nettoyage' => 'Nettoyage de base',
             'réparation_légère' => 'Réparation légère',
@@ -39,7 +39,6 @@ class MaintenancesSeeder extends Seeder
             'expertise' => 'Expertise technique'
         ];
 
-        // Maintenance statuses in French
         $maintenanceStatuses = [
             'planifié' => 'planned',
             'en_cours' => 'in_progress',
@@ -48,14 +47,12 @@ class MaintenancesSeeder extends Seeder
         ];
 
         $maintenances = [];
-        $maintenanceCount = 600;
 
-        for ($i = 0; $i < $maintenanceCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $startDate = $faker->dateTimeBetween('-2 years', 'now');
             $endDate = $faker->optional(0.7)->dateTimeBetween($startDate, '+3 months');
             $status = $faker->randomElement(array_keys($maintenanceStatuses));
 
-            // Adjust end date logic based on status
             if ($status === 'planifié') {
                 $endDate = null;
             }
@@ -72,11 +69,11 @@ class MaintenancesSeeder extends Seeder
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-        }
 
-        // Insérer les données par lots pour éviter les problèmes de mémoire
-        foreach (array_chunk($maintenances, 50) as $chunk) {
-            DB::table('maintenances')->insert($chunk);
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('maintenances', $maintenances);
+                $maintenances = [];
+            }
         }
     }
 }

@@ -2,20 +2,29 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 
-class PlaylistsSeeder extends Seeder
+class PlaylistsSeeder extends SeederTemplate
 {
-    public function run(): void
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
     {
         $userIds = DB::table('users')->pluck('id')->toArray();
+        $this->totalItems = intval(round(count($userIds) * 0.7));
+    }
 
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
+        $userIds = DB::table('users')->pluck('id')->toArray();
         $playlists = [];
-        $playlistsCount = intval(round(count($userIds) * 0.7));
-        $batchSize = 500;
+        $playlistsCount = $this->totalItems;
 
         for ($i = 0; $i < $playlistsCount; $i++) {
             $playlists[] = [
@@ -30,9 +39,8 @@ class PlaylistsSeeder extends Seeder
             ];
 
             // Insert in batches to avoid memory issues
-            if (($i + 1) % $batchSize === 0 || $i === $playlistsCount - 1) {
-                DB::table('playlists')->insert($playlists);
-                $playlists = [];
+            if (($i + 1) % $this->batchSize === 0 || $i === $playlistsCount - 1) {
+                $this->batchInsert('playlists', $playlists);
             }
         }
     }

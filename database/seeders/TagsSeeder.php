@@ -2,15 +2,40 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class TagsSeeder extends Seeder
+class TagsSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
+     * Prepare the seeder by calculating total items
      */
-    public function run(): void
+    protected function prepare(): void
+    {
+        $tags = [
+            'Nouveau',
+            'Rare',
+            'Collector',
+            'Import',
+            'Limité',
+            'Réédition',
+            'Original',
+            'Promotion',
+            'Stock limité',
+            'Tendance',
+            'Top ventes',
+            'Coup de cœur',
+            'Recommandé',
+            'Édition spéciale',
+            'Première édition'
+        ];
+
+        $this->totalItems = count($tags);
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
     {
         $tags = [
             'Nouveau',
@@ -31,7 +56,6 @@ class TagsSeeder extends Seeder
         ];
 
         $insertTags = [];
-
         foreach ($tags as $tag) {
             $insertTags[] = [
                 'name' => $tag,
@@ -40,9 +64,7 @@ class TagsSeeder extends Seeder
             ];
         }
 
-        // Insert the data in chunks
-        foreach (array_chunk($insertTags, 20) as $chunk) {
-            DB::table('tags')->insert($chunk);
-        }
+        // Use the batchInsert method from the template
+        $this->batchInsert('tags', $insertTags, 20);
     }
 }

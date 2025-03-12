@@ -6,18 +6,22 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
-class LoanHistoriesSeeder extends Seeder
+class LoanHistoriesSeeder extends SeederTemplate
 {
-    public function run(): void
+    protected function prepare(): void
+    {
+        $loanIds = DB::table('loans')->pluck('id')->toArray();
+        $this->totalItems = round(count($loanIds) * 1.5);
+    }
+
+    protected function seed(): void
     {
         $loanIds = DB::table('loans')->pluck('id')->toArray();
         $userIds = DB::table('users')->pluck('id')->toArray();
 
         $histories = [];
-        $historyCount = round(count($loanIds) * 1.5);
-        $batchSize = 500;
 
-        for ($i = 0; $i < $historyCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $histories[] = [
                 'loan_id' => $loanIds[array_rand($loanIds)],
                 'action' => $i === 0 ? 'loan_created' : 'loan_extended',
@@ -28,9 +32,8 @@ class LoanHistoriesSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ];
 
-            // Insert in batches to avoid memory issues
-            if (($i + 1) % $batchSize === 0 || $i === $historyCount - 1) {
-                DB::table('loan_histories')->insert($histories);
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('loan_histories', $histories);
                 $histories = [];
             }
         }

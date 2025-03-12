@@ -2,29 +2,41 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Faker\Factory as Faker;
 
-class UserChallengeProgressesSeeder extends Seeder
+class UserChallengeProgressesSeeder extends SeederTemplate
 {
-    public function run(): void
+    /**
+     * Faker instance
+     */
+    protected $faker;
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
     {
-        $faker = Faker::create('fr_FR');
+        $this->faker = Faker::create('fr_FR');
+        $users = DB::table('users')->pluck('id');
+        $this->totalItems = round(count($users)); // One progress per user
+    }
 
-        DB::table('user_challenge_progresses')->truncate();
-
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
         $users = DB::table('users')->pluck('id');
         $challenges = DB::table('music_challenges')->pluck('id');
-
         $progresses = [];
-        $progressesCount = round(count($users));
-        for ($i = 0; $i < $progressesCount; $i++) {
-            $isCompleted = $faker->boolean();
 
-            $progressValue = $isCompleted ? $faker->numberBetween(10, 100) : $faker->numberBetween(1, 9);
-            $earnedPoints = $isCompleted ? $faker->numberBetween(50, 200) : 0;
+        for ($i = 0; $i < $this->totalItems; $i++) {
+            $isCompleted = $this->faker->boolean();
+
+            $progressValue = $isCompleted ? $this->faker->numberBetween(10, 100) : $this->faker->numberBetween(1, 9);
+            $earnedPoints = $isCompleted ? $this->faker->numberBetween(50, 200) : 0;
 
             $progresses[] = [
                 'user_id' => $users->random(),
@@ -33,12 +45,17 @@ class UserChallengeProgressesSeeder extends Seeder
                 'is_completed' => $isCompleted,
                 'completed_at' => $isCompleted ? Carbon::now() : null,
                 'earned_points' => $earnedPoints,
-                'badge_awarded' => $isCompleted ? $faker->boolean() : false,
+                'badge_awarded' => $isCompleted ? $this->faker->boolean() : false,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ];
-        }
 
-        DB::table('user_challenge_progresses')->insert($progresses);
+            // Insert in batches to avoid memory issues
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                DB::table('user_challenge_progresses')->insert($progresses);
+                $progresses = [];
+                $this->advanceProgress(count($progresses));
+            }
+        }
     }
 }

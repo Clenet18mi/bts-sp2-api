@@ -6,18 +6,22 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
-class LoansSeeder extends Seeder
+class LoansSeeder extends SeederTemplate
 {
-    public function run(): void
+    protected function prepare(): void
+    {
+        $vinylCopyIds = DB::table('vinyl_copies')->pluck('id')->toArray();
+        $this->totalItems = round(count($vinylCopyIds) * 0.6);
+    }
+
+    protected function seed(): void
     {
         $userIds = DB::table('users')->pluck('id')->toArray();
         $vinylCopyIds = DB::table('vinyl_copies')->pluck('id')->toArray();
 
         $loans = [];
-        $loanCount = round(count($vinylCopyIds) * 0.6);
-        $batchSize = 500;
 
-        for ($i = 0; $i < $loanCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $loans[] = [
                 'user_id' => $userIds[array_rand($userIds)],
                 'copy_id' => $vinylCopyIds[array_rand($vinylCopyIds)],
@@ -31,8 +35,8 @@ class LoansSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ];
 
-            if (($i + 1) % $batchSize === 0 || $i === $loanCount - 1) {
-                DB::table('loans')->insert($loans);
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('loans', $loans);
                 $loans = [];
             }
         }

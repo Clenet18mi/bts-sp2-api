@@ -3,13 +3,29 @@
 namespace Database\Seeders;
 
 use App\Models\Genre;
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class GenreSeeder extends Seeder
+class GenreSeeder extends SeederTemplate
 {
-    public function run()
+    /**
+     * Total genres to create
+     */
+    protected int $mainGenreCount = 13; // 13 parent genres
+    protected int $subGenreCount = 10;  // 10 sub-genres
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
+    {
+        $this->totalItems = $this->mainGenreCount + $this->subGenreCount; // Total = main genres + sub-genres
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
     {
         $genres = [
             // Genres parents
@@ -41,14 +57,22 @@ class GenreSeeder extends Seeder
             ['name' => 'Black Metal', 'description' => 'Genre musical black metal', 'parent_genre_id' => 10],  // Parent : Metal
         ];
 
-        try {
-            DB::transaction(function () use ($genres) {
-                foreach ($genres as $genre) {
-                    Genre::create($genre);
-                }
-            });
-        } catch (\Exception $e) {
-            Log::error('Erreur lors de l\'insertion des genres : ' . $e->getMessage());
+        // Insert genres in batches
+        $genreInserts = [];
+        foreach ($genres as $genre) {
+            $genreInserts[] = [
+                'name' => $genre['name'],
+                'description' => $genre['description'],
+                'parent_genre_id' => $genre['parent_genre_id'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+
+        // Insert main genres in batches
+        foreach (array_chunk($genreInserts, $this->batchSize) as $chunk) {
+            DB::table('genres')->insert($chunk);
+            $this->advanceProgress(count($chunk)); // Track progress
         }
     }
 }

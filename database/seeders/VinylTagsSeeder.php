@@ -2,16 +2,20 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 
-class VinylTagsSeeder extends Seeder
+class VinylTagsSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
+     * Total records to create
      */
-    public function run(): void
+    protected int $totalItems = 0;
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
     {
         $vinylIds = DB::table('vinyls')->pluck('id');
         $tagIds = DB::table('tags')->pluck('id');
@@ -26,14 +30,24 @@ class VinylTagsSeeder extends Seeder
             return;
         }
 
-        $faker = Faker::create('fr_FR');
+        // Set the total records count (based on vinyls and tags)
+        $this->totalItems = count($vinylIds) * 5; // Assuming average 5 tags per vinyl
+    }
 
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
+        $vinylIds = DB::table('vinyls')->pluck('id');
+        $tagIds = DB::table('tags')->pluck('id');
+
+        $faker = Faker::create('fr_FR');
         $vinylTags = [];
         $uniqueTagAssociations = [];
 
         foreach ($vinylIds as $vinylId) {
             $tagCount = $faker->numberBetween(0, 5);
-
             $selectedTags = $faker->randomElements($tagIds, $tagCount);
 
             foreach ($selectedTags as $tagId) {
@@ -50,9 +64,10 @@ class VinylTagsSeeder extends Seeder
             }
         }
 
-        // Insert the data in chunks to avoid memory issues
-        foreach (array_chunk($vinylTags, 100) as $chunk) {
+        // Insert the data in chunks
+        foreach (array_chunk($vinylTags, $this->batchSize) as $chunk) {
             DB::table('vinyl_tags')->insert($chunk);
+            $this->advanceProgress(count($chunk)); // Track progress after each batch
         }
     }
 }

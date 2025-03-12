@@ -6,21 +6,17 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 
-class PublisherContactsSeeder extends Seeder
+class PublisherContactsSeeder extends SeederTemplate
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    protected function prepare(): void
     {
-        // Ensure we have publishers to reference
         $publisherIds = DB::table('publishers')->pluck('id');
+        $this->totalItems = $publisherIds->count(); // Count the number of publishers
+    }
 
-        if ($publisherIds->isEmpty()) {
-            $this->command->warn('Aucun éditeur trouvé. Veuillez d\'abord peupler la table des éditeurs.');
-            return;
-        }
-
+    protected function seed(): void
+    {
+        $publisherIds = DB::table('publishers')->pluck('id');
         $faker = Faker::create('fr_FR');
 
         $contactTypes = [
@@ -34,7 +30,6 @@ class PublisherContactsSeeder extends Seeder
         $publisherContacts = [];
 
         foreach ($publisherIds as $publisherId) {
-            // 1-3 contacts per publisher
             $contactCount = $faker->numberBetween(1, 3);
 
             for ($i = 0; $i < $contactCount; $i++) {
@@ -53,9 +48,8 @@ class PublisherContactsSeeder extends Seeder
             }
         }
 
-        // Insert in chunks
         foreach (array_chunk($publisherContacts, 100) as $chunk) {
-            DB::table('publisher_contacts')->insert($chunk);
+            $this->batchInsert('publisher_contacts', $chunk);
         }
     }
 }

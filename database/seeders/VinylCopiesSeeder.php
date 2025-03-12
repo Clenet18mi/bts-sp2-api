@@ -2,18 +2,68 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Faker\Factory as Faker;
 
-class VinylCopiesSeeder extends Seeder
+class VinylCopiesSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
+     * Faker instance
      */
-    public function run(): void
+    protected $faker;
+
+    /**
+     * Statuses for vinyl copies
+     */
+    protected array $statuses = [
+        'disponible' => 'disponible',
+        'emprunté' => 'borrowed',
+        'en_réparation' => 'under_repair',
+        'perdu' => 'lost'
+    ];
+
+    /**
+     * Conditions for vinyl copies
+     */
+    protected array $conditions = [
+        'parfait' => 'mint',
+        'presque_neuf' => 'near_mint',
+        'très_bon' => 'very_good',
+        'bon' => 'good',
+        'passable' => 'fair',
+        'mauvais' => 'poor'
+    ];
+
+    /**
+     * Suppliers for vinyl copies
+     */
+    protected array $suppliers = [
+        'Disquaire local',
+        'Marché en ligne',
+        'Collectionneur privé',
+        'Vente aux enchères',
+        'Distributeur de musique'
+    ];
+
+    /**
+     * Locations for vinyl copies
+     */
+    protected array $locations = [
+        'Rayon principal',
+        'Réserve',
+        'Vitrine',
+        'Salle d\'exposition',
+        'Entrepôt',
+        'Bureau d\'archivage'
+    ];
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
     {
+        $this->faker = Faker::create('fr_FR');
         $vinylIds = DB::table('vinyls')->pluck('id');
 
         if ($vinylIds->isEmpty()) {
@@ -21,67 +71,43 @@ class VinylCopiesSeeder extends Seeder
             return;
         }
 
-        $faker = Faker::create('fr_FR');
+        $this->totalItems = 35000; // Total number of vinyl copies to create
+    }
 
-        $statuses = [
-            'disponible' => 'disponible',
-            'emprunté' => 'borrowed',
-            'en_réparation' => 'under_repair',
-            'perdu' => 'lost'
-        ];
-
-        $conditions = [
-            'parfait' => 'mint',
-            'presque_neuf' => 'near_mint',
-            'très_bon' => 'very_good',
-            'bon' => 'good',
-            'passable' => 'fair',
-            'mauvais' => 'poor'
-        ];
-
-        $suppliers = [
-            'Disquaire local',
-            'Marché en ligne',
-            'Collectionneur privé',
-            'Vente aux enchères',
-            'Distributeur de musique'
-        ];
-
-        $locations = [
-            'Rayon principal',
-            'Réserve',
-            'Vitrine',
-            'Salle d\'exposition',
-            'Entrepôt',
-            'Bureau d\'archivage'
-        ];
-
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
+        $vinylIds = DB::table('vinyls')->pluck('id');
         $vinylCopies = [];
-        $copiesCount = 35000;
 
-        for ($i = 0; $i < $copiesCount; $i++) {
-            $acquisitionDate = $faker->optional()->dateTimeBetween('-5 years', 'now');
-            $lastInventoryDate = $acquisitionDate ? $faker->optional()->dateTimeBetween($acquisitionDate, 'now') : null;
+        for ($i = 0; $i < $this->totalItems; $i++) {
+            $acquisitionDate = $this->faker->optional()->dateTimeBetween('-5 years', 'now');
+            $lastInventoryDate = $acquisitionDate ? $this->faker->optional()->dateTimeBetween($acquisitionDate, 'now') : null;
 
             $vinylCopies[] = [
-                'vinyl_id' => $faker->randomElement($vinylIds),
-                'barcode' => $faker->unique()->ean13(),
-                'physical_condition' => $faker->randomElement(array_keys($conditions)),
-                'location' => $faker->optional()->randomElement($locations),
+                'vinyl_id' => $this->faker->randomElement($vinylIds),
+                'barcode' => $this->faker->unique()->ean13(),
+                'physical_condition' => $this->faker->randomElement(array_keys($this->conditions)),
+                'location' => $this->faker->optional()->randomElement($this->locations),
                 'acquisition_date' => $acquisitionDate ? Carbon::instance($acquisitionDate)->format('Y-m-d') : null,
-                'price' => $faker->optional()->randomFloat(2, 5, 200),
-                'supplier' => $faker->optional()->randomElement($suppliers),
-                'status' => $faker->randomElement(array_keys($statuses)),
-                'circulation_count' => $faker->numberBetween(0, 50),
+                'price' => $this->faker->optional()->randomFloat(2, 5, 200),
+                'supplier' => $this->faker->optional()->randomElement($this->suppliers),
+                'status' => $this->faker->randomElement(array_keys($this->statuses)),
+                'circulation_count' => $this->faker->numberBetween(0, 50),
                 'last_inventory_date' => $lastInventoryDate ? Carbon::instance($lastInventoryDate)->format('Y-m-d') : null,
-                'notes' => $faker->optional()->paragraph(),
+                'notes' => $this->faker->optional()->paragraph(),
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-        }
 
-        foreach (array_chunk($vinylCopies, 50) as $chunk) {
-            DB::table('vinyl_copies')->insert($chunk);
+            // Insert in batches to avoid memory issues
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('vinyl_copies', $vinylCopies, $this->batchSize);
+                $vinylCopies = [];
+                $this->advanceProgress(count($vinylCopies));
+            }
         }
     }
 }

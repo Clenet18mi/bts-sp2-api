@@ -2,17 +2,22 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 
-class VinylCategoriesSeeder extends Seeder
+class VinylCategoriesSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
+     * Faker instance
      */
-    public function run(): void
+    protected $faker;
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
     {
+        $this->faker = Faker::create('fr_FR');
         $vinylIds = DB::table('vinyls')->pluck('id');
         $categoryIds = DB::table('categories')->pluck('id');
 
@@ -26,15 +31,27 @@ class VinylCategoriesSeeder extends Seeder
             return;
         }
 
-        $faker = Faker::create('fr_FR');
+        // Calculate total items based on vinyls and their random category count
+        $this->totalItems = 0;
+        foreach ($vinylIds as $vinylId) {
+            $this->totalItems += $this->faker->numberBetween(1, 3);
+        }
+    }
 
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
+        $vinylIds = DB::table('vinyls')->pluck('id');
+        $categoryIds = DB::table('categories')->pluck('id');
         $vinylCategories = [];
         $uniqueAssociations = [];
 
         foreach ($vinylIds as $vinylId) {
-            // Each vinyl can have 2-4 categories
-            $categoryCount = $faker->numberBetween(1, 3);
-            $selectedCategories = $faker->randomElements($categoryIds, $categoryCount);
+            // Each vinyl can have 1-3 categories
+            $categoryCount = $this->faker->numberBetween(1, 3);
+            $selectedCategories = $this->faker->randomElements($categoryIds, $categoryCount);
 
             foreach ($selectedCategories as $categoryId) {
                 $key = $vinylId . '-' . $categoryId;
@@ -51,9 +68,7 @@ class VinylCategoriesSeeder extends Seeder
             }
         }
 
-        // Insert in chunks
-        foreach (array_chunk($vinylCategories, 100) as $chunk) {
-            DB::table('vinyl_categories')->insert($chunk);
-        }
+        // Use the batchInsert method from the template
+        $this->batchInsert('vinyl_categories', $vinylCategories, 100);
     }
 }

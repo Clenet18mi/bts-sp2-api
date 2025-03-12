@@ -2,16 +2,29 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 
-class CategoriesSeeder extends Seeder
+class CategoriesSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
+     * Total categories to create
      */
-    public function run(): void
+    protected int $mainCategoryCount = 3; // We have 3 main categories
+    protected int $subCategoryCount = 18; // Subcategories count (6 + 5 + 7)
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
+    {
+        $this->totalItems = $this->mainCategoryCount + $this->subCategoryCount; // Total = main categories + subcategories
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
     {
         // Main categories
         $mainCategories = [
@@ -21,16 +34,25 @@ class CategoriesSeeder extends Seeder
         ];
 
         $mainCategoryIds = [];
+        $categoryInserts = [];
         foreach ($mainCategories as $category) {
-            $id = DB::table('categories')->insertGetId([
+            $categoryInserts[] = [
                 'name' => $category['name'],
                 'description' => $category['description'],
                 'parent_category_id' => null,
                 'created_at' => now(),
                 'updated_at' => now(),
-            ]);
-            $mainCategoryIds[] = $id;
+            ];
         }
+
+        // Insert main categories in batches
+        foreach (array_chunk($categoryInserts, $this->batchSize) as $chunk) {
+            DB::table('categories')->insert($chunk);
+            $this->advanceProgress(count($chunk)); // Track progress
+        }
+
+        // Get IDs of inserted main categories
+        $mainCategoryIds = DB::table('categories')->whereNull('parent_category_id')->pluck('id')->toArray();
 
         // Subcategories
         $subCategories = [
@@ -61,20 +83,28 @@ class CategoriesSeeder extends Seeder
             ]
         ];
 
+        // Insert subcategories
+        $subCategoryInserts = [];
         foreach ($subCategories as $categoryGroup) {
             $parentId = DB::table('categories')
                 ->where('name', $categoryGroup['parent'])
                 ->value('id');
 
             foreach ($categoryGroup['subcategories'] as $subcategoryName) {
-                DB::table('categories')->insert([
+                $subCategoryInserts[] = [
                     'name' => $subcategoryName,
                     'description' => 'Sous-catégorie de ' . $categoryGroup['parent'],
                     'parent_category_id' => $parentId,
                     'created_at' => now(),
                     'updated_at' => now(),
-                ]);
+                ];
             }
+        }
+
+        // Insert subcategories in batches
+        foreach (array_chunk($subCategoryInserts, $this->batchSize) as $chunk) {
+            DB::table('categories')->insert($chunk);
+            $this->advanceProgress(count($chunk)); // Track progress
         }
     }
 }

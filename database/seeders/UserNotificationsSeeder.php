@@ -2,21 +2,29 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
-class UserNotificationsSeeder extends Seeder
+class UserNotificationsSeeder extends SeederTemplate
 {
-    public function run(): void
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
+    {
+        $userIds = DB::table('users')->pluck('id')->toArray();
+        $this->totalItems = round(count($userIds) * 3);
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
     {
         $userIds = DB::table('users')->pluck('id')->toArray();
 
         $notifications = [];
-        $notificationsCount = round(count($userIds) * 3);
-        $batchSize = 500;
-
-        for ($i = 0; $i < $notificationsCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $notifications[] = [
                 'user_id' => $userIds[array_rand($userIds)],
                 'type' => $i === 0 ? 'rappel_emprunt' : 'réservation_disponible',
@@ -33,9 +41,10 @@ class UserNotificationsSeeder extends Seeder
             ];
 
             // Insert in batches to avoid memory issues
-            if (($i + 1) % $batchSize === 0 || $i === $notificationsCount - 1) {
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
                 DB::table('user_notifications')->insert($notifications);
                 $notifications = [];
+                $this->advanceProgress(count($notifications));
             }
         }
     }

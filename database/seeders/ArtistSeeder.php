@@ -2,52 +2,86 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 use Carbon\Carbon;
 
-class ArtistSeeder extends Seeder
+class ArtistSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
+     * Total artists to create
      */
-    public function run(): void
-    {
-        $faker = Faker::create();
-        $artistsCount = 350;
-        $artists = [];
+    protected int $artistCount = 350;
 
-        for ($i = 0; $i < $artistsCount; $i++) {
-            $artists[] = [
-                'name' => $faker->company,
-                'formed_date' => $faker->date('Y-m-d', '1980-01-01'),
-                'disbanded_date' => $faker->optional()->date('Y-m-d'),
-                'origin' => $faker->city . ', ' . $faker->country,
-                'biography' => $faker->paragraph,
-                'website' => $faker->url,
-                'image_url' => $faker->imageUrl(640, 480, 'business'),
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now(),
-            ];
+    /**
+     * Faker instance
+     */
+    protected $faker;
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
+    {
+        $this->faker = Faker::create();
+
+        // We're creating artists and their aliases, so the total is the artist count plus the aliases
+        $this->totalItems = $this->artistCount * 2; // Assuming aliases for each artist
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
+        // Create artist records in batches
+        for ($i = 0; $i < $this->artistCount; $i += $this->batchSize) {
+            $artists = [];
+            $currentBatchSize = min($this->batchSize, $this->artistCount - $i);
+
+            for ($j = 0; $j < $currentBatchSize; $j++) {
+                $artists[] = [
+                    'name' => $this->faker->company,
+                    'formed_date' => $this->faker->date('Y-m-d', '1980-01-01'),
+                    'disbanded_date' => $this->faker->optional()->date('Y-m-d'),
+                    'origin' => $this->faker->city . ', ' . $this->faker->country,
+                    'biography' => $this->faker->paragraph,
+                    'website' => $this->faker->url,
+                    'image_url' => $this->faker->imageUrl(640, 480, 'business'),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+            }
+
+            // Use direct DB insertion for batch
+            DB::table('artists')->insert($artists);
+
+            // Update progress
+            $this->advanceProgress($currentBatchSize);
         }
 
-        // Insert fake artists
-        DB::table('artists')->insert($artists);
-
+        // Create artist aliases
         $artistIds = DB::table('artists')->pluck('id')->toArray();
         $aliases = [];
+
         foreach ($artistIds as $artistId) {
             $aliases[] = [
                 'artist_id' => $artistId,
-                'alias_name' => $faker->word,
-                'context' => $faker->sentence,
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now(),
+                'alias_name' => $this->faker->word,
+                'context' => $this->faker->sentence,
+                'created_at' => now(),
+                'updated_at' => now(),
             ];
+
+            // Insert in batches to avoid memory issues
+            if (count($aliases) >= $this->batchSize) {
+                $this->batchInsert('artist_aliases', $aliases);
+            }
         }
 
-        // Insert fake aliases
-        DB::table('artist_aliases')->insert($aliases);
+        // Insert any remaining aliases
+        if (!empty($aliases)) {
+            $this->batchInsert('artist_aliases', $aliases);
+        }
     }
 }

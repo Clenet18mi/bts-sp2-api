@@ -6,18 +6,22 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
-class PenaltiesSeeder extends Seeder
+class PenaltiesSeeder extends SeederTemplate
 {
-    public function run(): void
+    protected function prepare(): void
+    {
+        $loanIds = DB::table('loans')->pluck('id')->toArray();
+        $this->totalItems = round(count($loanIds) * 0.2);
+    }
+
+    protected function seed(): void
     {
         $loanIds = DB::table('loans')->pluck('id')->toArray();
         $userIds = DB::table('users')->pluck('id')->toArray();
 
         $penalties = [];
-        $penaltiesCount = round(count($loanIds) * 0.2);
-        $batchSize = 500;
 
-        for ($i = 0; $i < $penaltiesCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $penalties[] = [
                 'user_id' => $userIds[array_rand($userIds)],
                 'loan_id' => $loanIds[array_rand($loanIds)],
@@ -32,8 +36,8 @@ class PenaltiesSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ];
 
-            if (($i + 1) % $batchSize === 0 || $i === $penaltiesCount - 1) {
-                DB::table('penalties')->insert($penalties);
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('penalties', $penalties);
                 $penalties = [];
             }
         }

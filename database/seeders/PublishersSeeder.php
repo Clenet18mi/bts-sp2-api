@@ -7,24 +7,24 @@ use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 use Carbon\Carbon;
 
-class PublishersSeeder extends Seeder
+class PublishersSeeder extends SeederTemplate
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    protected function prepare(): void
+    {
+        $this->totalItems = 750; // Set the number of publishers to create
+    }
+
+    protected function seed(): void
     {
         $faker = Faker::create('fr_FR');
 
         $publishers = [];
-        $publisherCount = 750;
-
         $countries = [
             'France', 'États-Unis', 'Royaume-Uni', 'Allemagne', 'Italie',
             'Japon', 'Canada', 'Australie', 'Pays-Bas', 'Suède'
         ];
 
-        for ($i = 0; $i < $publisherCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $foundedDate = $faker->optional(0.8)->dateTimeBetween('-70 years', '-5 years');
 
             $publishers[] = [
@@ -38,9 +38,9 @@ class PublishersSeeder extends Seeder
             ];
         }
 
-        // Insert in chunks
+        // Insert in chunks to avoid memory issues
         foreach (array_chunk($publishers, 50) as $chunk) {
-            DB::table('publishers')->insert($chunk);
+            $this->batchInsert('publishers', $chunk);
         }
     }
 }

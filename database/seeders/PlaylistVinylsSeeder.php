@@ -6,18 +6,22 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
-class PlaylistVinylsSeeder extends Seeder
+class PlaylistVinylsSeeder extends SeederTemplate
 {
-    public function run(): void
+    protected function prepare(): void
+    {
+        $playlists = DB::table('playlists')->pluck('id')->toArray();
+        $this->totalItems = round(count($playlists) * 0.1);
+    }
+
+    protected function seed(): void
     {
         $playlists = DB::table('playlists')->pluck('id')->toArray();
         $vinyls = DB::table('vinyls')->pluck('id')->toArray();
 
         $playlistVinyls = [];
-        $playlistVinylsCount = round(count($vinyls) * 0.1);
-        $batchSize = 200;
 
-        for ($i = 0; $i < $playlistVinylsCount; $i++) {
+        for ($i = 0; $i < $this->totalItems; $i++) {
             $playlistVinyls[] = [
                 'playlist_id' => $playlists[array_rand($playlists)],
                 'vinyl_id' => $vinyls[array_rand($vinyls)],
@@ -26,9 +30,8 @@ class PlaylistVinylsSeeder extends Seeder
                 'updated_at' => Carbon::now(),
             ];
 
-            // Insert in batches to avoid memory issues
-            if (($i + 1) % $batchSize === 0 || $i === $playlistVinylsCount - 1) {
-                DB::table('playlist_vinyls')->insert($playlistVinyls);
+            if (($i + 1) % $this->batchSize === 0 || $i === $this->totalItems - 1) {
+                $this->batchInsert('playlist_vinyls', $playlistVinyls);
                 $playlistVinyls = [];
             }
         }

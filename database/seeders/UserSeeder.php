@@ -2,58 +2,55 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-class UserSeeder extends Seeder
+class UserSeeder extends SeederTemplate
 {
     /**
-     * Run the database seeds.
-     *
-     * @return void
+     * Role distribution for users
      */
-    public function run()
+    protected array $roleDistribution = [
+        'gestionnaire' => 5,
+        'personnel' => 80,
+        'utilisateur' => 600,
+    ];
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
+    {
+        // Calculate total number of users to create
+        $this->totalItems = array_sum($this->roleDistribution);
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
     {
         // Temporarily disable foreign key constraints for faster seeding
         Schema::disableForeignKeyConstraints();
 
-        $this->createUsersWithRoles();
-
-        Schema::enableForeignKeyConstraints();
-    }
-
-    /**
-     * Create users with specific roles and proper email format.
-     */
-    private function createUsersWithRoles()
-    {
-        $roleDistribution = [
-            'gestionnaire' => 5,
-            'personnel' => 80,
-            'utilisateur' => 600,
-        ];
-
-        /*$roleDistribution = [
-            'gestionnaire' => 1,
-            'personnel' => 1,
-            'utilisateur' => 1,
-        ];*/
-
-        foreach ($roleDistribution as $role => $count) {
-            $chunks = ceil($count / 20);
+        foreach ($this->roleDistribution as $role => $count) {
+            $chunks = ceil($count / $this->batchSize);
 
             for ($i = 0; $i < $chunks; $i++) {
-                $batchSize = min(20, $count - ($i * 20));
-
+                $batchSize = min($this->batchSize, $count - ($i * $this->batchSize));
                 if ($batchSize <= 0) continue;
 
-                User::factory()
+                // Create users with the specified role
+                $users = User::factory()
                     ->count($batchSize)
                     ->withRole($role)
                     ->create();
+
+                // Advance the progress bar
+                $this->advanceProgress($batchSize);
             }
         }
+
+        Schema::enableForeignKeyConstraints();
     }
 }

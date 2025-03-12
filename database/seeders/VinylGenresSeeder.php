@@ -2,16 +2,26 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
-class VinylGenresSeeder extends Seeder
+class VinylGenresSeeder extends SeederTemplate
 {
-    public function run()
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
+    {
+        $vinylIds = DB::table('vinyls')->pluck('id')->toArray();
+        $this->totalItems = count($vinylIds); // One genre per vinyl
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
     {
         $vinylIds = DB::table('vinyls')->pluck('id')->toArray();
         $genreIds = DB::table('genres')->pluck('id')->toArray();
-
         $vinylGenres = [];
 
         foreach ($vinylIds as $vinylId) {
@@ -23,9 +33,7 @@ class VinylGenresSeeder extends Seeder
             ];
         }
 
-        $batchSize = 500;
-        foreach (array_chunk($vinylGenres, $batchSize) as $batch) {
-            DB::table('vinyl_genres')->insert($batch);
-        }
+        // Use the batchInsert method from the template
+        $this->batchInsert('vinyl_genres', $vinylGenres, 500);
     }
 }

@@ -1,30 +1,61 @@
 <?php
+
 namespace Database\Seeders;
-use Illuminate\Database\Seeder;
+
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Faker\Factory as Faker;
-class UserPreferencesSeeder extends Seeder
+
+class UserPreferencesSeeder extends SeederTemplate
 {
-    public function run(): void
+    /**
+     * Faker instance
+     */
+    protected $faker;
+
+    /**
+     * Preference keys
+     */
+    protected array $preferenceKeys = ['notification_email', 'dark_mode', 'genre_preference', 'language', 'theme_color'];
+
+    /**
+     * Languages
+     */
+    protected array $languages = ['en', 'fr', 'es', 'de', 'it'];
+
+    /**
+     * Genre preferences
+     */
+    protected array $genrePreferences = ['jazz', 'rock', 'pop', 'classical', 'hiphop'];
+
+    /**
+     * Prepare the seeder by calculating total items
+     */
+    protected function prepare(): void
     {
-        $faker = Faker::create('fr_FR');
+        $this->faker = Faker::create('fr_FR');
         $users = DB::table('users')->pluck('id');
-        $preferenceKeys = ['notification_email', 'dark_mode', 'genre_preference', 'language', 'theme_color'];
-        $languages = ['en', 'fr', 'es', 'de', 'it'];
-        $genrePreferences = ['jazz', 'rock', 'pop', 'classical', 'hiphop'];
-        $preferences = [];
+        $this->totalItems = count($users) * count($this->preferenceKeys) + 50; // Base preferences + additional random preferences
+    }
+
+    /**
+     * Actual seeding logic
+     */
+    protected function seed(): void
+    {
+        $users = DB::table('users')->pluck('id');
         $existingCombinations = []; // Track existing user_id and pref_key combinations
+        $preferences = [];
 
         // Create one of each preference for each user
         foreach ($users as $userId) {
-            foreach ($preferenceKeys as $prefKey) {
+            foreach ($this->preferenceKeys as $prefKey) {
                 $preferences[] = [
                     'user_id' => $userId,
                     'pref_key' => $prefKey,
-                    'pref_value' => $this->generatePrefValue($faker, $prefKey, $languages, $genrePreferences),
+                    'pref_value' => $this->generatePrefValue($prefKey),
                     'created_at' => Carbon::now(),
-                    'updated_at' => Carbon::now()
+                    'updated_at' => Carbon::now(),
                 ];
 
                 // Add to tracking array
@@ -32,11 +63,11 @@ class UserPreferencesSeeder extends Seeder
             }
         }
 
-        // If you want additional random preferences, ensure they're unique
-        $additionalPreferencesCount = 50; // Adjust as needed
+        // Add additional random preferences, ensuring uniqueness
+        $additionalPreferencesCount = 50;
         for ($i = 0; $i < $additionalPreferencesCount; $i++) {
             $userId = $users->random();
-            $prefKey = $faker->randomElement($preferenceKeys);
+            $prefKey = $this->faker->randomElement($this->preferenceKeys);
             $combinationKey = $userId . '-' . $prefKey;
 
             // Skip if this combination already exists
@@ -47,35 +78,36 @@ class UserPreferencesSeeder extends Seeder
             $preferences[] = [
                 'user_id' => $userId,
                 'pref_key' => $prefKey,
-                'pref_value' => $this->generatePrefValue($faker, $prefKey, $languages, $genrePreferences),
+                'pref_value' => $this->generatePrefValue($prefKey),
                 'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now()
+                'updated_at' => Carbon::now(),
             ];
 
             // Add to tracking array
             $existingCombinations[] = $combinationKey;
         }
 
-        DB::table('user_preferences')->insert($preferences);
+        // Use the batchInsert method from the template
+        $this->batchInsert('user_preferences', $preferences, 500);
     }
 
-    // Helper function to generate different values based on the preference key
-    private function generatePrefValue($faker, $prefKey, $languages, $genrePreferences)
+    /**
+     * Helper function to generate different values based on the preference key
+     */
+    private function generatePrefValue(string $prefKey): string
     {
         switch ($prefKey) {
             case 'notification_email':
-                return $faker->randomElement(['true', 'false']);
             case 'dark_mode':
-                return $faker->randomElement(['true', 'false']);
+                return $this->faker->randomElement(['true', 'false']);
             case 'genre_preference':
-                // Ensure unique genres within each preference
-                $genre1 = $faker->randomElement($genrePreferences);
-                $genre2 = $faker->randomElement(array_diff($genrePreferences, [$genre1]));
+                $genre1 = $this->faker->randomElement($this->genrePreferences);
+                $genre2 = $this->faker->randomElement(array_diff($this->genrePreferences, [$genre1]));
                 return $genre1 . ',' . $genre2;
             case 'language':
-                return $faker->randomElement($languages);
+                return $this->faker->randomElement($this->languages);
             case 'theme_color':
-                return $faker->safeColorName();
+                return $this->faker->safeColorName();
             default:
                 return 'unknown';
         }
