@@ -70,7 +70,8 @@ class RoleSeeder extends SeederTemplate
             'rate_vinyls',
             'vinyls_view_any',
             'vinyls_book_any',
-            'vinyls_show_any'
+            'vinyls_show_any',
+            'user-view-loan',
         ];
     }
 
@@ -85,16 +86,18 @@ class RoleSeeder extends SeederTemplate
             'gestionnaire' => [
                 'manage_users', 'manage_vinyls', 'manage_loans',
                 'view_reports', 'moderate_content', 'configure_system',
-                'vinyls_view_any','vinyls_show_any'
+                'vinyls_view_any','vinyls_show_any',
+                'user-view-loan'
             ],
             'personnel' => [
                 'manage_vinyls', 'manage_loans', 'view_reports',
-                'vinyls_view_any','vinyls_show_any'
+                'vinyls_view_any','vinyls_show_any',
+                'user-view-loan'
             ],
             'utilisateur' => [
                 'borrow_vinyls', 'rate_vinyls',
                 'vinyls_view_any','vinyls_book_any',
-                'vinyls_show_any'
+                'vinyls_show_any', 'user-view-loan'
             ]
         ];
     }

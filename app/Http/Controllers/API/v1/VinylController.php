@@ -45,7 +45,7 @@ class VinylController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show($id, Request $request)
+    public function show($id)
     {
         if (!Auth::user()->can('vinyls_show_any')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);

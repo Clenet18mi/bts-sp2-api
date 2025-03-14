@@ -348,19 +348,18 @@ class UserController extends BaseController
 
         return $this->sendResponse($user);
     }
-
-    public function getAgencyIdUser($userId)
+    public function loans(): JsonResponse
     {
-        return DB::table('agents')->where('user_id', $userId)->value('agency_id');
-    }
+        if (Auth::user()->can('user-view-loan')) {
+            if (Auth::guard('sanctum')->check()) {
+                $user = Auth::user();
 
-    public function getAgentIdUser($userId)
-    {
-        return DB::table('agents')->where('user_id', $userId)->value('id');
-    }
-
-    public function getCompanyIdUser($userId)
-    {
-        return DB::table('clients')->where('user_id', $userId)->value('company_id');
+                return $this->sendResponse([$user]);
+            } else {
+                return $this->sendError('Token is invalid or expired', null, 401);
+            }
+        } else {
+            return $this->sendError('Not allowed to do this action', null, 405);
+        }
     }
 }
