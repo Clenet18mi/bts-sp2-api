@@ -82,6 +82,12 @@
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-login">
                                 <a href="#endpoints-POSTapi-v1-login">Login api</a>
                             </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-vinyls">
+                                <a href="#endpoints-GETapi-v1-vinyls">Display a listing of the resource.</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-vinyls--id-">
+                                <a href="#endpoints-GETapi-v1-vinyls--id-">Display the specified resource.</a>
+                            </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi--fallbackPlaceholder-">
                                 <a href="#endpoints-GETapi--fallbackPlaceholder-">GET api/{fallbackPlaceholder}</a>
                             </li>
@@ -96,7 +102,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Dernière Màj: March 11, 2025</li>
+        <li>Dernière Màj: March 14, 2025</li>
     </ul>
 </div>
 
@@ -144,10 +150,10 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'name' =&gt; 'veniam',
-            'email' =&gt; 'selena34@example.net',
-            'password' =&gt; 'vel',
-            'c_password' =&gt; 'dignissimos',
+            'name' =&gt; 'tempore',
+            'email' =&gt; 'violette.daniel@example.net',
+            'password' =&gt; 'ut',
+            'c_password' =&gt; 'eius',
         ],
     ]
 );
@@ -162,10 +168,10 @@ print_r(json_decode((string) $body));</code></pre></div>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"name\": \"veniam\",
-    \"email\": \"selena34@example.net\",
-    \"password\": \"vel\",
-    \"c_password\": \"dignissimos\"
+    \"name\": \"tempore\",
+    \"email\": \"violette.daniel@example.net\",
+    \"password\": \"ut\",
+    \"c_password\": \"eius\"
 }"
 </code></pre></div>
 
@@ -182,10 +188,10 @@ const headers = {
 };
 
 let body = {
-    "name": "veniam",
-    "email": "selena34@example.net",
-    "password": "vel",
-    "c_password": "dignissimos"
+    "name": "tempore",
+    "email": "violette.daniel@example.net",
+    "password": "ut",
+    "c_password": "eius"
 };
 
 fetch(url, {
@@ -201,10 +207,10 @@ import json
 
 url = 'http://sp2-api.test/api/v1/register'
 payload = {
-    "name": "veniam",
-    "email": "selena34@example.net",
-    "password": "vel",
-    "c_password": "dignissimos"
+    "name": "tempore",
+    "email": "violette.daniel@example.net",
+    "password": "ut",
+    "c_password": "eius"
 }
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
@@ -304,10 +310,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-v1-register"
-               value="veniam"
+               value="tempore"
                data-component="body">
     <br>
-<p>Example: <code>veniam</code></p>
+<p>Example: <code>tempore</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -315,10 +321,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-v1-register"
-               value="selena34@example.net"
+               value="violette.daniel@example.net"
                data-component="body">
     <br>
-<p>Must be a valid email address. Example: <code>selena34@example.net</code></p>
+<p>Must be a valid email address. Example: <code>violette.daniel@example.net</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -326,10 +332,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-register"
-               value="vel"
+               value="ut"
                data-component="body">
     <br>
-<p>Example: <code>vel</code></p>
+<p>Example: <code>ut</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>c_password</code></b>&nbsp;&nbsp;
@@ -337,10 +343,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="c_password"                data-endpoint="POSTapi-v1-register"
-               value="dignissimos"
+               value="eius"
                data-component="body">
     <br>
-<p>The value and <code>password</code> must match. Example: <code>dignissimos</code></p>
+<p>The value and <code>password</code> must match. Example: <code>eius</code></p>
         </div>
         </form>
 
@@ -496,7 +502,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi--fallbackPlaceholder-">GET api/{fallbackPlaceholder}</h2>
+                    <h2 id="endpoints-GETapi-v1-vinyls">Display a listing of the resource.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -504,13 +510,13 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
 
 
 
-<span id="example-requests-GETapi--fallbackPlaceholder-">
+<span id="example-requests-GETapi-v1-vinyls">
 <blockquote>Requête d&#039;exemple:</blockquote>
 
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://sp2-api.test/api/&gt;';
+$url = 'http://sp2-api.test/api/v1/vinyls';
 $response = $client-&gt;get(
     $url,
     [
@@ -527,7 +533,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://sp2-api.test/api/&amp;gt;" \
+    --get "http://sp2-api.test/api/v1/vinyls" \
     --header "Authorization: Bearer {VOTRE_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -535,7 +541,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://sp2-api.test/api/&amp;gt;"
+    "http://sp2-api.test/api/v1/vinyls"
 );
 
 const headers = {
@@ -554,7 +560,355 @@ fetch(url, {
     <pre><code class="language-python">import requests
 import json
 
-url = 'http://sp2-api.test/api/&amp;gt;'
+url = 'http://sp2-api.test/api/v1/vinyls'
+headers = {
+  'Authorization': 'Bearer {VOTRE_TOKEN}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-vinyls">
+            <blockquote>
+            <p>Réponse d&#039;exemple (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-vinyls" hidden>
+    <blockquote>Réponse reçue<span
+                id="execution-response-status-GETapi-v1-vinyls"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-vinyls"
+      data-empty-response-text="<Réponse vide>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-vinyls" hidden>
+    <blockquote>Échec de la requête avec une erreur:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-vinyls">
+
+Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous êtes le mainteneur de cette API, vérifiez que votre API est en cours d&#039;exécution et que vous avez activé CORS. Vous pouvez vérifier la console des outils de développement pour obtenir des informations de débogage.</code></pre>
+</span>
+<form id="form-GETapi-v1-vinyls" data-method="GET"
+      data-path="api/v1/vinyls"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-vinyls', this);">
+    <h3>
+        Requête&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-vinyls"
+                    onclick="tryItOut('GETapi-v1-vinyls');">Essayez-le ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-vinyls"
+                    onclick="cancelTryOut('GETapi-v1-vinyls');" hidden>Annuler 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-vinyls"
+                    data-initial-text="Envoyer la requête ✈️"
+                    data-loading-text="⏱ Envoi en cours..."
+                    hidden>Envoyer la requête ✈️
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/vinyls</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>En-têtes</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-vinyls"
+               value="Bearer {VOTRE_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {VOTRE_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-vinyls"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-vinyls"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        </form>
+
+                    <h2 id="endpoints-GETapi-v1-vinyls--id-">Display the specified resource.</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi-v1-vinyls--id-">
+<blockquote>Requête d&#039;exemple:</blockquote>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://sp2-api.test/api/v1/vinyls/aliquid';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {VOTRE_TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://sp2-api.test/api/v1/vinyls/aliquid" \
+    --header "Authorization: Bearer {VOTRE_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://sp2-api.test/api/v1/vinyls/aliquid"
+);
+
+const headers = {
+    "Authorization": "Bearer {VOTRE_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="python-example">
+    <pre><code class="language-python">import requests
+import json
+
+url = 'http://sp2-api.test/api/v1/vinyls/aliquid'
+headers = {
+  'Authorization': 'Bearer {VOTRE_TOKEN}',
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+response = requests.request('GET', url, headers=headers)
+response.json()</code></pre></div>
+
+</span>
+
+<span id="example-responses-GETapi-v1-vinyls--id-">
+            <blockquote>
+            <p>Réponse d&#039;exemple (401):</p>
+        </blockquote>
+                <details class="annotation">
+            <summary style="cursor: pointer;">
+                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
+            </summary>
+            <pre><code class="language-http">cache-control: no-cache, private
+content-type: application/json
+access-control-allow-origin: *
+ </code></pre></details>         <pre>
+
+<code class="language-json" style="max-height: 300px;">{
+    &quot;message&quot;: &quot;Unauthenticated.&quot;
+}</code>
+ </pre>
+    </span>
+<span id="execution-results-GETapi-v1-vinyls--id-" hidden>
+    <blockquote>Réponse reçue<span
+                id="execution-response-status-GETapi-v1-vinyls--id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-GETapi-v1-vinyls--id-"
+      data-empty-response-text="<Réponse vide>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-GETapi-v1-vinyls--id-" hidden>
+    <blockquote>Échec de la requête avec une erreur:</blockquote>
+    <pre><code id="execution-error-message-GETapi-v1-vinyls--id-">
+
+Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous êtes le mainteneur de cette API, vérifiez que votre API est en cours d&#039;exécution et que vous avez activé CORS. Vous pouvez vérifier la console des outils de développement pour obtenir des informations de débogage.</code></pre>
+</span>
+<form id="form-GETapi-v1-vinyls--id-" data-method="GET"
+      data-path="api/v1/vinyls/{id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-vinyls--id-', this);">
+    <h3>
+        Requête&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-GETapi-v1-vinyls--id-"
+                    onclick="tryItOut('GETapi-v1-vinyls--id-');">Essayez-le ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-GETapi-v1-vinyls--id-"
+                    onclick="cancelTryOut('GETapi-v1-vinyls--id-');" hidden>Annuler 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-GETapi-v1-vinyls--id-"
+                    data-initial-text="Envoyer la requête ✈️"
+                    data-loading-text="⏱ Envoi en cours..."
+                    hidden>Envoyer la requête ✈️
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-green">GET</small>
+            <b><code>api/v1/vinyls/{id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>En-têtes</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-vinyls--id-"
+               value="Bearer {VOTRE_TOKEN}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {VOTRE_TOKEN}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="GETapi-v1-vinyls--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="GETapi-v1-vinyls--id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>Paramètres d&#039;URL</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="id"                data-endpoint="GETapi-v1-vinyls--id-"
+               value="aliquid"
+               data-component="url">
+    <br>
+<p>The ID of the vinyl. Example: <code>aliquid</code></p>
+            </div>
+                    </form>
+
+                    <h2 id="endpoints-GETapi--fallbackPlaceholder-">GET api/{fallbackPlaceholder}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-GETapi--fallbackPlaceholder-">
+<blockquote>Requête d&#039;exemple:</blockquote>
+
+
+<div class="php-example">
+    <pre><code class="language-php">$client = new \GuzzleHttp\Client();
+$url = 'http://sp2-api.test/api/&amp;tS';
+$response = $client-&gt;get(
+    $url,
+    [
+        'headers' =&gt; [
+            'Authorization' =&gt; 'Bearer {VOTRE_TOKEN}',
+            'Content-Type' =&gt; 'application/json',
+            'Accept' =&gt; 'application/json',
+        ],
+    ]
+);
+$body = $response-&gt;getBody();
+print_r(json_decode((string) $body));</code></pre></div>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request GET \
+    --get "http://sp2-api.test/api/&amp;amp;tS" \
+    --header "Authorization: Bearer {VOTRE_TOKEN}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json"</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://sp2-api.test/api/&amp;amp;tS"
+);
+
+const headers = {
+    "Authorization": "Bearer {VOTRE_TOKEN}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+fetch(url, {
+    method: "GET",
+    headers,
+}).then(response =&gt; response.json());</code></pre></div>
+
+
+<div class="python-example">
+    <pre><code class="language-python">import requests
+import json
+
+url = 'http://sp2-api.test/api/&amp;amp;tS'
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
   'Content-Type': 'application/json',
@@ -585,8 +939,8 @@ access-control-allow-origin: *
         &quot;status_code&quot;: 404,
         &quot;request_details&quot;: {
             &quot;method&quot;: &quot;GET&quot;,
-            &quot;original_uri&quot;: &quot;api/&gt;&quot;,
-            &quot;decoded_uri&quot;: &quot;api/&gt;&quot;
+            &quot;original_uri&quot;: &quot;api/&amp;tS&quot;,
+            &quot;decoded_uri&quot;: &quot;api/&amp;tS&quot;
         },
         &quot;suggestions&quot;: [
             &quot;Verify the endpoint URL&quot;,
@@ -685,10 +1039,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="fallbackPlaceholder"                data-endpoint="GETapi--fallbackPlaceholder-"
-               value=">"
+               value="&tS"
                data-component="url">
     <br>
-<p>Example: <code>&gt;</code></p>
+<p>Example: <code>&amp;tS</code></p>
             </div>
                     </form>
 
