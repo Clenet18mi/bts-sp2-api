@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('status')->default('pending');
             $table->foreignId('issued_by_user_id')->constrained('users', 'id');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->foreignId('approved_by_user_id')->constrained('users', 'id');
             $table->timestamp('approved_at');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
