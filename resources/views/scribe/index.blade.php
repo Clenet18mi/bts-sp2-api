@@ -150,10 +150,10 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'name' =&gt; 'tempore',
-            'email' =&gt; 'violette.daniel@example.net',
-            'password' =&gt; 'ut',
-            'c_password' =&gt; 'eius',
+            'name' =&gt; 'veniam',
+            'email' =&gt; 'grover28@example.net',
+            'password' =&gt; 'ducimus',
+            'c_password' =&gt; 'consequatur',
         ],
     ]
 );
@@ -168,10 +168,10 @@ print_r(json_decode((string) $body));</code></pre></div>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"name\": \"tempore\",
-    \"email\": \"violette.daniel@example.net\",
-    \"password\": \"ut\",
-    \"c_password\": \"eius\"
+    \"name\": \"veniam\",
+    \"email\": \"grover28@example.net\",
+    \"password\": \"ducimus\",
+    \"c_password\": \"consequatur\"
 }"
 </code></pre></div>
 
@@ -188,10 +188,10 @@ const headers = {
 };
 
 let body = {
-    "name": "tempore",
-    "email": "violette.daniel@example.net",
-    "password": "ut",
-    "c_password": "eius"
+    "name": "veniam",
+    "email": "grover28@example.net",
+    "password": "ducimus",
+    "c_password": "consequatur"
 };
 
 fetch(url, {
@@ -207,10 +207,10 @@ import json
 
 url = 'http://sp2-api.test/api/v1/register'
 payload = {
-    "name": "tempore",
-    "email": "violette.daniel@example.net",
-    "password": "ut",
-    "c_password": "eius"
+    "name": "veniam",
+    "email": "grover28@example.net",
+    "password": "ducimus",
+    "c_password": "consequatur"
 }
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
@@ -310,10 +310,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-v1-register"
-               value="tempore"
+               value="veniam"
                data-component="body">
     <br>
-<p>Example: <code>tempore</code></p>
+<p>Example: <code>veniam</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -321,10 +321,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-v1-register"
-               value="violette.daniel@example.net"
+               value="grover28@example.net"
                data-component="body">
     <br>
-<p>Must be a valid email address. Example: <code>violette.daniel@example.net</code></p>
+<p>Must be a valid email address. Example: <code>grover28@example.net</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -332,10 +332,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-register"
-               value="ut"
+               value="ducimus"
                data-component="body">
     <br>
-<p>Example: <code>ut</code></p>
+<p>Example: <code>ducimus</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>c_password</code></b>&nbsp;&nbsp;
@@ -343,10 +343,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="c_password"                data-endpoint="POSTapi-v1-register"
-               value="eius"
+               value="consequatur"
                data-component="body">
     <br>
-<p>The value and <code>password</code> must match. Example: <code>eius</code></p>
+<p>The value and <code>password</code> must match. Example: <code>consequatur</code></p>
         </div>
         </form>
 
@@ -684,7 +684,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://sp2-api.test/api/v1/vinyls/aliquid';
+$url = 'http://sp2-api.test/api/v1/vinyls/in';
 $response = $client-&gt;get(
     $url,
     [
@@ -701,7 +701,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://sp2-api.test/api/v1/vinyls/aliquid" \
+    --get "http://sp2-api.test/api/v1/vinyls/in" \
     --header "Authorization: Bearer {VOTRE_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -709,7 +709,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://sp2-api.test/api/v1/vinyls/aliquid"
+    "http://sp2-api.test/api/v1/vinyls/in"
 );
 
 const headers = {
@@ -728,7 +728,7 @@ fetch(url, {
     <pre><code class="language-python">import requests
 import json
 
-url = 'http://sp2-api.test/api/v1/vinyls/aliquid'
+url = 'http://sp2-api.test/api/v1/vinyls/in'
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
   'Content-Type': 'application/json',
@@ -843,10 +843,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="id"                data-endpoint="GETapi-v1-vinyls--id-"
-               value="aliquid"
+               value="in"
                data-component="url">
     <br>
-<p>The ID of the vinyl. Example: <code>aliquid</code></p>
+<p>The ID of the vinyl. Example: <code>in</code></p>
             </div>
                     </form>
 
@@ -864,7 +864,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://sp2-api.test/api/&amp;tS';
+$url = 'http://sp2-api.test/api/';
 $response = $client-&gt;get(
     $url,
     [
@@ -881,7 +881,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://sp2-api.test/api/&amp;amp;tS" \
+    --get "http://sp2-api.test/api/" \
     --header "Authorization: Bearer {VOTRE_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -889,7 +889,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://sp2-api.test/api/&amp;amp;tS"
+    "http://sp2-api.test/api/"
 );
 
 const headers = {
@@ -908,7 +908,7 @@ fetch(url, {
     <pre><code class="language-python">import requests
 import json
 
-url = 'http://sp2-api.test/api/&amp;amp;tS'
+url = 'http://sp2-api.test/api/'
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
   'Content-Type': 'application/json',
@@ -930,27 +930,10 @@ response.json()</code></pre></div>
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
-access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;error&quot;: {
-        &quot;message&quot;: &quot;Route Not Found&quot;,
-        &quot;status_code&quot;: 404,
-        &quot;request_details&quot;: {
-            &quot;method&quot;: &quot;GET&quot;,
-            &quot;original_uri&quot;: &quot;api/&amp;tS&quot;,
-            &quot;decoded_uri&quot;: &quot;api/&amp;tS&quot;
-        },
-        &quot;suggestions&quot;: [
-            &quot;Verify the endpoint URL&quot;,
-            &quot;Check API documentation&quot;,
-            &quot;Confirm HTTP method is correct&quot;
-        ],
-        &quot;support_links&quot;: {
-            &quot;documentation&quot;: &quot;http://sp2-api.test/docs&quot;
-        }
-    }
+    &quot;message&quot;: &quot;The route api could not be found.&quot;
 }</code>
  </pre>
     </span>
@@ -1039,10 +1022,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="fallbackPlaceholder"                data-endpoint="GETapi--fallbackPlaceholder-"
-               value="&tS"
+               value=""
                data-component="url">
     <br>
-<p>Example: <code>&amp;tS</code></p>
+
             </div>
                     </form>
 

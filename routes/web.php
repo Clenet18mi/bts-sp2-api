@@ -7,5 +7,8 @@ Route::get('/', function () {
 });
 
 if(config('app.env') == 'local') {
-    Route::get('/Administration', [App\Http\Controllers\devController::class, 'index']);
+    Route::get('/developer', [App\Http\Controllers\DevController::class, 'index']);
+    Route::post('/developer/migration', [App\Http\Controllers\DevController::class, 'runMigration'])->name('run.migration');
+    Route::post('/developer/seeder', [App\Http\Controllers\DevController::class, 'runSeeder'])->name('run.seeder');
+    Route::post('/developer/cache', [App\Http\Controllers\DevController::class, 'clearCache'])->name('clear.cache');
 }
