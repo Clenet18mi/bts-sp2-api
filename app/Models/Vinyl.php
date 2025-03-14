@@ -6,11 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Vinyl extends Model
 {
-    public function genre(){
-        return $this->belongsTo(Genre::class,'genre_id');
-    }
-    public function artist(){
-        return $this->belongsTo(Artist::class,'artist_id','',',');
-    }
-
+    protected $table = 'vinyls';
+    protected $fillable = [
+        'id',
+        'catalog_number',
+        'title',
+        'album',
+        'description',
+        'release_date',
+        'edition',
+        'format',
+        'duration_minutes',
+        'dimensions',
+        'weight',
+        'cover_condition',
+        'track_list',
+        'is_active'
+    ];
 }
