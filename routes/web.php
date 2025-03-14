@@ -7,5 +7,5 @@ Route::get('/', function () {
 });
 
 if(config('app.env') == 'local') {
-    Route::get('/Administration', [App\Http\Controllers\devController::class, 'index']);
+    Route::get('/administration', [App\Http\Controllers\devController::class, 'index']);
 }
