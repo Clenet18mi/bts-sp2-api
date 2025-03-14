@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class DevController extends Controller
 {
@@ -27,18 +28,37 @@ class DevController extends Controller
 
         try {
             if ($action === 'up') {
+                // Run the migration
                 Artisan::call('migrate', [
                     '--path' => 'database/migrations/' . $migration,
                     '--force' => true,
                 ]);
                 $message = "Migration '{$migration}' applied successfully";
             } else {
-                Artisan::call('migrate:rollback', [
-                    '--path' => 'database/migrations/' . $migration,
-                    '--step' => 1,
-                    '--force' => true,
-                ]);
-                $message = "Migration '{$migration}' rolled back successfully";
+                // Check if the table exists before attempting to rollback
+                $migrationClass = $this->getMigrationClass($migration);
+                $tableName = $this->getTableNameFromMigration($migrationClass);
+
+                if ($tableName && Schema::hasTable($tableName)) {
+                    // Attempt to drop foreign keys first (if any)
+                    $this->dropForeignKeys($tableName);
+
+                    // Run the rollback
+                    Artisan::call('migrate:rollback', [
+                        '--path' => 'database/migrations/' . $migration,
+                        '--step' => 1,
+                        '--force' => true,
+                    ]);
+
+                    // Verify if the table was dropped
+                    if (Schema::hasTable($tableName)) {
+                        throw new \Exception("Table '{$tableName}' could not be dropped.");
+                    }
+
+                    $message = "Migration '{$migration}' rolled back successfully";
+                } else {
+                    $message = "Table '{$tableName}' does not exist or cannot be dropped.";
+                }
             }
 
             $migrations = $this->getMigrations();
@@ -55,13 +75,64 @@ class DevController extends Controller
         }
     }
 
+    protected function getMigrationClass($migrationFile)
+    {
+        $migrationPath = database_path('migrations/' . $migrationFile);
+        require_once $migrationPath;
+
+        $migrationName = str_replace('.php', '', $migrationFile);
+        $migrationClass = Str::studly(implode('_', array_slice(explode('_', $migrationName), 4)));
+
+        return $migrationClass;
+    }
+
+    protected function getTableNameFromMigration($migrationClass)
+    {
+        $migration = new $migrationClass;
+        if (method_exists($migration, 'getTable')) {
+            return $migration->getTable();
+        }
+
+        // Fallback: Extract table name from migration class name
+        $migrationName = class_basename($migrationClass);
+        if (preg_match('/create_(.*)_table/', $migrationName, $matches)) {
+            return $matches[1];
+        }
+
+        return null;
+    }
+
+    protected function dropForeignKeys($tableName)
+    {
+        $foreignKeys = Schema::getConnection()
+            ->getDoctrineSchemaManager()
+            ->listTableForeignKeys($tableName);
+
+        foreach ($foreignKeys as $foreignKey) {
+            Schema::table($tableName, function (Blueprint $table) use ($foreignKey) {
+                $table->dropForeign($foreignKey->getName());
+            });
+        }
+    }
+
     public function runSeeder(Request $request)
     {
         $seeder = $request->input('seeder');
 
+        // Validate the input to ensure it's a valid class name
+        if (!preg_match('/^[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*$/', $seeder)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid seeder class name.'
+            ], 400);
+        }
+
+        // Prepend the namespace to the seeder class name
+        $fullSeederClass = 'Database\\Seeders\\' . $seeder;
+
         try {
             Artisan::call('db:seed', [
-                '--class' => $seeder,
+                '--class' => $fullSeederClass,
                 '--force' => true,
             ]);
 

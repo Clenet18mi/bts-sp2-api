@@ -41,61 +41,7 @@
     </script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <style>
-        .glow-card {
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
-            transition: box-shadow 0.3s ease;
-        }
-
-        .animated-gradient {
-            background-size: 200% 200%;
-            animation: gradient-shift 6s ease infinite;
-        }
-
-        @keyframes gradient-shift {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        .glass-effect {
-            backdrop-filter: blur(10px);
-            background: rgba(20, 20, 40, 0.7);
-        }
-
-        /* Ensure text doesn't overflow in table cells */
-        td {
-            max-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        /* Add tooltip behavior for truncated text */
-        .truncate-cell {
-            position: relative;
-        }
-
-        .truncate-cell:hover::after {
-            content: attr(data-full-text);
-            position: absolute;
-            left: 0;
-            top: 100%;
-            background: #1f2937;
-            padding: 8px;
-            border-radius: 4px;
-            z-index: 10;
-            white-space: normal;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            max-width: 300px;
-        }
-    </style>
+    <link href="{{asset("css/devpanel.css")}}" rel="stylesheet">
 </head>
 <body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-gray-200 min-h-screen">
 <div class="container mx-auto py-10">
@@ -176,7 +122,7 @@
                     <i class="fas fa-database text-white text-xl mr-3"></i>
                     <h2 class="text-xl font-semibold text-white">Database Migrations</h2>
                 </div>
-                <div class="p-5 max-h-[500px] min-h-[500px] overflow-y-auto">
+                <div class="p-5 max-h-[500px] overflow-y-auto">
                     <div id="migrationsTable" class="overflow-x-auto">
                         <table class="w-full">
                             <thead>
@@ -236,7 +182,7 @@
                     <i class="fas fa-seedling text-white text-xl mr-3"></i>
                     <h2 class="text-xl font-semibold text-white">Database Seeders</h2>
                 </div>
-                <div class="p-5 max-h-[500px] min-h-[500px] overflow-y-auto">
+                <div class="p-5 max-h-[500px] overflow-y-auto">
                     <div class="overflow-x-auto">
                         <table class="w-full">
                             <thead>
@@ -276,7 +222,7 @@
                     <i class="fas fa-bolt text-white text-xl mr-3"></i>
                     <h2 class="text-xl font-semibold text-white">Cache Management</h2>
                 </div>
-                <div class="p-5 max-h-[500px] min-h-[500px] overflow-y-auto">
+                <div class="p-5 max-h-[500px] overflow-y-auto">
                     <div class="overflow-x-auto">
                         <table class="w-full">
                             <thead>
@@ -432,21 +378,16 @@
                 action: action
             },
             beforeSend: function() {
-                // Show processing message
                 showStatus(`${actionText} "${migrationId}" in progress...`, 'info');
-                // Disable buttons to prevent multiple clicks
                 $('button').prop('disabled', true);
             },
             success: function(response) {
                 if (response.success) {
                     showStatus(response.message, 'success');
-
-                    // Add a highlight effect to the row
                     const row = $(`#migration-${migrationId}`);
                     row.addClass('bg-indigo-900/30');
                     setTimeout(() => row.removeClass('bg-indigo-900/30'), 2000);
 
-                    // Update migration status without page reload
                     response.migrations.forEach(function(migration) {
                         const row = $(`#migration-${migration.name}`);
                         const statusCell = row.find('td:nth-child(2)');
@@ -482,13 +423,11 @@
                 showStatus('Error: ' + (xhr.responseJSON?.message || 'Something went wrong'), 'error');
             },
             complete: function() {
-                // Re-enable buttons
                 $('button').prop('disabled', false);
             }
         });
     }
 
-    // Add click feedback animation
     // Click feedback animation for buttons
     function addClickFeedback() {
         // Add this to the document ready function or at the end of your script
@@ -563,6 +502,7 @@
 
     // Run seeder
     function runSeeder(seeder) {
+        seeder = seeder.replace("DatabaseSeeders", "");
         $.ajax({
             url: '{{ route("run.seeder") }}',
             type: 'POST',
