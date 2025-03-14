@@ -56,7 +56,6 @@ class VinylTagsSeeder extends SeederTemplate
                     $vinylTags[] = [
                         'vinyl_id' => $vinylId,
                         'tag_id' => $tagId,
-                        'tag_type' => 'Vinyl',
                         'created_at' => now(),
                         'updated_at' => now(),
                     ];

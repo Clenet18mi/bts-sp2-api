@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Tag;
 use Illuminate\Support\Facades\DB;
 
 class TagsSeeder extends SeederTemplate
@@ -59,6 +60,7 @@ class TagsSeeder extends SeederTemplate
         foreach ($tags as $tag) {
             $insertTags[] = [
                 'name' => $tag,
+                'tag_type' => Tag::VINYL,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
