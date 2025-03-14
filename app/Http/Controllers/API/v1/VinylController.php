@@ -45,29 +45,30 @@ class VinylController extends BaseController
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show($id,Request $request)
     {
         if (!Auth::user()->can('vinyls_show_any')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
         // force merge to only get the current agent.
-        $request->merge(['vinyls*id' => $id]);
-
-        return $this->filter(
-            $request,
-            new Vinyl(),
-            ['vinyls*id'],
-            []
-        );
+        $request->merge(['id' => $id]);
 
 
         return $this->filter(
             $request,
             new Vinyl(),
-            // Whitelisted columns for filtering
-            []
+            ['id'],
+            ['genres','artists','categories','publishers']
         );
+
+
+//        return $this->filter(
+//            $request,
+//            new Vinyl(),
+//            // Whitelisted columns for filtering
+//            []
+//        );
     }
 
     /**

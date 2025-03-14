@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
-class Publisher
+use Illuminate\Database\Eloquent\Model;
+
+class Publisher extends Model
 {
 
 }
