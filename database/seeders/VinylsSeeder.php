@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 use Carbon\Carbon;
 
-class VinylSeeder extends SeederTemplate
+class VinylsSeeder extends SeederTemplate
 {
     /**
      * Total vinyl records to create

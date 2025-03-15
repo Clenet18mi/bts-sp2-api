@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 use Carbon\Carbon;
 
-class ArtistSeeder extends SeederTemplate
+class ArtistsSeeder extends SeederTemplate
 {
     /**
      * Total artists to create

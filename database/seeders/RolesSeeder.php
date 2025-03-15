@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
-class RoleSeeder extends SeederTemplate
+class RolesSeeder extends SeederTemplate
 {
     /**
      * Prepare the seeder by calculating total items

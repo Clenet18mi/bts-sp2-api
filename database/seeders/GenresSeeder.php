@@ -6,7 +6,7 @@ use App\Models\Genre;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class GenreSeeder extends SeederTemplate
+class GenresSeeder extends SeederTemplate
 {
     /**
      * Total genres to create

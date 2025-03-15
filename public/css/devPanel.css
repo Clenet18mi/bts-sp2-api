@@ -1,0 +1,51 @@
+.glow-card {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.animated-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease infinite;
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(20, 20, 40, 0.7);
+}
+
+td {
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.truncate-cell {
+    position: relative;
+}
+
+.truncate-cell:hover::after {
+    content: attr(data-full-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: #1f2937;
+    padding: 8px;
+    border-radius: 4px;
+    z-index: 10;
+    white-space: normal;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    max-width: 300px;
+}

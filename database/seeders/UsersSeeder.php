@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Support\Facades\Schema;
 
-class UserSeeder extends SeederTemplate
+class UsersSeeder extends SeederTemplate
 {
     /**
      * Role distribution for users
