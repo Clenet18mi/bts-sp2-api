@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-    <title>Alizon API Documentation</title>
+    <title>Vinilify API Documentation</title>
 
     <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
 
@@ -47,7 +47,7 @@
     </span>
 </a>
 <div class="tocify-wrapper">
-            <img src="../alizon_logo_light.png" alt="logo" class="logo" style="padding-top: 10px;" width="100%"/>
+            <img src="../vinilify_logo_light.png" alt="logo" class="logo" style="padding-top: 10px;" width="100%"/>
     
             <div class="lang-selector">
                                             <button type="button" class="lang-button" data-language-name="php">php</button>
@@ -83,10 +83,10 @@
                                 <a href="#endpoints-POSTapi-v1-login">Login api</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-vinyls">
-                                <a href="#endpoints-GETapi-v1-vinyls">Display a listing of the resource.</a>
+                                <a href="#endpoints-GETapi-v1-vinyls">GET api/v1/vinyls</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-vinyls--id-">
-                                <a href="#endpoints-GETapi-v1-vinyls--id-">Display the specified resource.</a>
+                                <a href="#endpoints-GETapi-v1-vinyls--id-">GET api/v1/vinyls/{id}</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi--fallbackPlaceholder-">
                                 <a href="#endpoints-GETapi--fallbackPlaceholder-">GET api/{fallbackPlaceholder}</a>
@@ -102,7 +102,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Dernière Màj: March 14, 2025</li>
+        <li>Dernière Màj: March 15, 2025</li>
     </ul>
 </div>
 
@@ -110,11 +110,17 @@
     <div class="dark-box"></div>
     <div class="content">
         <h1 id="introduction">Introduction</h1>
-<p>Seven API REST pour les applications 7Travel (web), 7Check (mobile) et 7Activity (desktop)</p>
+<p>API REST pour les applications Vinilify Web (gestionnaires), Vinilify Bureau (personnel médiathèque) et Vinilify Mobile (utilisateurs)</p>
 <aside>
     <strong>URL de base</strong>: <code>http://sp2-api.test</code>
 </aside>
-<p>Cette documentation vise à fournir toutes les informations dont vous avez besoin pour travailler avec notre API.</p>
+<p>Cette documentation vise à fournir toutes les informations dont vous avez besoin pour travailler avec notre API Vinilify.</p>
+<p>Vinilify est un système de gestion de vinyles qui permet de moderniser et rationaliser la gestion des vinyles, des prêts et des retours au sein d'une médiathèque. L'API dessert trois plateformes :</p>
+<ul>
+<li><b>Vinilify Web</b> : Pour les gestionnaires (administration complète)</li>
+<li><b>Vinilify Bureau</b> : Pour le personnel de la médiathèque (gestion quotidienne)</li>
+<li><b>Vinilify Mobile</b> : Pour les utilisateurs (recherche, réservation et gestion des prêts)</li>
+</ul>
 <aside>Au fur et à mesure que vous faites défiler, vous verrez des exemples de code pour travailler avec l'API dans différents langages de programmation dans la zone sombre à droite (ou comme partie du contenu sur mobile). Vous pouvez changer le langage utilisé avec les onglets en haut à droite (ou depuis le menu de navigation en haut à gauche sur mobile).</aside>
 
         <h1 id="authentification-des-requetes">Authentification des requêtes</h1>
@@ -150,10 +156,10 @@ $response = $client-&gt;post(
             'Accept' =&gt; 'application/json',
         ],
         'json' =&gt; [
-            'name' =&gt; 'veniam',
-            'email' =&gt; 'grover28@example.net',
-            'password' =&gt; 'ducimus',
-            'c_password' =&gt; 'consequatur',
+            'name' =&gt; 'eaque',
+            'email' =&gt; 'daisy.zulauf@example.org',
+            'password' =&gt; 'sed',
+            'c_password' =&gt; 'accusamus',
         ],
     ]
 );
@@ -168,10 +174,10 @@ print_r(json_decode((string) $body));</code></pre></div>
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
-    \"name\": \"veniam\",
-    \"email\": \"grover28@example.net\",
-    \"password\": \"ducimus\",
-    \"c_password\": \"consequatur\"
+    \"name\": \"eaque\",
+    \"email\": \"daisy.zulauf@example.org\",
+    \"password\": \"sed\",
+    \"c_password\": \"accusamus\"
 }"
 </code></pre></div>
 
@@ -188,10 +194,10 @@ const headers = {
 };
 
 let body = {
-    "name": "veniam",
-    "email": "grover28@example.net",
-    "password": "ducimus",
-    "c_password": "consequatur"
+    "name": "eaque",
+    "email": "daisy.zulauf@example.org",
+    "password": "sed",
+    "c_password": "accusamus"
 };
 
 fetch(url, {
@@ -207,10 +213,10 @@ import json
 
 url = 'http://sp2-api.test/api/v1/register'
 payload = {
-    "name": "veniam",
-    "email": "grover28@example.net",
-    "password": "ducimus",
-    "c_password": "consequatur"
+    "name": "eaque",
+    "email": "daisy.zulauf@example.org",
+    "password": "sed",
+    "c_password": "accusamus"
 }
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
@@ -310,10 +316,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="name"                data-endpoint="POSTapi-v1-register"
-               value="veniam"
+               value="eaque"
                data-component="body">
     <br>
-<p>Example: <code>veniam</code></p>
+<p>Example: <code>eaque</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>email</code></b>&nbsp;&nbsp;
@@ -321,10 +327,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="email"                data-endpoint="POSTapi-v1-register"
-               value="grover28@example.net"
+               value="daisy.zulauf@example.org"
                data-component="body">
     <br>
-<p>Must be a valid email address. Example: <code>grover28@example.net</code></p>
+<p>Must be a valid email address. Example: <code>daisy.zulauf@example.org</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -332,10 +338,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="password"                data-endpoint="POSTapi-v1-register"
-               value="ducimus"
+               value="sed"
                data-component="body">
     <br>
-<p>Example: <code>ducimus</code></p>
+<p>Example: <code>sed</code></p>
         </div>
                 <div style=" padding-left: 28px;  clear: unset;">
             <b style="line-height: 2;"><code>c_password</code></b>&nbsp;&nbsp;
@@ -343,10 +349,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="c_password"                data-endpoint="POSTapi-v1-register"
-               value="consequatur"
+               value="accusamus"
                data-component="body">
     <br>
-<p>The value and <code>password</code> must match. Example: <code>consequatur</code></p>
+<p>The value and <code>password</code> must match. Example: <code>accusamus</code></p>
         </div>
         </form>
 
@@ -502,7 +508,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-v1-vinyls">Display a listing of the resource.</h2>
+                    <h2 id="endpoints-GETapi-v1-vinyls">GET api/v1/vinyls</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -670,7 +676,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-v1-vinyls--id-">Display the specified resource.</h2>
+                    <h2 id="endpoints-GETapi-v1-vinyls--id-">GET api/v1/vinyls/{id}</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -684,7 +690,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://sp2-api.test/api/v1/vinyls/in';
+$url = 'http://sp2-api.test/api/v1/vinyls/at';
 $response = $client-&gt;get(
     $url,
     [
@@ -701,7 +707,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://sp2-api.test/api/v1/vinyls/in" \
+    --get "http://sp2-api.test/api/v1/vinyls/at" \
     --header "Authorization: Bearer {VOTRE_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -709,7 +715,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://sp2-api.test/api/v1/vinyls/in"
+    "http://sp2-api.test/api/v1/vinyls/at"
 );
 
 const headers = {
@@ -728,7 +734,7 @@ fetch(url, {
     <pre><code class="language-python">import requests
 import json
 
-url = 'http://sp2-api.test/api/v1/vinyls/in'
+url = 'http://sp2-api.test/api/v1/vinyls/at'
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
   'Content-Type': 'application/json',
@@ -843,10 +849,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="id"                data-endpoint="GETapi-v1-vinyls--id-"
-               value="in"
+               value="at"
                data-component="url">
     <br>
-<p>The ID of the vinyl. Example: <code>in</code></p>
+<p>The ID of the vinyl. Example: <code>at</code></p>
             </div>
                     </form>
 
@@ -864,7 +870,7 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
 
 <div class="php-example">
     <pre><code class="language-php">$client = new \GuzzleHttp\Client();
-$url = 'http://sp2-api.test/api/';
+$url = 'http://sp2-api.test/api/^';
 $response = $client-&gt;get(
     $url,
     [
@@ -881,7 +887,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://sp2-api.test/api/" \
+    --get "http://sp2-api.test/api/^" \
     --header "Authorization: Bearer {VOTRE_TOKEN}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -889,7 +895,7 @@ print_r(json_decode((string) $body));</code></pre></div>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://sp2-api.test/api/"
+    "http://sp2-api.test/api/^"
 );
 
 const headers = {
@@ -908,7 +914,7 @@ fetch(url, {
     <pre><code class="language-python">import requests
 import json
 
-url = 'http://sp2-api.test/api/'
+url = 'http://sp2-api.test/api/^'
 headers = {
   'Authorization': 'Bearer {VOTRE_TOKEN}',
   'Content-Type': 'application/json',
@@ -930,10 +936,27 @@ response.json()</code></pre></div>
             </summary>
             <pre><code class="language-http">cache-control: no-cache, private
 content-type: application/json
+access-control-allow-origin: *
  </code></pre></details>         <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;message&quot;: &quot;The route api could not be found.&quot;
+    &quot;error&quot;: {
+        &quot;message&quot;: &quot;Route Not Found&quot;,
+        &quot;status_code&quot;: 404,
+        &quot;request_details&quot;: {
+            &quot;method&quot;: &quot;GET&quot;,
+            &quot;original_uri&quot;: &quot;api/^&quot;,
+            &quot;decoded_uri&quot;: &quot;api/^&quot;
+        },
+        &quot;suggestions&quot;: [
+            &quot;Verify the endpoint URL&quot;,
+            &quot;Check API documentation&quot;,
+            &quot;Confirm HTTP method is correct&quot;
+        ],
+        &quot;support_links&quot;: {
+            &quot;documentation&quot;: &quot;http://sp2-api.test/docs&quot;
+        }
+    }
 }</code>
  </pre>
     </span>
@@ -1022,10 +1045,10 @@ Conseil : Vérifiez que vous êtes correctement connecté au réseau. Si vous ê
  &nbsp;
                 <input type="text" style="display: none"
                               name="fallbackPlaceholder"                data-endpoint="GETapi--fallbackPlaceholder-"
-               value=""
+               value="^"
                data-component="url">
     <br>
-
+<p>Example: <code>^</code></p>
             </div>
                     </form>
 

@@ -13,9 +13,9 @@ use /**
  * in version 1 of the application. It provides common functionality
  * and middleware that can be shared across inherited controllers.
  *
- * @package App\Http\Controllers\API\v1
+ * @package App\Http\Controllers
  */
-    App\Http\Controllers\API\v1\Controller as Controller;
+    App\Http\Controllers\Controller as Controller;
 use /**
  * Class JsonResponse
  *

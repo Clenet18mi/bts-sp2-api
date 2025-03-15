@@ -3,8 +3,8 @@
 use Knuckles\Scribe\Extracting\Strategies;
 
 return [
-    'title' => 'Alizon API Documentation',
-    'description' => "Seven API REST pour les applications 7Travel (web), 7Check (mobile) et 7Activity (desktop)",
+    'title' => 'Vinilify API Documentation',
+    'description' => "API REST pour les applications Vinilify Web (gestionnaires), Vinilify Bureau (personnel médiathèque) et Vinilify Mobile (utilisateurs)",
 
     'base_url' => null,
 
@@ -60,7 +60,12 @@ return [
     ],
 
     'intro_text' => <<<INTRO
-Cette documentation vise à fournir toutes les informations dont vous avez besoin pour travailler avec notre API.
+Cette documentation vise à fournir toutes les informations dont vous avez besoin pour travailler avec notre API Vinilify.
+
+Vinilify est un système de gestion de vinyles qui permet de moderniser et rationaliser la gestion des vinyles, des prêts et des retours au sein d'une médiathèque. L'API dessert trois plateformes :
+- <b>Vinilify Web</b> : Pour les gestionnaires (administration complète)
+- <b>Vinilify Bureau</b> : Pour le personnel de la médiathèque (gestion quotidienne)
+- <b>Vinilify Mobile</b> : Pour les utilisateurs (recherche, réservation et gestion des prêts)
 
 <aside>Au fur et à mesure que vous faites défiler, vous verrez des exemples de code pour travailler avec l'API dans différents langages de programmation dans la zone sombre à droite (ou comme partie du contenu sur mobile). Vous pouvez changer le langage utilisé avec les onglets en haut à droite (ou depuis le menu de navigation en haut à gauche sur mobile).</aside>
 INTRO
@@ -89,10 +94,19 @@ INTRO
 
     'groups' => [
         'default' => 'Endpoints',
-        'order' => [],
+        'order' => [
+            'Authentification',
+            'Gestionnaires',
+            'Personnel',
+            'Utilisateurs',
+            'Vinyles',
+            'Prêts',
+            'Évaluations',
+            'Statistiques',
+        ],
     ],
 
-    'logo' => '../alizon_logo_light.png',
+    'logo' => '../vinilify_logo_light.png',
 
     'last_updated' => 'Dernière Màj: {date:F j, Y}',
 

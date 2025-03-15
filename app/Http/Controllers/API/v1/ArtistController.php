@@ -5,7 +5,7 @@ namespace App\Http\Controllers\API\v1;
 use App\Models\artist;
 use Illuminate\Http\Request;
 
-class ArtistController
+class ArtistController extends BaseController
 {
     /**
      * Display a listing of the resource.
