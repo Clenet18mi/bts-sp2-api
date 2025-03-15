@@ -10,17 +10,36 @@ class UserSeeder extends SeederTemplate
     /**
      * Role distribution for users
      */
-    protected array $roleDistribution = [
-        'gestionnaire' => 5,
-        'personnel' => 80,
-        'utilisateur' => 600,
-    ];
+    protected array $roleDistribution;
+
+    private function generateRoleDistribution(): array
+    {
+        $env = config('app.env_seed');
+
+        switch ($env) {
+            case 'light':
+                return [
+                    'gestionnaire' => 1,
+                    'personnel' => 1,
+                    'utilisateur' => 1,
+                ];
+            case 'full':
+                return [
+                    'gestionnaire' => 5,
+                    'personnel' => 80,
+                    'utilisateur' => 600,
+                ];
+            default:
+                throw new \RuntimeException("Unsupported environment: {$env}");
+        }
+    }
 
     /**
      * Prepare the seeder by calculating total items
      */
     protected function prepare(): void
     {
+        $this->roleDistribution = $this->generateRoleDistribution();
         // Calculate total number of users to create
         $this->totalItems = array_sum($this->roleDistribution);
     }

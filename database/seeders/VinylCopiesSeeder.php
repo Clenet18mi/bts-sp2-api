@@ -58,6 +58,20 @@ class VinylCopiesSeeder extends SeederTemplate
         'Bureau d\'archivage'
     ];
 
+    private function getVinylCount() : int
+    {
+        $env = config('app.env_seed');
+
+        switch ($env) {
+            case 'light':
+                return 2000;
+            case 'full':
+                return 35000;
+            default:
+                throw new \RuntimeException("Unsupported environment: {$env}");
+        }
+    }
+
     /**
      * Prepare the seeder by calculating total items
      */
@@ -71,7 +85,7 @@ class VinylCopiesSeeder extends SeederTemplate
             return;
         }
 
-        $this->totalItems = 35000; // Total number of vinyl copies to create
+        $this->totalItems = $this->getVinylCount(); // Total number of vinyl copies to create
     }
 
     /**

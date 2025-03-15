@@ -11,18 +11,34 @@ class VinylSeeder extends SeederTemplate
     /**
      * Total vinyl records to create
      */
-    protected int $vinylCount = 50000;
+    protected int $vinylCount;
 
     /**
      * Faker instance
      */
     protected $faker;
 
+    private function getVinylCount() : int
+    {
+        $env = config('app.env_seed');
+
+        switch ($env) {
+            case 'light':
+                return 1000;
+            case 'full':
+                return 50000;
+            default:
+                throw new \RuntimeException("Unsupported environment: {$env}");
+        }
+    }
+
     /**
      * Prepare the seeder by calculating total items
      */
     protected function prepare(): void
     {
+        $this->vinylCount = $this->getVinylCount();
+
         $this->faker = Faker::create();
 
         // We're creating vinyls and then their artist relationships,
