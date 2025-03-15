@@ -18,18 +18,16 @@ class VinylsSeeder extends SeederTemplate
      */
     protected $faker;
 
-    private function getVinylCount() : int
+    private function getVinylCount(): int
     {
         $env = config('app.env_seed');
 
-        switch ($env) {
-            case 'light':
-                return 1000;
-            case 'full':
-                return 50000;
-            default:
-                throw new \RuntimeException("Unsupported environment: {$env}");
-        }
+        $vinylCounts = [
+            'light' => 1000,
+            'full' => 50000,
+        ];
+
+        return $vinylCounts[$env];
     }
 
     /**

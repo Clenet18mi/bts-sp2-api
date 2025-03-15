@@ -40,12 +40,27 @@ abstract class SeederTemplate extends Seeder
      */
     protected int $totalItems = 0;
 
+    protected string $env;
+    public const ENV_LIGHT = 'light';
+    public const ENV_FULL = 'full';
+
     /**
      * Constructor
      */
     public function __construct()
     {
         $this->output = new ConsoleOutput();
+        $this->env = config('app.env_seed');
+        $this->validateEnvironment();
+    }
+
+    private function validateEnvironment(): void
+    {
+        $supportedEnvironments = [self::ENV_LIGHT, self::ENV_FULL];
+
+        if (!in_array($this->env, $supportedEnvironments, true)) {
+            throw new \RuntimeException("Unsupported environment: {$this->env}");
+        }
     }
 
     /**

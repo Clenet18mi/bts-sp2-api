@@ -151,16 +151,20 @@ class DevController extends Controller
 
         $files = File::glob(database_path('migrations') . '/*.php');
         foreach ($files as $file) {
-            $filename = basename($file);
-            if($filename != "0001_01_01_000000_create_sessions_table.php"){
-                $name = str_replace('.php', '', $filename);
 
-                $migrations[] = [
-                    'name' => $name,
-                    'filename' => $filename,
-                    'applied' => in_array($name, $appliedMigrations)
-                ];
+            $filename = basename($file);
+            if ($filename === "0001_01_01_000000_create_sessions_table.php") {
+                continue;
             }
+
+            $name = str_replace('.php', '', $filename);
+
+            $migrations[] = [
+                'name' => $name,
+                'filename' => $filename,
+                'applied' => in_array($name, $appliedMigrations)
+            ];
+
         }
 
         return $migrations;
@@ -175,24 +179,26 @@ class DevController extends Controller
             $filename = basename($file);
             $className = str_replace('.php', '', $filename);
 
-            if ($className != "SeederTemplate" && $className != "DatabaseSeeder") {
-
-                // Get full class name with namespace
-                $seederClass = "Database\\Seeders\\" . $className;
-
-                // Automatically map seeder to table
-                $tableName = $this->mapSeederToTable($className);
-
-                // Count rows in the table
-                $rowCount = $tableName ? DB::table($tableName)->count() : 0;
-
-                $seeders[] = [
-                    'name' => $className,
-                    'class' => $seederClass,
-                    'table' => $tableName,
-                    'row_count' => $rowCount,
-                ];
+            // Skip excluded seeders
+            if (in_array($className, ['SeederTemplate', 'DatabaseSeeder'])) {
+                continue;
             }
+
+            // Get full class name with namespace
+            $seederClass = "Database\\Seeders\\{$className}";
+
+            // Automatically map seeder to table
+            $tableName = $this->mapSeederToTable($className);
+
+            // Count rows in the table
+            $rowCount = $tableName ? DB::table($tableName)->count() : 0;
+
+            $seeders[] = [
+                'name'      => $className,
+                'class'    => $seederClass,
+                'table'     => $tableName,
+                'row_count' => $rowCount,
+            ];
         }
 
         return $seeders;

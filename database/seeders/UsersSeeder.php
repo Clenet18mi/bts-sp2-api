@@ -14,24 +14,21 @@ class UsersSeeder extends SeederTemplate
 
     private function generateRoleDistribution(): array
     {
-        $env = config('app.env_seed');
+        // Define role distributions for each environment
+        $roleDistributions = [
+            'light' => [
+                'gestionnaire' => 1,
+                'personnel' => 1,
+                'utilisateur' => 1,
+            ],
+            'full' => [
+                'gestionnaire' => 5,
+                'personnel' => 80,
+                'utilisateur' => 600,
+            ],
+        ];
 
-        switch ($env) {
-            case 'light':
-                return [
-                    'gestionnaire' => 1,
-                    'personnel' => 1,
-                    'utilisateur' => 1,
-                ];
-            case 'full':
-                return [
-                    'gestionnaire' => 5,
-                    'personnel' => 80,
-                    'utilisateur' => 600,
-                ];
-            default:
-                throw new \RuntimeException("Unsupported environment: {$env}");
-        }
+        return $roleDistributions[$this->env];
     }
 
     /**

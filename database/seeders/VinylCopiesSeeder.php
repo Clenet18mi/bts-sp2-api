@@ -58,18 +58,16 @@ class VinylCopiesSeeder extends SeederTemplate
         'Bureau d\'archivage'
     ];
 
-    private function getVinylCount() : int
+    private function getVinylCount(): int
     {
         $env = config('app.env_seed');
 
-        switch ($env) {
-            case 'light':
-                return 2000;
-            case 'full':
-                return 35000;
-            default:
-                throw new \RuntimeException("Unsupported environment: {$env}");
-        }
+        $vinylCounts = [
+            'light' => 2000,
+            'full' => 35000,
+        ];
+
+        return $vinylCounts[$env];
     }
 
     /**
