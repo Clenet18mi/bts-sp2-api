@@ -191,22 +191,42 @@ class Terminal extends AjaxManager {
         this.terminalOutput.appendChild(cmdLine);
     }
 
-    runCommand(command) {
+     runCommand(command) {
+        // Hide the input line
+        $('.terminal-input-line').hide();
+
+        // Create a loading indicator
         const loadingLine = document.createElement('div');
         loadingLine.classList.add('terminal-loading');
         loadingLine.innerHTML = '<span class="text-yellow-400">Running command...</span>';
-        this.terminalOutput.appendChild(loadingLine);
+        $('#terminal-output').append(loadingLine);
 
+        // Scroll to the bottom of the terminal output
         const container = document.querySelector('.terminal-container');
         container.scrollTop = container.scrollHeight;
 
+        // Send the command to the server
         $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
             url: API_ENDPOINTS.RUN_COMMAND,
             type: 'POST',
-            data: {command},
-            success: (response) => this.handleCommandResponse(response, loadingLine),
-            error: (xhr) => this.handleCommandError(xhr, loadingLine)
+            data: { command },
+            success: (response) => {
+                this.handleCommandResponse(response, loadingLine);
+                this.showInputLine(); // Show the input line after success
+            },
+            error: (xhr) => {
+                this.handleCommandError(xhr, loadingLine);
+                this.showInputLine(); // Show the input line after error
+            }
         });
+    }
+
+    showInputLine() {
+        $('.terminal-input-line').show(); // Show the input line
+        $('#terminal-input').focus(); // Focus the input field
     }
 
     handleCommandResponse(response, loadingLine) {
@@ -274,6 +294,22 @@ $(document).ready(function () {
             $button.html('<i class="fas fa-broom mr-1"></i> Clear'); // Revert text/icon
             $button.removeClass('cache-cleared');
         }, 3000);
+    });
+
+    $('#migrate-status').on('click', function () {
+        $('#terminal-input').val('php artisan migrate:status').focus();
+    });
+
+    $('#migrate-fresh-seed').on('click', function () {
+        $('#terminal-input').val('php artisan migrate:fresh --seed').focus();
+    });
+
+    $('#route-list').on('click', function () {
+        $('#terminal-input').val('php artisan route:list').focus();
+    });
+
+    $('#config-clear').on('click', function () {
+        $('#terminal-input').val('php artisan config:clear').focus();
     });
 });
 
