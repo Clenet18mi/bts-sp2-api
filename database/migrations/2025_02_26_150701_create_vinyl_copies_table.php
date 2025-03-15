@@ -25,6 +25,7 @@ return new class extends Migration
             $table->date('last_inventory_date')->nullable();
             $table->text('notes')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

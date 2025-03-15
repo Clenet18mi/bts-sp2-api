@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreignId('artist_id')->constrained('artists', 'id')->onDelete('cascade');
             $table->string('role')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
-            // Contrainte d'unicité pour éviter les doublons pour un même rôle
             $table->unique(['vinyl_id', 'artist_id', 'role']);
         });
     }

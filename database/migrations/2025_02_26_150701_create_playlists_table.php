@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('sort_order')->default(0);
             $table->boolean('is_favorite')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

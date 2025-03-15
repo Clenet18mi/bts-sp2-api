@@ -21,6 +21,7 @@ return new class extends Migration
             $table->integer('earned_points')->default(0);
             $table->boolean('badge_awarded')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

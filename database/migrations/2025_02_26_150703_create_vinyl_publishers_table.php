@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('publisher_id')->constrained('publishers', 'id')->onDelete('cascade');
             $table->date('publishing_date')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(['vinyl_id', 'publisher_id']);
         });

@@ -60,18 +60,25 @@ class RoleSeeder extends SeederTemplate
     private function getPermissions(): array
     {
         return [
-            'manage_users',
-            'manage_vinyls',
-            'manage_loans',
-            'view_reports',
-            'moderate_content',
-            'configure_system',
-            'borrow_vinyls',
-            'rate_vinyls',
-            'vinyls_view_any',
-            'vinyls_book_any',
-            'vinyls_show_any',
-            'user-view-loan',
+            'rate-view-any',
+            'rate-read',
+            'rate-create',
+            'rate-update',
+            'rate-delete',
+            'rate-restore',
+            'rate-force-delete',
+
+            'vinyls-view-any',
+            'vinyls-read',
+            'vinyls-create',
+            'vinyls-update',
+            'vinyls-delete',
+            'vinyls-restore',
+            'vinyls-force-delete',
+
+            'loan-view-any',
+            'loan-read',
+            'loan-create',
         ];
     }
 
@@ -84,20 +91,15 @@ class RoleSeeder extends SeederTemplate
     {
         return [
             'gestionnaire' => [
-                'manage_users', 'manage_vinyls', 'manage_loans',
-                'view_reports', 'moderate_content', 'configure_system',
-                'vinyls_view_any','vinyls_show_any',
-                'user-view-loan'
+                'vinyls-view-any',
+                'vinyls-read'
             ],
             'personnel' => [
-                'manage_vinyls', 'manage_loans', 'view_reports',
-                'vinyls_view_any','vinyls_show_any',
-                'user-view-loan'
+                'vinyls-view-any'
             ],
             'utilisateur' => [
-                'borrow_vinyls', 'rate_vinyls',
-                'vinyls_view_any','vinyls_book_any',
-                'vinyls_show_any', 'user-view-loan'
+                'vinyls-view-any',
+                'vinyls-read'
             ]
         ];
     }

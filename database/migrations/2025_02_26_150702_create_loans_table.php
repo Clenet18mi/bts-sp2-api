@@ -22,6 +22,7 @@ return new class extends Migration
             $table->text('notes')->nullable();
             $table->foreignId('created_by_user_id')->constrained('users', 'id');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

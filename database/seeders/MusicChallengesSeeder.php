@@ -28,8 +28,7 @@ class MusicChallengesSeeder extends SeederTemplate
             'Complétez l\'écoute intégrale de 5 albums classiques',
             'Explorez 5 genres différents ce mois-ci',
             'Découvrez et écoutez 3 nouveaux artistes',
-            'Identifiez et collectionnez 5 pochettes d\'albums iconiques',
-            'Assistez à 2 performances musicales en direct et partagez votre critique'
+            'Identifiez et collectionnez 5 pochettes d\'albums iconiques'
         ];
 
         $eraOptions = ['avant 1990', '1990-2000', '2000-présent'];

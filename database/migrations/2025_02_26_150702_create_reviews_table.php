@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->boolean('is_approved')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

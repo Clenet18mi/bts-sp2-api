@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('vinyl_id')->constrained('vinyls', 'id')->onDelete('cascade');
             $table->integer('order')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

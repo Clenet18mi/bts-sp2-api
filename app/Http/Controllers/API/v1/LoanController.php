@@ -2,17 +2,28 @@
 
 namespace App\Http\Controllers\API\v1;
 
-use App\Models\Reservation;
+use App\Models\Loan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
-class ReservationController
+class LoanController extends BaseController
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        if (!Auth::user()->can('vinyls_view_any')) {
+            return $this->sendError('Not allowed to perform this action.', null, 405);
+        }
+
+        return $this->filter(
+            $request,
+            new Loan(),
+            // Whitelisted columns for filtering
+            []
+        );
     }
 
     /**
@@ -34,15 +45,14 @@ class ReservationController
     /**
      * Display the specified resource.
      */
-    public function show(Reservation $reservation)
+    public function show($id, Request $request)
     {
-        //
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Reservation $reservation)
+    public function edit(Vinyl $vinyl)
     {
         //
     }
@@ -50,7 +60,7 @@ class ReservationController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Reservation $reservation)
+    public function update(Request $request, Vinyl $vinyl)
     {
         //
     }
@@ -58,7 +68,7 @@ class ReservationController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Reservation $reservation)
+    public function destroy(Vinyl $vinyl)
     {
         //
     }

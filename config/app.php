@@ -28,6 +28,8 @@ return [
 
     'env' => env('APP_ENV', 'production'),
 
+    'env_seed' => env('APP_ENV_SEEDER', 'light'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode
