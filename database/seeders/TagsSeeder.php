@@ -60,7 +60,6 @@ class TagsSeeder extends SeederTemplate
         foreach ($tags as $tag) {
             $insertTags[] = [
                 'name' => $tag,
-                'tag_type' => Tag::VINYL,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];

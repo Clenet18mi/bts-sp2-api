@@ -14,12 +14,11 @@ return new class extends Migration
         Schema::create('tags', function (Blueprint $table) {
             $table->id();
             $table->string('name')->unique();
-            $table->string('tag_type');
             $table->timestamps();
         });
     }
 
-    /**
+    /**+
      * Reverse the migrations.
      */
     public function down(): void

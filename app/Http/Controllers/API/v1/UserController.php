@@ -18,6 +18,10 @@ use function Laravel\Prompts\table;
 class UserController extends BaseController
 {
     // Use for token validation in the different applications
+    /**
+     * @param Request $request
+     * @return JsonResponse
+     */
     public function index(Request $request): JsonResponse
     {
         $token = $request->bearerToken();
@@ -61,6 +65,9 @@ class UserController extends BaseController
         }
     }
 
+    /**
+     * @return JsonResponse
+     */
     public function permissions(): JsonResponse
     {
         if (Auth::user()->can('users-read')) {
@@ -143,6 +150,9 @@ class UserController extends BaseController
         }
     }
 
+    /**
+     * @return JsonResponse
+     */
     public function all()
     {
         if (!Auth::user()->can('users-view-any')) {
@@ -169,6 +179,9 @@ class UserController extends BaseController
         return $this->sendError('Unable to determine company or agency ID', null, 405);
     }
 
+    /**
+     * @return JsonResponse
+     */
     public function booker()
     {
         // Check if the user has the 'users-view-any' permission
@@ -196,6 +209,10 @@ class UserController extends BaseController
         return $this->sendError('Unable to determine company or agency ID');
     }
 
+    /**
+     * @param user $user
+     * @return JsonResponse
+     */
     public function toggleStatus(User $user)
     {
         // Get the authenticated user
@@ -348,6 +365,10 @@ class UserController extends BaseController
 
         return $this->sendResponse($user);
     }
+
+    /**
+     * @return JsonResponse
+     */
     public function loans(): JsonResponse
     {
         if (Auth::user()->can('user-view-loan')) {
