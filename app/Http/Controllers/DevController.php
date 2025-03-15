@@ -6,9 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\Database\Schema\Blueprint;
 
 class DevController extends Controller
 {
@@ -28,37 +28,25 @@ class DevController extends Controller
 
         try {
             if ($action === 'up') {
-                // Run the migration
                 Artisan::call('migrate', [
                     '--path' => 'database/migrations/' . $migration,
                     '--force' => true,
                 ]);
                 $message = "Migration '{$migration}' applied successfully";
             } else {
-                // Check if the table exists before attempting to rollback
-                $migrationClass = $this->getMigrationClass($migration);
-                $tableName = $this->getTableNameFromMigration($migrationClass);
+                // Disable foreign key checks
+                DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
-                if ($tableName && Schema::hasTable($tableName)) {
-                    // Attempt to drop foreign keys first (if any)
-                    $this->dropForeignKeys($tableName);
+                Artisan::call('migrate:reset', [
+                    '--path' => 'database/migrations/' . $migration,
+                    //'--step' => 1,
+                    '--force' => true,
+                ]);
 
-                    // Run the rollback
-                    Artisan::call('migrate:rollback', [
-                        '--path' => 'database/migrations/' . $migration,
-                        '--step' => 1,
-                        '--force' => true,
-                    ]);
+                // Re-enable foreign key checks
+                DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-                    // Verify if the table was dropped
-                    if (Schema::hasTable($tableName)) {
-                        throw new \Exception("Table '{$tableName}' could not be dropped.");
-                    }
-
-                    $message = "Migration '{$migration}' rolled back successfully";
-                } else {
-                    $message = "Table '{$tableName}' does not exist or cannot be dropped.";
-                }
+                $message = "Migration '{$migration}' rolled back successfully";
             }
 
             $migrations = $this->getMigrations();
@@ -73,33 +61,6 @@ class DevController extends Controller
                 'message' => $e->getMessage()
             ]);
         }
-    }
-
-    protected function getMigrationClass($migrationFile)
-    {
-        $migrationPath = database_path('migrations/' . $migrationFile);
-        require_once $migrationPath;
-
-        $migrationName = str_replace('.php', '', $migrationFile);
-        $migrationClass = Str::studly(implode('_', array_slice(explode('_', $migrationName), 4)));
-
-        return $migrationClass;
-    }
-
-    protected function getTableNameFromMigration($migrationClass)
-    {
-        $migration = new $migrationClass;
-        if (method_exists($migration, 'getTable')) {
-            return $migration->getTable();
-        }
-
-        // Fallback: Extract table name from migration class name
-        $migrationName = class_basename($migrationClass);
-        if (preg_match('/create_(.*)_table/', $migrationName, $matches)) {
-            return $matches[1];
-        }
-
-        return null;
     }
 
     protected function dropForeignKeys($tableName)
@@ -119,26 +80,21 @@ class DevController extends Controller
     {
         $seeder = $request->input('seeder');
 
-        // Validate the input to ensure it's a valid class name
-        if (!preg_match('/^[a-zA-Z_\x80-\xff][a-zA-Z0-9_\x80-\xff]*$/', $seeder)) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Invalid seeder class name.'
-            ], 400);
-        }
-
-        // Prepend the namespace to the seeder class name
-        $fullSeederClass = 'Database\\Seeders\\' . $seeder;
-
         try {
             Artisan::call('db:seed', [
-                '--class' => $fullSeederClass,
+                '--class' => $seeder,
                 '--force' => true,
             ]);
 
+            $tableName = $this->mapSeederToTable($seeder);
+            $rowCount = $tableName ? DB::table($tableName)->count() : 0;
+
             return response()->json([
                 'success' => true,
-                'message' => "Seeder '{$seeder}' ran successfully"
+                'message' => "Seeder '{$seeder}' ran successfully",
+                'date' => [
+                    'row' => $rowCount,
+                ]
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -196,13 +152,15 @@ class DevController extends Controller
         $files = File::glob(database_path('migrations') . '/*.php');
         foreach ($files as $file) {
             $filename = basename($file);
-            $name = str_replace('.php', '', $filename);
+            if($filename != "0001_01_01_000000_create_sessions_table.php"){
+                $name = str_replace('.php', '', $filename);
 
-            $migrations[] = [
-                'name' => $name,
-                'filename' => $filename,
-                'applied' => in_array($name, $appliedMigrations)
-            ];
+                $migrations[] = [
+                    'name' => $name,
+                    'filename' => $filename,
+                    'applied' => in_array($name, $appliedMigrations)
+                ];
+            }
         }
 
         return $migrations;
@@ -217,16 +175,46 @@ class DevController extends Controller
             $filename = basename($file);
             $className = str_replace('.php', '', $filename);
 
-            // Get full class name with namespace
-            $seederClass = "Database\\Seeders\\" . $className;
+            if ($className != "SeederTemplate" && $className != "DatabaseSeeder") {
 
-            $seeders[] = [
-                'name' => $className,
-                'class' => $seederClass
-            ];
+                // Get full class name with namespace
+                $seederClass = "Database\\Seeders\\" . $className;
+
+                // Automatically map seeder to table
+                $tableName = $this->mapSeederToTable($className);
+
+                // Count rows in the table
+                $rowCount = $tableName ? DB::table($tableName)->count() : 0;
+
+                $seeders[] = [
+                    'name' => $className,
+                    'class' => $seederClass,
+                    'table' => $tableName,
+                    'row_count' => $rowCount,
+                ];
+            }
         }
 
         return $seeders;
+    }
+
+    private function mapSeederToTable($className)
+    {
+        $className = str_replace('Database\\Seeders\\', '', $className);
+        $tableName = strtolower(preg_replace('/(?<!^)[A-Z]/', '_$0', $className));
+        $tableName = preg_replace("/_seeder$/", "", $tableName);
+
+
+        if ($className == "PlaylistVinylsSeeder") {
+            $tableName = strtolower(preg_replace('/(?<!^)[A-Z]/', '_$0', $className));
+            $tableName = preg_replace("/_seeder$/", "", $tableName);
+        }
+
+        if (Schema::hasTable($tableName)) {
+            return $tableName;
+        }
+
+        return null;
     }
 
     private function getCacheInfo()
@@ -260,5 +248,66 @@ class DevController extends Controller
         ];
 
         return $cacheInfo;
+    }
+
+    public function runCommand(Request $request)
+    {
+        $command = $request->input('command');
+
+        // Validate and sanitize the command for security
+        $allowedCommands = [
+            'php artisan' => true,
+            'composer' => true,
+            'npm' => true,
+            'php -v' => true,
+            'ls' => true,
+            'dir' => true,
+        ];
+
+        // Basic validation - check if command starts with allowed prefix
+        $isAllowed = false;
+        foreach ($allowedCommands as $prefix => $allowed) {
+            if (Str::startsWith($command, $prefix)) {
+                $isAllowed = true;
+                break;
+            }
+        }
+
+        if (!$isAllowed) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Command not allowed for security reasons',
+                'output' => 'Error: This command is not allowed. Please use PHP Artisan, Composer, or NPM commands only.'
+            ], 403);
+        }
+
+        try {
+            // Get the base path of the Laravel application
+            $basePath = base_path();
+
+            // For PHP Artisan commands, ensure we're using the correct artisan file
+            if (Str::startsWith($command, 'php artisan')) {
+                // Replace "php artisan" with the full path to artisan
+                $command = 'php ' . $basePath . '/artisan' . substr($command, 11);
+            }
+
+            // Execute the command in the project directory and capture output
+            $fullCommand = 'cd ' . escapeshellarg($basePath) . ' && ' . $command . ' 2>&1';
+            $output = shell_exec($fullCommand);
+
+            // Clean the output for display
+            $cleanOutput = htmlspecialchars($output);
+
+            return response()->json([
+                'success' => true,
+                'output' => $cleanOutput
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+                'output' => 'Command execution failed: ' . $e->getMessage()
+            ], 500);
+        }
     }
 }

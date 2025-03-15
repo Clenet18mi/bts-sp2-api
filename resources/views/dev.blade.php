@@ -6,109 +6,87 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Developer Administration</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        dark: {
-                            '50': '#f8fafc',
-                            '100': '#f1f5f9',
-                            '200': '#e2e8f0',
-                            '300': '#cbd5e1',
-                            '400': '#94a3b8',
-                            '500': '#64748b',
-                            '600': '#475569',
-                            '700': '#334155',
-                            '800': '#1e293b',
-                            '900': '#0f172a',
-                            '950': '#020617',
-                        },
-                    },
-                    animation: {
-                        'glow': 'glow 3s ease-in-out infinite alternate',
-                    },
-                    keyframes: {
-                        glow: {
-                            '0%': { boxShadow: '0 0 5px rgba(99, 102, 241, 0.5)' },
-                            '100%': { boxShadow: '0 0 20px rgba(99, 102, 241, 0.8)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="{{asset('js/tailwindConfig.js')}}"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="{{asset("css/devpanel.css")}}" rel="stylesheet">
+    <link href="{{asset("css/devPanel.css")}}" rel="stylesheet">
 </head>
 <body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-gray-200 min-h-screen">
 <div class="container mx-auto py-10">
     <div class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-center">
         <div>
             <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
-                /Developer Admin
+                /Developer
             </h1>
             <p class="text-gray-400 mt-2">Manage your local development environment</p>
         </div>
-
-        <div class="mt-4 md:mt-0 flex space-x-3">
-            <button class="bg-indigo-700 hover:bg-indigo-600 py-2 px-4 rounded-lg text-indigo-100 transition-all duration-300 flex items-center shadow-lg shadow-indigo-900/20">
-                <i class="fas fa-sync-alt mr-2"></i> Refresh
-            </button>
-        </div>
+        <button id="refresh-button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>
     </div>
 
     <div class="flex flex-col md:flex-row gap-6">
-        <!-- Stacked Cards (Tower) -->
+        <!-- Stacked Cards -->
         <div class="w-full md:w-1/3">
             <div class="grid grid-cols-1 gap-6">
-                <!-- Status Alert -->
-                <div id="statusAlert" class="p-4 rounded-xl glass-effect border border-opacity-20 transform transition-all duration-500 scale-100"></div>
-
                 <!-- Migration Card -->
-                <div
+                <x-card
                     id="migration-card"
-                    class="glow-card bg-gray-800 rounded-xl p-6 flex items-center shadow-lg cursor-pointer hover:bg-gray-700 transition-colors"
-                    onclick="showTable('migrations')"
-                >
-                    <div class="w-12 h-12 rounded-lg bg-indigo-700 flex items-center justify-center mr-4">
-                        <i class="fas fa-database text-2xl text-white"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-gray-100">Migrations</h3>
-                        <p class="text-indigo-400 font-semibold text-xl">{{ count($migrations) }} Total</p>
-                    </div>
-                </div>
+                    icon="fas fa-database"
+                    iconColor="bg-indigo-700"
+                    title="Migrations"
+                    count="{{ count($migrations) }}"
+                    countColor="indigo"
+                    countText="Total"
+                    onClick="showTable('migrations')"
+                />
 
                 <!-- Seeder Card -->
-                <div
+                <x-card
                     id="seeder-card"
-                    class="glow-card bg-gray-800 rounded-xl p-6 flex items-center shadow-lg cursor-pointer hover:bg-gray-700 transition-colors"
-                    onclick="showTable('seeders')"
-                >
-                    <div class="w-12 h-12 rounded-lg bg-green-700 flex items-center justify-center mr-4">
-                        <i class="fas fa-seedling text-2xl text-white"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-gray-100">Seeders</h3>
-                        <p class="text-green-400 font-semibold text-xl">{{ count($seeders) }} Available</p>
-                    </div>
-                </div>
+                    icon="fas fa-seedling"
+                    iconColor="bg-green-700"
+                    title="Seeders"
+                    count="{{ count($seeders) }}"
+                    countColor="green"
+                    countText="Available"
+                    onClick="showTable('seeders')"
+                />
 
                 <!-- Cache Types Card -->
-                <div
+                <x-card
                     id="cache-card"
-                    class="glow-card bg-gray-800 rounded-xl p-6 flex items-center shadow-lg cursor-pointer hover:bg-gray-700 transition-colors"
-                    onclick="showTable('cache')"
-                >
-                    <div class="w-12 h-12 rounded-lg bg-purple-700 flex items-center justify-center mr-4">
-                        <i class="fas fa-bolt text-2xl text-white"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-gray-100">Cache Types</h3>
-                        <p class="text-purple-400 font-semibold text-xl">{{ count($cacheInfo) }} Types</p>
+                    icon="fas fa-bolt"
+                    iconColor="bg-purple-700"
+                    title="Cache Types"
+                    count="{{ count($cacheInfo) }}"
+                    countColor="purple"
+                    countText="Types"
+                    onClick="showTable('cache')"
+                />
+
+                <!-- Terminal Card -->
+                <x-card
+                    id="terminal-card"
+                    icon="fas fa-terminal"
+                    iconColor="bg-gray-700"
+                    title="Terminal"
+                    count="Console Access"
+                    countColor="gray"
+                    countText="Console Access"
+                    onClick="showTable('terminal')"
+                />
+
+                <div class="glow-card bg-gray-800 rounded-xl p-6 flex items-center shadow-lg">
+                    <div class="flex-1 space-y-3">
+                        <div class="text-sm text-gray-400">
+                            <span class="font-medium">Environment:</span>
+                            <span class="ml-1 text-gray-300">{{ config('app.env') }}</span>
+                        </div>
+                        <div class="text-sm text-gray-400">
+                            <span class="font-medium">Seed:</span>
+                            <span class="ml-1 text-gray-300">{{ config('app.env_seed') }}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -116,13 +94,46 @@
 
         <!-- Table Section -->
         <div class="w-full md:w-2/3">
+            <!-- Terminal Section -->
+            <div id="terminal-table" class="glow-card bg-gray-800 rounded-xl shadow-xl">
+                <div class="bg-gradient-to-r from-gray-800 to-gray-700 animated-gradient p-5 rounded-t-xl flex items-center">
+                    <i class="fas fa-terminal text-white text-xl mr-3"></i>
+                    <h2 class="text-xl font-semibold text-white">Console Terminal</h2>
+                </div>
+                <div class="p-5">
+                    <div class="bg-gray-900 rounded-lg px-3 py-1 mb-1 text-xs text-gray-400">
+                        <i class="fas fa-folder mr-1"></i> Working directory: <span id="current-directory">{{ base_path() }}</span>
+                    </div>
+                    <div class="terminal-container bg-gray-950 rounded-lg p-3 font-mono text-sm" style="height: 400px; overflow-y: auto;">
+                        <div id="terminal-output" class="text-gray-300 mb-2">
+                            <div class="text-green-400">Welcome to Laravel Developer Console</div>
+                            <div class="text-gray-500">Type 'help' for available commands</div>
+                            <div class="text-yellow-400">Commands will run from project root directory</div>
+                        </div>
+                        <div class="terminal-input-line flex">
+                            <span class="text-green-400 mr-2">$</span>
+                            <input type="text" id="terminal-input" class="bg-transparent text-gray-200 focus:outline-none flex-grow" autocomplete="off" spellcheck="false">
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="text-xs text-gray-500">Popular Laravel commands:</div>
+                        <div class="flex flex-wrap mt-2 gap-2">
+                            <button onclick="runCommand('php artisan migrate:status')" class="bg-gray-700 hover:bg-gray-600 text-xs text-gray-300 px-3 py-1 rounded">migrate:status</button>
+                            <button onclick="runCommand('php artisan migrate:fresh --seed')" class="bg-gray-700 hover:bg-gray-600 text-xs text-gray-300 px-3 py-1 rounded">fresh migration + seed</button>
+                            <button onclick="runCommand('php artisan route:list')" class="bg-gray-700 hover:bg-gray-600 text-xs text-gray-300 px-3 py-1 rounded">route:list</button>
+                            <button onclick="runCommand('php artisan config:clear')" class="bg-gray-700 hover:bg-gray-600 text-xs text-gray-300 px-3 py-1 rounded">config:clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Migrations Section -->
             <div id="migrations-table" class="glow-card bg-gray-800 rounded-xl shadow-xl">
                 <div class="bg-gradient-to-r from-indigo-800 to-blue-700 animated-gradient p-5 rounded-t-xl flex items-center">
                     <i class="fas fa-database text-white text-xl mr-3"></i>
                     <h2 class="text-xl font-semibold text-white">Database Migrations</h2>
                 </div>
-                <div class="p-5 max-h-[500px] overflow-y-auto">
+                <div class="p-5 max-h-[600px] overflow-y-auto">
                     <div id="migrationsTable" class="overflow-x-auto">
                         <table class="w-full">
                             <thead>
@@ -154,14 +165,16 @@
                                     </td>
                                     <td class="py-4 px-6 text-sm font-medium whitespace-nowrap">
                                         <button
-                                            onclick="runMigration('{{ $migration['filename'] }}', 'up')"
+                                            data-migration="{{ $migration['filename'] }}"
+                                            data-action="up"
                                             class="migrate-up-btn text-white bg-gradient-to-r from-green-700 to-green-600 hover:from-green-600 hover:to-green-500 py-1.5 px-3 rounded-lg text-sm transition-all mr-2 shadow-lg shadow-green-900/20 {{ $migration['applied'] ? 'opacity-50 cursor-not-allowed' : '' }}"
                                             {{ $migration['applied'] ? 'disabled' : '' }}
                                         >
                                             <i class="fas fa-arrow-up mr-1"></i> Migrate
                                         </button>
                                         <button
-                                            onclick="runMigration('{{ $migration['filename'] }}', 'down')"
+                                            data-migration="{{ $migration['filename'] }}"
+                                            data-action="down"
                                             class="migrate-down-btn text-white bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 py-1.5 px-3 rounded-lg text-sm transition-all shadow-lg shadow-red-900/20 {{ !$migration['applied'] ? 'opacity-50 cursor-not-allowed' : '' }}"
                                             {{ !$migration['applied'] ? 'disabled' : '' }}
                                         >
@@ -188,6 +201,7 @@
                             <thead>
                             <tr class="border-b border-gray-700 text-left">
                                 <th class="pb-4 pl-4 pr-6 text-sm font-medium text-gray-400 uppercase tracking-wider">Seeder</th>
+                                <th class="pb-4 pl-4 pr-6 text-sm font-medium text-gray-400 uppercase tracking-wider">Count</th>
                                 <th class="pb-4 px-6 text-sm font-medium text-gray-400 uppercase tracking-wider">Actions</th>
                             </tr>
                             </thead>
@@ -201,9 +215,12 @@
                                         </div>
                                     </td>
                                     <td class="py-4 px-6 text-sm font-medium whitespace-nowrap">
+                                        <span class="truncate" id="Database\Seeders\{{ $seeder['name'] }}">{{ $seeder['row_count'] }}</span>
+                                    </td>
+                                    <td class="py-4 px-6 text-sm font-medium whitespace-nowrap">
                                         <button
-                                            onclick="runSeeder('{{ $seeder['class'] }}')"
-                                            class="text-white bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-600 hover:to-blue-500 py-1.5 px-4 rounded-lg text-sm transition-all shadow-lg shadow-blue-900/20"
+                                            data-seeder="{{ $seeder['class'] }}"
+                                            class="run-seeder-btn text-white bg-gradient-to-r from-blue-700 to-blue-600 hover:from-blue-600 hover:to-blue-500 py-1.5 px-4 rounded-lg text-sm transition-all shadow-lg shadow-blue-900/20"
                                         >
                                             <i class="fas fa-play mr-1"></i> Run Seeder
                                         </button>
@@ -246,8 +263,8 @@
                                     </td>
                                     <td class="py-4 px-6 text-sm font-medium whitespace-nowrap">
                                         <button
-                                            onclick="clearCache('{{ $key }}')"
-                                            class="text-white bg-gradient-to-r from-yellow-700 to-amber-600 hover:from-yellow-600 hover:to-amber-500 py-1.5 px-4 rounded-lg text-sm transition-all shadow-lg shadow-amber-900/20"
+                                            data-cache-type="{{ $key }}"
+                                            class="clear-cache-btn text-white bg-gradient-to-r from-yellow-700 to-amber-600 hover:from-yellow-600 hover:to-amber-500 py-1.5 px-4 rounded-lg text-sm transition-all shadow-lg shadow-amber-900/20"
                                         >
                                             <i class="fas fa-broom mr-1"></i> Clear
                                         </button>
@@ -282,278 +299,6 @@
     </script>
 </div>
 
-<script>
-    // Set up CSRF token for AJAX requests
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    });
-
-    // Show status message
-    // Enhanced status message that reverts to default after displaying
-    function showStatus(message, type) {
-        const alertBox = $('#statusAlert');
-        const statusMessage = $('#statusMessage');
-        const originalMessage = statusMessage.text();
-
-        // Store original classes
-        const originalClasses = alertBox.attr('class');
-
-        // Remove existing color classes
-        alertBox.removeClass('bg-green-900/70 text-green-300 border-green-500/50 bg-red-900/70 text-red-300 border-red-500/50 bg-blue-900/70 text-blue-300 border-blue-500/50 bg-gray-800/70 text-gray-300 border-gray-500/50');
-
-        // Determine color scheme based on message type
-        if (type === 'success') {
-            alertBox.addClass('bg-green-900/70 text-green-300 border-green-500/50');
-        } else if (type === 'error') {
-            alertBox.addClass('bg-red-900/70 text-red-300 border-red-500/50');
-        } else if (type === 'info') {
-            alertBox.addClass('bg-blue-900/70 text-blue-300 border-blue-500/50');
-        }
-
-        // Update the icon and content
-        alertBox.html(`
-        <div class="flex items-center justify-between">
-            <div class="flex items-center">
-                <div class="bg-${type === 'success' ? 'green' : type === 'error' ? 'red' : type === 'info' ? 'blue' : 'gray'}-500/20 p-2 rounded-lg mr-3">
-                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'info' ? 'info-circle' : 'terminal'} text-${type === 'success' ? 'green' : type === 'error' ? 'red' : type === 'info' ? 'blue' : 'gray'}-400 text-xl"></i>
-                </div>
-                <div>
-                    <h3 class="font-medium text-${type === 'success' ? 'green' : type === 'error' ? 'red' : type === 'info' ? 'blue' : 'gray'}-300">${type === 'success' ? 'Success' : type === 'error' ? 'Error' : type === 'info' ? 'Info' : 'Status'}</h3>
-                    <p id="statusMessage">${message}</p>
-                </div>
-            </div>
-        </div>
-    `);
-
-        // Add subtle pulse animation
-        alertBox.addClass('animate-pulse');
-        setTimeout(() => alertBox.removeClass('animate-pulse'), 1000);
-
-        // Add sound effect (optional)
-        const audioElement = document.createElement('audio');
-        audioElement.src = type === 'success' ? '/audio/success.mp3' : type === 'error' ? '/audio/error.mp3' : '/audio/info.mp3';
-        audioElement.volume = 0.2;
-        audioElement.play().catch(e => console.log('Audio playback prevented: ' + e));
-
-        // Revert to default message after delay
-        setTimeout(() => {
-            // Fade transition for text change
-            alertBox.addClass('opacity-50');
-            setTimeout(() => {
-                // Restore default classes and message
-                alertBox.removeClass('bg-green-900/70 text-green-300 border-green-500/50 bg-red-900/70 text-red-300 border-red-500/50 bg-blue-900/70 text-blue-300 border-blue-500/50 opacity-50')
-                    .addClass('bg-gray-800/70 text-gray-300 border-gray-500/50');
-
-                alertBox.html(`
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <div class="bg-gray-500/20 p-2 rounded-lg mr-3">
-                            <i class="fas fa-terminal text-gray-400 text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-medium text-gray-300">Status</h3>
-                            <p id="statusMessage">${DEFAULT_MESSAGE}</p>
-                        </div>
-                    </div>
-                </div>
-            `);
-                alertBox.addClass('opacity-100');
-            }, 300);
-        }, 5000);
-    }
-
-
-    // Add to the runMigration function
-    function runMigration(migration, action) {
-        const migrationId = migration.replace('.php', '');
-        const actionText = action === 'up' ? 'Migrating' : 'Rolling back';
-
-        $.ajax({
-            url: '{{ route("run.migration") }}',
-            type: 'POST',
-            data: {
-                migration: migration,
-                action: action
-            },
-            beforeSend: function() {
-                showStatus(`${actionText} "${migrationId}" in progress...`, 'info');
-                $('button').prop('disabled', true);
-            },
-            success: function(response) {
-                if (response.success) {
-                    showStatus(response.message, 'success');
-                    const row = $(`#migration-${migrationId}`);
-                    row.addClass('bg-indigo-900/30');
-                    setTimeout(() => row.removeClass('bg-indigo-900/30'), 2000);
-
-                    response.migrations.forEach(function(migration) {
-                        const row = $(`#migration-${migration.name}`);
-                        const statusCell = row.find('td:nth-child(2)');
-                        const upButton = row.find('.migrate-up-btn');
-                        const downButton = row.find('.migrate-down-btn');
-                        const statusDot = row.find('td:first-child div div');
-
-                        if (migration.applied) {
-                            statusCell.html(`
-                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-900/50 text-green-300">
-                                Applied
-                            </span>
-                        `);
-                            statusDot.removeClass('bg-yellow-500').addClass('bg-green-500');
-                            upButton.addClass('opacity-50 cursor-not-allowed').prop('disabled', true);
-                            downButton.removeClass('opacity-50 cursor-not-allowed').prop('disabled', false);
-                        } else {
-                            statusCell.html(`
-                            <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-900/50 text-yellow-300">
-                                Pending
-                            </span>
-                        `);
-                            statusDot.removeClass('bg-green-500').addClass('bg-yellow-500');
-                            upButton.removeClass('opacity-50 cursor-not-allowed').prop('disabled', false);
-                            downButton.addClass('opacity-50 cursor-not-allowed').prop('disabled', true);
-                        }
-                    });
-                } else {
-                    showStatus(response.message, 'error');
-                }
-            },
-            error: function(xhr) {
-                showStatus('Error: ' + (xhr.responseJSON?.message || 'Something went wrong'), 'error');
-            },
-            complete: function() {
-                $('button').prop('disabled', false);
-            }
-        });
-    }
-
-    // Click feedback animation for buttons
-    function addClickFeedback() {
-        // Add this to the document ready function or at the end of your script
-        $('button').on('click', function() {
-            const button = $(this);
-            const originalContent = button.html();
-            const originalWidth = button.width();
-
-            // Don't apply to disabled buttons
-            if (button.prop('disabled')) return;
-
-            // Maintain button width during spinner display
-            button.css('min-width', originalWidth + 'px');
-
-            // Show loading state
-            button.html('<i class="fas fa-spinner fa-spin"></i>');
-
-            // Get action text for notification
-            const buttonText = button.text().trim() || button.attr('title') || "Action";
-
-            // Show processing message in status area
-            showStatus(`${buttonText} in progress...`, 'info');
-
-            // Reset button after the AJAX call completes
-            $(document).ajaxComplete(function(event, xhr, settings) {
-                button.html(originalContent);
-                button.css('min-width', '');
-
-                // Update status message based on response
-                if (xhr.responseJSON && xhr.responseJSON.success) {
-                    showStatus(xhr.responseJSON.message || `${buttonText} completed successfully!`, 'success');
-                } else {
-                    showStatus(xhr.responseJSON?.message || `${buttonText} failed!`, 'error');
-                }
-
-                // Remove handler after use
-                $(document).off('ajaxComplete', arguments.callee);
-            });
-        });
-    }
-
-    // Default message to display when no active notifications
-    const DEFAULT_MESSAGE = "Developer Admin Panel — Ready for actions";
-
-    // Set up the persistent message area on page load
-    $(document).ready(function() {
-        // Make sure status alert is visible and has default message
-        const alertBox = $('#statusAlert');
-
-        // Remove 'hidden' class and add default styling
-        alertBox.removeClass('hidden').addClass('bg-gray-800/70 text-gray-300 border-gray-500/50');
-
-        // Set default content
-        alertBox.html(`
-        <div class="flex items-center justify-between">
-            <div class="flex items-center">
-                <div class="bg-gray-500/20 p-2 rounded-lg mr-3">
-                    <i class="fas fa-terminal text-gray-400 text-xl"></i>
-                </div>
-                <div>
-                    <h3 class="font-medium text-gray-300">Status</h3>
-                    <p id="statusMessage">${DEFAULT_MESSAGE}</p>
-                </div>
-            </div>
-        </div>
-    `);
-
-        // Initialize click feedback for buttons
-        addClickFeedback();
-    });
-
-
-    // Run seeder
-    function runSeeder(seeder) {
-        seeder = seeder.replace("DatabaseSeeders", "");
-        $.ajax({
-            url: '{{ route("run.seeder") }}',
-            type: 'POST',
-            data: {
-                seeder: seeder
-            },
-            beforeSend: function() {
-                $('button').prop('disabled', true);
-            },
-            success: function(response) {
-                if (response.success) {
-                    showStatus(response.message, 'success');
-                } else {
-                    showStatus(response.message, 'error');
-                }
-            },
-            error: function(xhr) {
-                showStatus('Error: ' + (xhr.responseJSON?.message || 'Something went wrong'), 'error');
-            },
-            complete: function() {
-                $('button').prop('disabled', false);
-            }
-        });
-    }
-
-    // Clear cache
-    function clearCache(type) {
-        $.ajax({
-            url: '{{ route("clear.cache") }}',
-            type: 'POST',
-            data: {
-                type: type
-            },
-            beforeSend: function() {
-                $('button').prop('disabled', true);
-            },
-            success: function(response) {
-                if (response.success) {
-                    showStatus(response.message, 'success');
-                } else {
-                    showStatus(response.message, 'error');
-                }
-            },
-            error: function(xhr) {
-                showStatus('Error: ' + (xhr.responseJSON?.message || 'Something went wrong'), 'error');
-            },
-            complete: function() {
-                $('button').prop('disabled', false);
-            }
-        });
-    }
-</script>
+<script src="{{asset('js/devPanel.js')}}"></script>
 </body>
 </html>

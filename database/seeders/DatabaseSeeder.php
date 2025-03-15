@@ -30,8 +30,8 @@ class DatabaseSeeder extends Seeder
 
         // Production & test seeders
         $productionSeeders = [
-            GenreSeeder::class,
-            RoleSeeder::class,
+            GenresSeeder::class,
+            RolesSeeder::class,
             TagsSeeder::class,
             CategoriesSeeder::class
         ];
@@ -50,11 +50,11 @@ class DatabaseSeeder extends Seeder
         } else {
             // ONLY in other than production ex: Local
             $developmentSeeders = [
-                ArtistSeeder::class,
+                ArtistsSeeder::class,
                 // User
-                UserSeeder::class,
+                UsersSeeder::class,
                 //Vinyl
-                VinylSeeder::class,
+                VinylsSeeder::class,
                 VinylGenresSeeder::class,
                 VinylCopiesSeeder::class,
                 MaintenancesSeeder::class,
