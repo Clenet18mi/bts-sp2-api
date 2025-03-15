@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Tag;
 use Illuminate\Support\Facades\DB;
 use Faker\Factory as Faker;
 
@@ -56,6 +57,7 @@ class VinylTagsSeeder extends SeederTemplate
                     $vinylTags[] = [
                         'vinyl_id' => $vinylId,
                         'tag_id' => $tagId,
+                        'tag_type' => Tag::VINYL,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ];

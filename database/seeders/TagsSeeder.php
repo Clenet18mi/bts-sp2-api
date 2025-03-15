@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Tag;
 use Illuminate\Support\Facades\DB;
 
 class TagsSeeder extends SeederTemplate

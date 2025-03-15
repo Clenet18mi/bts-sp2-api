@@ -14,7 +14,7 @@ abstract class SeederTemplate extends Seeder
      * Default batch size for insertions
      * @var int
      */
-    protected int $batchSize = 15;
+    protected int $batchSize = 5;
 
     /**
      * Progress bar instance

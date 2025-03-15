@@ -3,18 +3,21 @@
 namespace App\Http\Controllers\API\v1;
 
 use App\Models\Vinyl;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class VinylController extends BaseController
 {
+
     /**
-     * Display a listing of the resource.
+     * @param Request $request
+     * @return JsonResponse
      */
     public function index(Request $request)
     {
-        if (!Auth::user()->can('vinyls_view_any')) {
+        if (!Auth::user()->can('vinyls-view-any')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
@@ -42,32 +45,36 @@ class VinylController extends BaseController
         //
     }
 
+
     /**
-     * Display the specified resource.
+     * @param $id
+     * @param Request $request
+     * @return JsonResponse
      */
     public function show($id, Request $request)
     {
-        if (!Auth::user()->can('vinyls_show_any')) {
+        if (!Auth::user()->can('vinyls-read')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
         // force merge to only get the current agent.
-        $request->merge(['vinyls*id' => $id]);
-
-        return $this->filter(
-            $request,
-            new Vinyl(),
-            ['vinyls*id'],
-            []
-        );
+        $request->merge(['id' => $id]);
 
 
         return $this->filter(
             $request,
             new Vinyl(),
-            // Whitelisted columns for filtering
-            []
+            ['id'],
+            ['genres','artists','categories','publishers','tags']
         );
+
+
+//        return $this->filter(
+//            $request,
+//            new Vinyl(),
+//            // Whitelisted columns for filtering
+//            []
+//        );
     }
 
     /**

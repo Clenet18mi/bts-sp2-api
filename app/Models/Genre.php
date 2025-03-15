@@ -36,4 +36,9 @@ class Genre extends Model
     {
         return $this->hasMany(Genre::class, 'parent_genre_id');
     }
+
+    public function vinyl()
+    {
+        return $this->BelongToMany(Vinyl::class, 'vinyl_genres', '_id', 'vinyl_id');
+    }
 }

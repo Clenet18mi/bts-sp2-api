@@ -19,6 +19,9 @@ Route::prefix('v1')->group(function () {
 
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
+
+
+        Route::get('user/{id}/loans',[\App\Models\User::class , 'userLoans'])->name('user.loans');
     });
 });
 

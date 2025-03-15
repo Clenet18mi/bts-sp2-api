@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('vinyl_id')->constrained('vinyls', 'id')->onDelete('cascade');
             $table->foreignId('tag_id')->constrained('tags', 'id')->onDelete('cascade');
+            $table->string('tag_type');
             $table->timestamps();
 
             $table->unique(['vinyl_id', 'tag_id']);
