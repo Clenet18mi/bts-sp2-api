@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "sp2-api",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

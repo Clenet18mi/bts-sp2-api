@@ -1,0 +1,15 @@
+meta {
+  name: vinyls
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/vinyls
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
