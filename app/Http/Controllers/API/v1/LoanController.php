@@ -14,7 +14,7 @@ class LoanController extends BaseController
      */
     public function index(Request $request)
     {
-        if (!Auth::user()->can('vinyls_view_any')) {
+        if (!Auth::user()->can('loan-view-any')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 

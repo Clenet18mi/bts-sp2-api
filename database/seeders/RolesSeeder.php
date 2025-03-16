@@ -92,7 +92,9 @@ class RolesSeeder extends SeederTemplate
         return [
             'gestionnaire' => [
                 'vinyls-view-any',
-                'vinyls-read'
+                'vinyls-read',
+
+                'loan-view-any'
             ],
             'personnel' => [
                 'vinyls-view-any'

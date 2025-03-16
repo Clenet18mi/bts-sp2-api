@@ -3,11 +3,14 @@
 use App\Http\Controllers\API\v1\AuthController;
 use App\Http\Controllers\API\v1\URLDecodeController;
 use App\Http\Controllers\API\v1\VinylController;
+use App\Http\Controllers\API\v1\UserController;
+use App\Http\Controllers\API\v1\LoanController;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 
-Route::prefix('v1')->group(function () {
+Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function () {
     // Public routes
     Route::controller(AuthController::class)->group(function () {
         Route::post('register', 'register');
@@ -16,12 +19,13 @@ Route::prefix('v1')->group(function () {
 
     // Private routes
     Route::middleware('auth:sanctum')->group(function () {
-
+        // Vinyls
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
 
-
-        Route::get('user/{id}/loans',[\App\Models\User::class , 'userLoans'])->name('user.loans');
+        // Loans
+        Route::get('user/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
+        Route::get('loans',[LoanController::class , 'index'])->name('loans');
     });
 });
 
