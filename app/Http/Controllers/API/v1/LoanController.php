@@ -21,25 +21,9 @@ class LoanController extends BaseController
         return $this->filter(
             $request,
             new Loan(),
-            // Whitelisted columns for filtering
-            []
+            [],
+            ['user', 'createdByUser', 'copy', 'copy.vinyl']
         );
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
     }
 
     /**
@@ -47,29 +31,19 @@ class LoanController extends BaseController
      */
     public function show($id, Request $request)
     {
-    }
+        if (!Auth::user()->can('loan-read')) {
+            return $this->sendError('Not allowed to perform this action.', null, 405);
+        }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Vinyl $vinyl)
-    {
-        //
-    }
+        // force merge to only get the current agent.
+        $request->merge(['id' => $id]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Vinyl $vinyl)
-    {
-        //
-    }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Vinyl $vinyl)
-    {
-        //
+        return $this->filter(
+            $request,
+            new Loan(),
+            ['id'],
+            ['user', 'createdByUser', 'copy', 'copy.vinyl']
+        );
     }
 }

@@ -24,8 +24,9 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
 
         // Loans
-        Route::get('user/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
         Route::get('loans',[LoanController::class , 'index'])->name('loans');
+        Route::get('loans/{id}',[LoanController::class , 'show'])->name('loans');
+        Route::get('user/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
     });
 });
 

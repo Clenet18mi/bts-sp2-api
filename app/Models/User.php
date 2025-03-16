@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -43,4 +44,9 @@ class User extends Authenticatable
         'registration_date' => 'datetime',
         'last_login' => 'datetime',
     ];
+
+    public function loans() : belongsToMany
+    {
+        return $this->belongsToMany('App\Models\Loan');
+    }
 }

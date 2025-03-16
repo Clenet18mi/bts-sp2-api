@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Loan extends Model
 {
@@ -18,4 +19,20 @@ class Loan extends Model
         'notes',
         'created_by_user_id'
     ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    public function createdByUser(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by_user_id', 'id');
+    }
+
+    public function copy(): BelongsTo
+    {
+        return $this->belongsTo(VinylCopy::class, 'copy_id', 'id');
+
+    }
 }

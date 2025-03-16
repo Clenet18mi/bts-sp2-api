@@ -94,7 +94,8 @@ class RolesSeeder extends SeederTemplate
                 'vinyls-view-any',
                 'vinyls-read',
 
-                'loan-view-any'
+                'loan-view-any',
+                'loan-read'
             ],
             'personnel' => [
                 'vinyls-view-any'

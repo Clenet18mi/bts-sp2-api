@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Traits\HasTags;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Vinyl extends Model
 {
@@ -11,7 +12,6 @@ class Vinyl extends Model
 
     protected $table = 'vinyls';
     protected $fillable = [
-        'id',
         'catalog_number',
         'title',
         'album',
@@ -44,6 +44,11 @@ class Vinyl extends Model
     public function publishers()
     {
         return $this->belongsToMany(Publisher::class,'vinyl_publishers','vinyl_id','publisher_id');
+    }
+
+    public function copies() :hasMany
+    {
+        return $this->hasMany(VinylCopy::class);
     }
 
 
