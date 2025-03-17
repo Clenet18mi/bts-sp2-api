@@ -82,7 +82,11 @@ class VinylController extends BaseController
      */
     public function edit(Vinyl $vinyl)
     {
-        //
+        if (!Auth::user()->can('vinyls-edit')) {
+            return $this->sendError('Not allowed to perform this action.', null, 405);
+        }
+
+        return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
     }
 
     /**
@@ -90,7 +94,76 @@ class VinylController extends BaseController
      */
     public function update(Request $request, Vinyl $vinyl)
     {
-        //
+        if (!Auth::user()->can('vinyls-update')) {
+            return $this->sendError('Not allowed to perform this action.', null, 405);
+        }
+
+        DB::beginTransaction();
+
+        try {
+            // Validation des données
+            $validatedData = $request->validate([
+                'catalog_number' => 'sometimes|string|max:255',
+                'title' => 'sometimes|string|max:255',
+                'album' => 'sometimes|string|max:255',
+                'description' => 'sometimes|string|nullable',
+                'release_date' => 'sometimes|date|nullable',
+                'edition' => 'sometimes|string|max:255|nullable',
+                'format' => 'sometimes|string|max:255|nullable',
+                'duration_minutes' => 'sometimes|integer|nullable',
+                'dimensions' => 'sometimes|string|max:255|nullable',
+                'weight' => 'sometimes|numeric|nullable',
+                'cover_condition' => 'sometimes|string|max:255|nullable',
+                'track_list' => 'sometimes|string|nullable',
+                'is_active' => 'sometimes|boolean',
+                'genres' => 'sometimes|array',
+                'genres.*' => 'exists:genres,id',
+                'artists' => 'sometimes|array',
+                'artists.*' => 'exists:artists,id',
+                'categories' => 'sometimes|array',
+                'categories.*' => 'exists:categories,id',
+                'publishers' => 'sometimes|array',
+                'publishers.*' => 'exists:publishers,id',
+                'tags' => 'sometimes|array',
+                'tags.*' => 'string'
+            ]);
+
+            // Mise à jour du vinyl
+            $vinyl->update($request->only($vinyl->getFillable()));
+
+            // Mise à jour des relations many-to-many si elles sont fournies
+            if ($request->has('genres')) {
+                $vinyl->genres()->sync($request->genres);
+            }
+
+            if ($request->has('artists')) {
+                $vinyl->artists()->sync($request->artists);
+            }
+
+            if ($request->has('categories')) {
+                $vinyl->categories()->sync($request->categories);
+            }
+
+            if ($request->has('publishers')) {
+                $vinyl->publishers()->sync($request->publishers);
+            }
+
+            // Mise à jour des tags si fournis (en utilisant le trait HasTags)
+            if ($request->has('tags')) {
+                $vinyl->syncTags($request->tags);
+            }
+
+            DB::commit();
+
+            return $this->sendResponse(
+                $vinyl->fresh(['genres', 'artists', 'categories', 'publishers', 'tags']),
+                'Vinyl updated successfully.'
+            );
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->sendError('An error occurred while updating the vinyl.', $e->getMessage(), 500);
+        }
     }
 
     /**

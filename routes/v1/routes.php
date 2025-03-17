@@ -22,6 +22,9 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         // Vinyls
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
+        Route::get('vinyls/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
+        Route::put('vinyl/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
+        Route::patch('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
 
         // Loans
         Route::get('loans',[LoanController::class , 'index'])->name('loans');
