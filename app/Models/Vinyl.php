@@ -24,8 +24,10 @@ class Vinyl extends Model
         'weight',
         'cover_condition',
         'track_list',
-        'is_active'
+        'is_active',
+        'avg_rating'
     ];
+
 
     public function genres()
     {

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\v1\AuthController;
+use App\Http\Controllers\API\v1\GenreController;
 use App\Http\Controllers\API\v1\URLDecodeController;
 use App\Http\Controllers\API\v1\VinylController;
 use App\Http\Controllers\API\v1\UserController;
@@ -21,10 +22,14 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
     Route::middleware('auth:sanctum')->group(function () {
         // Vinyls
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
+        Route::get('vinyls/recommended', [VinylController::class, 'getRecommended']);
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
         Route::get('vinyls/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
         Route::put('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
         Route::patch('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
+
+        // Genres
+        Route::get('genres', [GenreController::class, 'index'])->name('genre.index');
 
         // Loans
         Route::get('loans',[LoanController::class , 'index'])->name('loans');

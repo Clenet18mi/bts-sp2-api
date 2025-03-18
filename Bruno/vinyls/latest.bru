@@ -1,0 +1,20 @@
+meta {
+  name: latest
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/vinyls?sort=release_date&order=desc
+  body: none
+  auth: bearer
+}
+
+params:query {
+  sort: release_date
+  order: desc
+}
+
+auth:bearer {
+  token: {{token}}
+}

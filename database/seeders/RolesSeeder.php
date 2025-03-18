@@ -79,6 +79,9 @@ class RolesSeeder extends SeederTemplate
             'loan-view-any',
             'loan-read',
             'loan-create',
+
+            'genres-view-any',
+            'genres-read'
         ];
     }
 
@@ -103,7 +106,11 @@ class RolesSeeder extends SeederTemplate
             'utilisateur' => [
                 'vinyls-view-any',
                 'vinyls-read',
-                'vinyls-update'
+                'vinyls-update',
+
+                'genres-view-any',
+                'genres-read',
+
 
             ]
         ];
