@@ -21,9 +21,9 @@ class VinylController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        return $this($request)->filter(
+        return $this($request)->where("deleted_at", "=", null)->filter(
             new Vinyl(),
-            // Whitelisted columns for filtering
+            [],
             []
         );
     }
@@ -161,20 +161,9 @@ class VinylController extends BaseController
         if (!Auth::user()->can('vinyls-delete')) {
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
-
         DB::beginTransaction();
         try {
-            $vinyl->genres()->detach();
-            $vinyl->artists()->detach();
-            $vinyl->categories()->detach();
-            $vinyl->publishers()->detach();
-
-            if (method_exists($vinyl, 'detachTags')) {
-                $vinyl->detachTags();
-            }
-
-            $vinyl->delete();
-
+            $vinyl->update(['deleted_at' => now()]);
             DB::commit();
             return $this->sendResponse(null, 'Vinyl deleted successfully.');
         } catch (\Exception $e) {
@@ -182,6 +171,7 @@ class VinylController extends BaseController
             return $this->sendError('An error occurred while deleting the vinyl.', $e->getMessage(), 500);
         }
     }
+
     public function getRecommended(Request $request)
     {
         if (!Auth::user()->can('vinyls-view-any')) {

@@ -27,6 +27,7 @@ return new class extends Migration
             $table->text('track_list')->nullable();
             $table->boolean('is_active')->default(true);
             $table->decimal('avg_rating', 3, 2)->default(0);
+            $table->softDeletes();
             $table->timestamps();
         });
     }
