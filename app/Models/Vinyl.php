@@ -25,7 +25,8 @@ class Vinyl extends Model
         'cover_condition',
         'track_list',
         'is_active',
-        'avg_rating'
+        'avg_rating',
+        'deleted_at'
     ];
 
 
