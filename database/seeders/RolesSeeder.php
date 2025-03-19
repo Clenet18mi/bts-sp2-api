@@ -102,7 +102,9 @@ class RolesSeeder extends SeederTemplate
             ],
             'utilisateur' => [
                 'vinyls-view-any',
-                'vinyls-read'
+                'vinyls-read',
+                'vinyls-update'
+
             ]
         ];
     }
