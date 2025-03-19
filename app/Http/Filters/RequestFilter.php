@@ -1,0 +1,80 @@
+<?php
+
+namespace App\Http\Filters;
+
+use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use App\Http\Controllers\API\v1\BaseController;
+
+class RequestFilter
+{
+    /**
+     * The request instance.
+     *
+     * @var \Illuminate\Http\Request
+     */
+    protected $request;
+
+    /**
+     * The query builder instance.
+     *
+     * @var \Illuminate\Database\Eloquent\Builder
+     */
+    protected $query;
+
+    /**
+     * The base controller instance.
+     *
+     * @var \App\Http\Controllers\API\v1\BaseController
+     */
+    protected $controller;
+
+    private $ignoredFilter;
+
+    /**
+     * Create a new request filter instance.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @param \App\Http\Controllers\API\v1\BaseController $controller
+     */
+    public function __construct(Request $request, BaseController $controller)
+    {
+        $this->request = $request;
+        $this->controller = $controller;
+    }
+
+    public function where($column, $value = null)
+    {
+        $this->ignoredFilter[] = [$column => $value];
+        $this->request->merge([$column => $value]);
+        return $this;
+    }
+
+    /**
+     * Apply the filter to the model.
+     *
+     * @param \Illuminate\Database\Eloquent\Model $model
+     * @param array $allowedFilters
+     * @param array $relationships
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function filter(Model $model, array $allowedFilters = [], array $relationships = [])
+    {
+        if ($this->query === null) {
+            $this->query = $model->newQuery();
+        } else {
+            // Transfer the existing query conditions to the model query
+            $this->query->setModel($model);
+        }
+
+        return $this->controller->filterWithQuery(
+            $this->request,
+            $model,
+            $allowedFilters,
+            $relationships,
+            $this->query,
+            $this->ignoredFilter
+        );
+    }
+}

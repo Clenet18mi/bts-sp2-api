@@ -22,13 +22,22 @@ class LoansSeeder extends SeederTemplate
         $loans = [];
 
         for ($i = 0; $i < $this->totalItems; $i++) {
+            $returnDate = null;
+            $status = 'active';
+
+            // Randomly decide if this loan should be returned
+            if (rand(0, 1) === 1) {
+                $returnDate = Carbon::now()->subDays(rand(1, 10));
+                $status = 'returned';
+            }
+
             $loans[] = [
                 'user_id' => $userIds[array_rand($userIds)],
                 'copy_id' => $vinylCopyIds[array_rand($vinylCopyIds)],
-                'loan_date' => Carbon::now(),
+                'loan_date' => Carbon::now()->subWeeks(rand(1, 5)),
                 'due_date' => Carbon::now()->addWeeks(2),
-                'return_date' => null,
-                'status' => 'active',
+                'return_date' => $returnDate,
+                'status' => $status,
                 'notes' => 'Loan example #' . ($i + 1),
                 'created_by_user_id' => $userIds[array_rand($userIds)],
                 'created_at' => Carbon::now(),

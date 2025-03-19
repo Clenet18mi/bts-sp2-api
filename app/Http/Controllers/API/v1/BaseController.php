@@ -16,6 +16,7 @@ use /**
  * @package App\Http\Controllers
  */
     App\Http\Controllers\Controller as Controller;
+use App\Http\Filters\RequestFilter;
 use /**
  * Class JsonResponse
  *
@@ -93,63 +94,34 @@ use /**
 abstract class BaseController extends Controller
 {
     /**
-     * Send a standardized JSON response with comprehensive metadata.
+     * Create a new request filter.
      *
-     * @param mixed $result The primary data to be returned
-     * @param string|null $message Optional message describing the result
-     * @param array $meta Optional additional metadata
-     * @return JsonResponse
+     * @param \Illuminate\Http\Request $request
+     * @return RequestFilter
      */
-    protected function sendResponse($result, ?string $message = "success", array $meta = []): JsonResponse
+    public function createRequestFilter(Request $request)
     {
-        // Prepare the base response structure
-        $response = [
-            'success' => true,
-            'message' => $message,
-        ];
-
-        // Add metadata if provided
-        if (!empty($meta)) {
-            $response['meta'] = $meta;
-        }
-
-        if ($result !== null) {
-            // Add data to the request
-            $response['data'] = $result;
-        }
-
-        return response()->json($response);
+        return new RequestFilter($request, $this);
     }
 
     /**
-     * return error response.
+     * Filter resources using a pre-built query.
      *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function sendError($error, $errorMessages = [], $code = 404)
-    {
-        $response = [
-            'success' => false,
-            'message' => $error,
-        ];
-
-        if (!empty($errorMessages)) {
-            $response['data'] = $errorMessages;
-        }
-
-        return response()->json($response, $code);
-    }
-
-    /**
-     * Generic method to filter resources
-     *
-     * @param Request $request Incoming HTTP request
-     * @param Model $model Base model for querying
-     * @param array $allowedFilters Allowed filter columns
-     * @param array $relationships Relationships to eager load
+     * @param Request $request
+     * @param Model $model
+     * @param array $allowedFilters
+     * @param array $relationships
+     * @param \Illuminate\Database\Eloquent\Builder|null $preBuiltQuery
      * @return JsonResponse
      */
-    protected function filter(Request $request, Model $model, array $allowedFilters = [], array $relationships = []): JsonResponse
+    public function filterWithQuery(
+        Request $request,
+        Model $model,
+        array $allowedFilters = [],
+        array $relationships = [],
+        $preBuiltQuery = null,
+        $ignoredFilter = null
+    ): JsonResponse
     {
         // Start timing the request
         $startTime = microtime(true);
@@ -160,6 +132,9 @@ abstract class BaseController extends Controller
 
         // Calculate request payload size
         $payloadSize = $this->calculateRequestPayloadSize($request);
+
+        // Start with the base query or use the pre-built query
+        $query = $preBuiltQuery ?? $model->newQuery();
 
         // Start with the base query
         $query = $model->newQuery();
@@ -210,7 +185,10 @@ abstract class BaseController extends Controller
             $isAllowedFilter = in_array($key, $allowedFilters);
             $isRelationshipFilter = strpos($key, '*') !== false;
 
-            if ($isAllowedFilter || $isRelationshipFilter) {
+            $ids = array_column($ignoredFilter, $key);
+            $predefinitedFilter = in_array($value, $ids);
+
+            if ($isAllowedFilter || $isRelationshipFilter || $predefinitedFilter) {
                 // Handle relationship filters
                 if ($isRelationshipFilter) {
                     [$relation, $column] = explode('*', $key);
@@ -387,6 +365,65 @@ abstract class BaseController extends Controller
             'Resources retrieved successfully',
             $meta
         );
+    }
+
+    /**
+     * Extension point for request filtering.
+     *
+     * @param Request $request
+     * @return \App\Http\Filters\RequestFilter
+     */
+    public function __invoke(Request $request)
+    {
+        return $this->createRequestFilter($request);
+    }
+
+    /**
+     * Send a standardized JSON response with comprehensive metadata.
+     *
+     * @param mixed $result The primary data to be returned
+     * @param string|null $message Optional message describing the result
+     * @param array $meta Optional additional metadata
+     * @return JsonResponse
+     */
+    protected function sendResponse($result, ?string $message = "success", array $meta = []): JsonResponse
+    {
+        // Prepare the base response structure
+        $response = [
+            'success' => true,
+            'message' => $message,
+        ];
+
+        // Add metadata if provided
+        if (!empty($meta)) {
+            $response['meta'] = $meta;
+        }
+
+        if ($result !== null) {
+            // Add data to the request
+            $response['data'] = $result;
+        }
+
+        return response()->json($response);
+    }
+
+    /**
+     * return error response.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function sendError($error, $errorMessages = [], $code = 404)
+    {
+        $response = [
+            'success' => false,
+            'message' => $error,
+        ];
+
+        if (!empty($errorMessages)) {
+            $response['data'] = $errorMessages;
+        }
+
+        return response()->json($response, $code);
     }
 
     /**

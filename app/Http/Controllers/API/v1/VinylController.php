@@ -21,8 +21,7 @@ class VinylController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        return $this->filter(
-            $request,
+        return $this($request)->filter(
             new Vinyl(),
             // Whitelisted columns for filtering
             []
@@ -57,24 +56,12 @@ class VinylController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        // force merge to only get the current agent.
-        $request->merge(['id' => $id]);
 
-
-        return $this->filter(
-            $request,
+        return $this($request)->where('id', $id)->filter(
             new Vinyl(),
-            ['id'],
-            ['genres','artists','categories','publishers','tags']
+            [],
+            ['genres', 'artists', 'categories', 'publishers', 'tags']
         );
-
-
-//        return $this->filter(
-//            $request,
-//            new Vinyl(),
-//            // Whitelisted columns for filtering
-//            []
-//        );
     }
 
     /**
