@@ -175,6 +175,9 @@ class VinylController extends BaseController
     }
     public function getRecommended(Request $request)
     {
+        if (!Auth::user()->can('vinyls-view-any')) {
+            return $this->sendError('Not allowed to perform this action.', null, 405);
+        }
         // Nombre de vinyles à recommander
         $limit = $request->input('limit', 10);
 
