@@ -103,7 +103,8 @@ class RolesSeeder extends SeederTemplate
             'utilisateur' => [
                 'vinyls-view-any',
                 'vinyls-read',
-                'vinyls-update'
+                'vinyls-update',
+                'vinyls-delete'
 
             ]
         ];

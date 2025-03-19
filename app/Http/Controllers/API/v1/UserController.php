@@ -21,4 +21,32 @@ class UserController extends BaseController
     {
         return $this->sendError('Not allowed to do this action', null, 405);
     }
+
+    public function index(Request $request): JsonResponse
+    {
+        $token = $request->bearerToken();
+
+        if (!$token) {
+            return response()->json(['message' => 'No token provided'], 401);
+        }
+
+        try {
+            if (Auth::guard('sanctum')->check()) {
+                $user = Auth::user();
+
+                $roles = $user->roles;
+
+                $roleNames = $roles->pluck('name');
+
+                return $this->sendResponse([
+                    'user' => $user,
+                    'roles' => $roleNames,
+                ]);
+            } else {
+                return $this->sendError('Token is invalid or expired', null, 401);
+            }
+        } catch (\Exception $e) {
+            return $this->sendError('Invalid token', null, 401);
+        }
+    }
 }

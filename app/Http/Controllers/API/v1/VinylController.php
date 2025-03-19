@@ -171,6 +171,28 @@ class VinylController extends BaseController
      */
     public function destroy(Vinyl $vinyl)
     {
-        //
+        if (!Auth::user()->can('vinyls-delete')) {
+            return $this->sendError('Not allowed to perform this action.', null, 405);
+        }
+
+        DB::beginTransaction();
+        try {
+            $vinyl->genres()->detach();
+            $vinyl->artists()->detach();
+            $vinyl->categories()->detach();
+            $vinyl->publishers()->detach();
+
+            if (method_exists($vinyl, 'detachTags')) {
+                $vinyl->detachTags();
+            }
+
+            $vinyl->delete();
+
+            DB::commit();
+            return $this->sendResponse(null, 'Vinyl deleted successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->sendError('An error occurred while deleting the vinyl.', $e->getMessage(), 500);
+        }
     }
 }

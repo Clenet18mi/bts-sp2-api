@@ -25,11 +25,14 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::get('vinyls/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
         Route::put('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
         Route::patch('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
+        Route::delete('vinyls/{vinyl}', [VinylController::class, 'destroy'])->name('vinyls.destroy');
 
         // Loans
         Route::get('loans',[LoanController::class , 'index'])->name('loans');
         Route::get('loans/{id}',[LoanController::class , 'show'])->name('loans');
         Route::get('user/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
+
+        Route::get('user', [App\Http\Controllers\API\v1\UserController::class, 'index']);
     });
 });
 
