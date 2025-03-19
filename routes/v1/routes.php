@@ -34,6 +34,8 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         // Loans
         Route::get('loans',[LoanController::class , 'index'])->name('loans');
         Route::get('loans/{id}',[LoanController::class , 'show'])->name('loans');
+
+        // Users
         Route::get('user/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
     });
 });
