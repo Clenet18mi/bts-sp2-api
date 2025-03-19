@@ -44,10 +44,10 @@ class RequestFilter
         $this->controller = $controller;
     }
 
-    public function where($column, $value = null)
+    public function where($column, $operator = '=', $value = null)
     {
-        $this->ignoredFilter[] = [$column => $value];
-        $this->request->merge([$column => $value]);
+        $this->ignoredFilter[] = [$column => [$operator, $value]];
+        $this->request->merge([$column => [$operator, $value]]);
         return $this;
     }
 

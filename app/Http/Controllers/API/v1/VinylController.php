@@ -57,7 +57,7 @@ class VinylController extends BaseController
         }
 
 
-        return $this($request)->where('id', $id)->filter(
+        return $this($request)->where('id', '=', $id)->filter(
             new Vinyl(),
             [],
             ['genres', 'artists', 'categories', 'publishers', 'tags']

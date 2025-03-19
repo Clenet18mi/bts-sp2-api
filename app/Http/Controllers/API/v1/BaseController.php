@@ -158,33 +158,32 @@ abstract class BaseController extends Controller
             $query->with($eagerLoadRelationships);
         }
 
-        // If no allowed filters are specified, use model's fillable columns
-        if (empty($allowedFilters)) {
-            $allowedFilters = method_exists($model, 'getFillable')
-                ? $model->getFillable()
-                : array_keys($model->getVisible() ?? []);
-        }
-
-        // Get all input parameters
         $filters = $request->all();
 
         // Get ignored columns from the request
         $ignoredColumns = $request->input('ignore', '');
         $ignoredColumnsArray = array_filter(explode(',', $ignoredColumns));
 
-        // Process each filter
+
         foreach ($filters as $key => $value) {
             // Skip standard parameters
             if (in_array($key, $standard)) {
                 continue;
             }
 
-            $value = json_decode('"' . $value . '"');
+            // Decode the value if it's a valid JSON string
+            if ($value && is_string($value)) {
+                $decodedValue = json_decode($value, true);
+                if (json_last_error() === JSON_ERROR_NONE) {
+                    $value = $decodedValue;
+                }
+            }
 
             // Check if the filter is allowed or is a relationship filter
             $isAllowedFilter = in_array($key, $allowedFilters);
             $isRelationshipFilter = strpos($key, '*') !== false;
 
+            // Retrieve any existing operator and value
             $ids = array_column($ignoredFilter, $key);
             $predefinitedFilter = in_array($value, $ids);
 
@@ -197,7 +196,15 @@ abstract class BaseController extends Controller
                     if (method_exists($model, $relation)) {
                         $query->whereHas($relation, function ($q) use ($column, $value) {
                             if ($column && $value !== null) {
-                                $this->applyFilterCondition($q, $column, $value);
+                                // Check if the value is an array and contains an operator
+                                if (is_array($value) && isset($value['operator'])) {
+                                    $operator = $value['operator'];
+                                    $value = $value['value'];
+                                } else {
+                                    // Default to '=' if no operator
+                                    $operator = '=';
+                                }
+                                $this->applyFilterCondition($q, $column, $value, $operator);
                             }
                         });
                     } else {
@@ -209,7 +216,17 @@ abstract class BaseController extends Controller
                     }
                 } else {
                     // Handle direct model filters
-                    $this->applyFilterCondition($query, $key, $value);
+                    // Check if the value is an array and contains an operator
+                    if (is_array($value) && isset($value[0])) {
+                        $operator = $value[0];
+                        $value = $value[1];
+                    } else {
+                        // Default to '=' if no operator is specified
+                        $operator = '=';
+                    }
+
+                    // Apply filter condition to the query
+                    $this->applyFilterCondition($query, $key, $value, $operator);
                 }
             } else {
                 return $this->sendResponse(
@@ -378,6 +395,27 @@ abstract class BaseController extends Controller
         return $this->createRequestFilter($request);
     }
 
+    public function applyFilterCondition($query, $column, $value, $operator = '=')
+    {
+        // Check if the operator is valid
+        $validOperators = ['=', '!=', '>', '<', '>=', '<=', 'LIKE', 'IN'];
+
+        if (!in_array($operator, $validOperators)) {
+            $operator = '='; // default to '=' if the operator is invalid
+        }
+
+        // Apply the operator to the query condition
+        if ($operator === 'LIKE') {
+            $query->where($column, 'LIKE', '%' . $value . '%');
+        } elseif ($operator === 'IN') {
+            // Assuming $value is an array for 'IN' operator
+            $query->whereIn($column, $value);
+        } else {
+            // For all other operators like '=', '!=', '>', '<', etc.
+            $query->where($column, $operator, $value);
+        }
+    }
+
     /**
      * Send a standardized JSON response with comprehensive metadata.
      *
@@ -469,35 +507,6 @@ abstract class BaseController extends Controller
         }
 
         return array_unique($relationships);
-    }
-
-    /**
-     * Apply filter condition to query
-     *
-     * @param Builder $query Query builder
-     * @param string $key Filter column
-     * @param mixed $value Filter value
-     */
-    protected function applyFilterCondition($query, $key, $value)
-    {
-        if (is_array($value)) {
-            // For array values, use whereIn
-            $query->whereIn($key, $value);
-        } elseif (is_string($value)) {
-            if (strpos($value, '%') !== false) {
-                // For values with wildcard, use LIKE
-                $query->where($key, 'LIKE', $value);
-            } elseif (strpos($value, ',') !== false) {
-                // For comma-separated values, use whereIn
-                $query->whereIn($key, explode(',', $value));
-            } else {
-                // For exact match
-                $query->where($key, $value);
-            }
-        } else {
-            // For other types (numeric, etc.), use exact match
-            $query->where($key, $value);
-        }
     }
 
     /**
