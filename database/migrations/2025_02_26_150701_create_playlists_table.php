@@ -16,9 +16,6 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users', 'id')->onDelete('cascade');
             $table->string('name');
             $table->text('description')->nullable();
-            $table->boolean('is_public')->default(false);
-            $table->integer('sort_order')->default(0);
-            $table->boolean('is_favorite')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

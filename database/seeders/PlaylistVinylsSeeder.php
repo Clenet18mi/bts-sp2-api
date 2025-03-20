@@ -11,7 +11,7 @@ class PlaylistVinylsSeeder extends SeederTemplate
     protected function prepare(): void
     {
         $playlists = DB::table('playlists')->pluck('id')->toArray();
-        $calculatedValue = intval(round(count($playlists) * 0.2));
+        $calculatedValue = intval(round(count($playlists) * 20));
         $this->totalItems = $calculatedValue == 0 ? 200 : $calculatedValue;
     }
 
