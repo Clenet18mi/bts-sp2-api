@@ -11,9 +11,7 @@ class GenreController extends BaseController
 {
     public function index(Request $request)
     {
-        if (!Auth::user()->can('genres-view-any')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('genres-view-any');
 
         return $this($request)->activateFiltering(new Genre());
     }

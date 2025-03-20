@@ -562,4 +562,14 @@ abstract class BaseController extends Controller
         $controller = new UserController();
         return $controller->getCompanyIdUser(Auth::user()->id);
     }
+
+    public function allowedTo(...$abilities)
+    {
+        foreach ($abilities as $ability) {
+            if (!Auth::user()->can($ability)) {
+                return $this->sendError('Not allowed to perform this action.', null, 405);
+            }
+        }
+        return true;
+    }
 }
