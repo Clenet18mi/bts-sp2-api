@@ -22,6 +22,7 @@ class VinylController extends BaseController
         }
 
         return $this($request)->where('deleted_at', '=', null)
+            ->allowedFilters('release_date','avg_rating')
             ->activateFiltering(new Vinyl());
     }
 
