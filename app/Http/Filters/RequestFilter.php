@@ -74,10 +74,8 @@ class RequestFilter
         return $this->controller->filterWithQuery(
             $this->request,
             $model,
-            //$this->allowedFilters,
-            //$this->relationships,
-            [],
-            [],
+            $this->allowedFilters,
+            $this->relationships,
             $this->query,
             $this->ignoredFilter
         );
