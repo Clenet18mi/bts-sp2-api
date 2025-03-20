@@ -53,12 +53,9 @@ class VinylController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-
-        return $this($request)->where('id', '=', $id)->filter(
-            new Vinyl(),
-            [],
-            ['genres', 'artists', 'categories', 'publishers', 'tags']
-        );
+        return $this($request)->where('id', '=', $id)
+            ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
+            ->activateFiltering(new Vinyl());
     }
 
     /**
