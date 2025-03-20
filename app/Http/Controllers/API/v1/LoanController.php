@@ -16,7 +16,6 @@ class LoanController extends BaseController
     {
         $this->allowedTo('loan-view-any');
 
-
         return $this($request)
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
             ->activateFiltering(new Loan());
@@ -28,10 +27,6 @@ class LoanController extends BaseController
     public function show($id, Request $request)
     {
         $this->allowedTo('loan-read');
-
-
-        // force merge to only get the current agent.
-        $request->merge(['id' => $id]);
 
         return $this($request)
             ->where('id', '=', $id)
