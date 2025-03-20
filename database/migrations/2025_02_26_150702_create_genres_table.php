@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->foreignId('parent_genre_id')->nullable()->constrained('genres', 'id')->onDelete('set null');
+            $table->integer('vinyl_count')->default('0');
             $table->timestamps();
         });
     }

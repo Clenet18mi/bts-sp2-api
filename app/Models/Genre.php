@@ -17,6 +17,7 @@ class Genre extends Model
         'name',
         'description',
         'parent_genre_id',
+        'vinyl_count'
     ];
 
     /**
