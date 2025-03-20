@@ -101,15 +101,18 @@ class RolesSeeder extends SeederTemplate
                 'loan-read'
             ],
             'personnel' => [
-                'vinyls-view-any'
-            ],
-            'utilisateur' => [
                 'vinyls-view-any',
                 'vinyls-read',
                 'vinyls-update',
                 'genres-view-any',
                 'genres-read',
                 'vinyls-delete'
+            ],
+            'utilisateur' => [
+                'vinyls-view-any',
+                'vinyls-read',
+                'genres-view-any',
+                'genres-read',
 
             ]
         ];

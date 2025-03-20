@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\v1;
 use App\Models\Agent;
 use App\Models\Client;
 use App\Models\Company;
+use App\Models\Loan;
 use App\Models\user;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,9 +18,18 @@ use function Laravel\Prompts\table;
 
 class UserController extends BaseController
 {
-    public function loans(Request $request): JsonResponse
+    public function loans(int $id,Request $request): JsonResponse
     {
-        return $this->sendError('Not allowed to do this action', null, 405);
+//        if (!Auth::user()->can('..')) {
+//            return $this->sendError('Not allowed to do this action', null, 405);
+//        }
+
+        return $this($request)->filter(
+            new Loan(),
+            [],
+            ['user']
+        );
+        // TODO Where user_id = $id
     }
 
     public function index(Request $request): JsonResponse
