@@ -23,6 +23,7 @@ class VinylController extends BaseController
 
         return $this($request)->where('deleted_at', '=', null)
             ->allowedFilters('release_date','avg_rating')
+            ->relationships('artists','genres','categories','publishers')
             ->activateFiltering(new Vinyl());
     }
 
