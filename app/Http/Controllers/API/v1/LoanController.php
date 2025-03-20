@@ -14,9 +14,8 @@ class LoanController extends BaseController
      */
     public function index(Request $request)
     {
-        if (!Auth::user()->can('loan-view-any')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('loan-view-any');
+
 
         return $this($request)
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
@@ -28,9 +27,8 @@ class LoanController extends BaseController
      */
     public function show($id, Request $request)
     {
-        if (!Auth::user()->can('loan-read')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('loan-read');
+
 
         // force merge to only get the current agent.
         $request->merge(['id' => $id]);

@@ -17,9 +17,7 @@ class VinylController extends BaseController
      */
     public function index(Request $request)
     {
-        if (!Auth::user()->can('vinyls-view-any')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('vinyls-view-any');
 
         return $this($request)->where('deleted_at', '=', null)
             ->allowedFilters('release_date','avg_rating')
@@ -51,9 +49,7 @@ class VinylController extends BaseController
      */
     public function show($id, Request $request)
     {
-        if (!Auth::user()->can('vinyls-read')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('vinyls-read');
 
         return $this($request)->where('id', '=', $id)
             ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
@@ -65,9 +61,7 @@ class VinylController extends BaseController
      */
     public function edit(Vinyl $vinyl)
     {
-        if (!Auth::user()->can('vinyls-edit')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('vinyls-edit');
 
         return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
     }
@@ -77,9 +71,7 @@ class VinylController extends BaseController
      */
     public function update(Request $request, Vinyl $vinyl)
     {
-        if (!Auth::user()->can('vinyls-update')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('vinyls-update');
 
         DB::beginTransaction();
 
@@ -170,9 +162,8 @@ class VinylController extends BaseController
 
     public function getRecommended(Request $request)
     {
-        if (!Auth::user()->can('vinyls-view-any')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->allowedTo('vinyls-view-any');
+
         // Nombre de vinyles à recommander
         $limit = $request->input('limit', 10);
 
