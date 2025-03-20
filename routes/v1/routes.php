@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\API\v1\AuthController;
 use App\Http\Controllers\API\v1\GenreController;
+use App\Http\Controllers\API\v1\PlaylistController;
 use App\Http\Controllers\API\v1\URLDecodeController;
 use App\Http\Controllers\API\v1\VinylController;
 use App\Http\Controllers\API\v1\UserController;
@@ -29,6 +30,9 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::patch('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
         Route::delete('vinyls/{vinyl}', [VinylController::class, 'destroy'])->name('vinyls.destroy');
 
+        //Playlists
+        Route::get('playlists', [PlaylistController::class, 'index'])->name('playlists.index');
+
         // Genres
         Route::get('genres', [GenreController::class, 'index'])->name('genre.index');
 
@@ -38,7 +42,6 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
 
         // Users
         Route::get('user/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
-
         Route::get('user', [App\Http\Controllers\API\v1\UserController::class, 'index']);
     });
 });

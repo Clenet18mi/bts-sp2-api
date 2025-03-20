@@ -81,7 +81,13 @@ class RolesSeeder extends SeederTemplate
             'loan-create',
 
             'genres-view-any',
-            'genres-read'
+            'genres-read',
+
+            'playlist-view-any',
+            'playlist-read',
+            'playlist-create',
+            'playlist-update',
+            'playlist-delete',
         ];
     }
 
@@ -104,16 +110,20 @@ class RolesSeeder extends SeederTemplate
                 'vinyls-view-any',
                 'vinyls-read',
                 'vinyls-update',
+                'vinyls-delete',
+
                 'genres-view-any',
-                'genres-read',
-                'vinyls-delete'
+                'genres-read'
             ],
             'utilisateur' => [
                 'vinyls-view-any',
                 'vinyls-read',
+
                 'genres-view-any',
                 'genres-read',
 
+                'playlist-view-any',
+                'playlist-read',
             ]
         ];
     }
