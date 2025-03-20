@@ -18,12 +18,9 @@ class LoanController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        return $this->filter(
-            $request,
-            new Loan(),
-            [],
-            ['user', 'createdByUser', 'copy', 'copy.vinyl']
-        );
+        return $this($request)
+            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->activateFiltering(new Loan());
     }
 
     /**
@@ -38,12 +35,9 @@ class LoanController extends BaseController
         // force merge to only get the current agent.
         $request->merge(['id' => $id]);
 
-
-        return $this->filter(
-            $request,
-            new Loan(),
-            ['id'],
-            ['user', 'createdByUser', 'copy', 'copy.vinyl']
-        );
+        return $this($request)
+            ->where('id', '=', $id)
+            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->activateFiltering(new Loan());
     }
 }

@@ -21,11 +21,8 @@ class VinylController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        return $this($request)->where("deleted_at", "=", null)->filter(
-            new Vinyl(),
-            [],
-            []
-        );
+        return $this($request)->where('deleted_at', '=', null)
+            ->activateFiltering(new Vinyl());
     }
 
     /**
@@ -56,12 +53,10 @@ class VinylController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-
-        return $this($request)->where('id', '=', $id)->filter(
-            new Vinyl(),
-            [],
-            ['genres', 'artists', 'categories', 'publishers', 'tags']
-        );
+        return $this($request)->where('id', '=', $id)
+            ->allowedFilters()
+            ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
+            ->activateFiltering(new Vinyl());
     }
 
     /**

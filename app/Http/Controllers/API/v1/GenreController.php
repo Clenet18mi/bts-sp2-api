@@ -15,11 +15,6 @@ class GenreController extends BaseController
             return $this->sendError('Not allowed to perform this action.', null, 405);
         }
 
-        return $this->filter(
-            $request,
-            new Genre(),
-            // Whitelisted columns for filtering
-            []
-        );
+        return $this($request)->activateFiltering(new Genre());
     }
 }

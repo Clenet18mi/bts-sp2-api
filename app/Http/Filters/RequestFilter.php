@@ -2,6 +2,7 @@
 
 namespace App\Http\Filters;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
@@ -31,6 +32,8 @@ class RequestFilter
     protected $controller;
 
     private $ignoredFilter;
+    protected array $allowedFilters = [];
+    protected array $relationships = [];
 
     /**
      * Create a new request filter instance.
@@ -59,7 +62,7 @@ class RequestFilter
      * @param array $relationships
      * @return \Illuminate\Http\JsonResponse
      */
-    public function filter(Model $model, array $allowedFilters = [], array $relationships = [])
+    public function activateFiltering(Model $model): JsonResponse
     {
         if ($this->query === null) {
             $this->query = $model->newQuery();
@@ -71,10 +74,24 @@ class RequestFilter
         return $this->controller->filterWithQuery(
             $this->request,
             $model,
-            $allowedFilters,
-            $relationships,
+            //$this->allowedFilters,
+            //$this->relationships,
+            [],
+            [],
             $this->query,
             $this->ignoredFilter
         );
+    }
+
+    public function allowedFilters(...$allowedFilters)
+    {
+        $this->allowedFilters = $allowedFilters;
+        return $this;
+    }
+
+    public function relationships(...$relationships)
+    {
+        $this->relationships = $relationships;
+        return $this;
     }
 }
