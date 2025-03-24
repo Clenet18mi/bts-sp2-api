@@ -36,9 +36,50 @@ class VinylController extends BaseController
     /**
      * Store a newly created resource in storage.
      */
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
-        //
+        $this->allowedTo('vinyls-create');
+
+        DB::beginTransaction();
+        try {
+            // Création du vinyl
+            $vinyl = Vinyl::create($request->only((new Vinyl())->getFillable()));
+
+            // Association des relations many-to-many si elles sont fournies
+            if ($request->has('genres')) {
+                $vinyl->genres()->sync($request->genres);
+            }
+
+            if ($request->has('artists')) {
+                $vinyl->artists()->sync($request->artists);
+            }
+
+            if ($request->has('categories')) {
+                $vinyl->categories()->sync($request->categories);
+            }
+
+            if ($request->has('publishers')) {
+                $vinyl->publishers()->sync($request->publishers);
+            }
+
+            // Ajout des tags si fournis (en utilisant le trait HasTags)
+            if ($request->has('tags')) {
+                $vinyl->syncTags($request->tags);
+            }
+
+            DB::commit();
+
+            return $this->sendResponse(
+                $vinyl->fresh(['genres', 'artists', 'categories', 'publishers', 'tags']),
+                'Vinyl created successfully.'
+            );
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->sendError('An error occurred while creating the vinyl.', $e->getMessage(), 500);
+        }
     }
 
 

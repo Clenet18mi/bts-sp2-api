@@ -109,6 +109,7 @@ class RolesSeeder extends SeederTemplate
             'personnel' => [
                 'vinyls-view-any',
                 'vinyls-read',
+                'vinyls-add',
                 'vinyls-update',
                 'vinyls-delete',
 
