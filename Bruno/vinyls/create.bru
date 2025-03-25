@@ -1,0 +1,33 @@
+meta {
+  name: create
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{url}}/vinyls/store?catalog_number=4565846545&title=test vincent2&album=test&description=test&release_date=2025-03-24 09:41:14&edition=test&format=12"*12"&duration_minutes=10&dimensions=10*20&weight=0.1&cover_condition=dfdfd&track_list=33&is_active=1&avg_rating=3.6&deleted_at
+  body: none
+  auth: bearer
+}
+
+params:query {
+  catalog_number: 4565846545
+  title: test vincent2
+  album: test
+  description: test
+  release_date: 2025-03-24 09:41:14
+  edition: test
+  format: 12"*12"
+  duration_minutes: 10
+  dimensions: 10*20
+  weight: 0.1
+  cover_condition: dfdfd
+  track_list: 33
+  is_active: 1
+  avg_rating: 3.6
+  deleted_at: 
+}
+
+auth:bearer {
+  token: {{token}}
+}
