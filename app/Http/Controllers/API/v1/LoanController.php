@@ -30,7 +30,7 @@ class LoanController extends BaseController
 
         return $this($request)
             ->where('id', '=', $id)
-            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl', 'copy.vinyl.artists')
             ->activateFiltering(new Loan());
     }
 }
