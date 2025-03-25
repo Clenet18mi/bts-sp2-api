@@ -87,8 +87,14 @@ trait Filter {
             $isRelationshipFilter = strpos($key, '*') !== false;
 
             // Retrieve any existing operator and value
-            $ids = array_column($ignoredFilter, $key);
-            $predefinitedFilter = in_array($value, $ids);
+            if($ignoredFilter){
+                $ids = array_column($ignoredFilter, $key);
+                $predefinitedFilter = in_array($value, $ids);
+
+            } else {
+                $ids = null;
+                $predefinitedFilter = null;
+            }
 
             if ($isAllowedFilter || $isRelationshipFilter || $predefinitedFilter) {
                 // Handle relationship filters

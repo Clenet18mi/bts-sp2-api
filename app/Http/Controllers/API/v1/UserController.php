@@ -36,7 +36,7 @@ class UserController extends BaseController
     {
         return $this($request)
             //->where('roles.name', '=', 'utilisateur')
-            ->allowedFilters('username')
+            ->allowedFilters('id', 'username')
             ->relationships('roles')
             ->activateFiltering(new User);
     }
