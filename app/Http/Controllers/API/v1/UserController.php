@@ -20,16 +20,12 @@ class UserController extends BaseController
 {
     public function loans(int $id,Request $request): JsonResponse
     {
-//        if (!Auth::user()->can('..')) {
-//            return $this->sendError('Not allowed to do this action', null, 405);
-//        }
+//        $this->allowedTo('vinyls-view-any');
 
-        return $this($request)->filter(
-            new Loan(),
-            [],
-            ['user']
-        );
-        // TODO Where user_id = $id
+        return $this($request)->where('deleted_at', '=', null)
+            ->allowedFilters('user_id')
+            ->relationships('user','copy')
+            ->activateFiltering(new loan());
     }
 
     public function all(Request $request): JsonResponse
