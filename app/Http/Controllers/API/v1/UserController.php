@@ -32,6 +32,15 @@ class UserController extends BaseController
         // TODO Where user_id = $id
     }
 
+    public function all(Request $request): JsonResponse
+    {
+        return $this($request)
+            //->where('roles.name', '=', 'utilisateur')
+            ->allowedFilters('username')
+            ->relationships('roles')
+            ->activateFiltering(new User);
+    }
+
     public function index(Request $request): JsonResponse
     {
         $token = $request->bearerToken();
