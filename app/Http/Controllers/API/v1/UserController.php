@@ -35,7 +35,7 @@ class UserController extends BaseController
     public function all(Request $request): JsonResponse
     {
         return $this($request)
-            //->where('roles.name', '=', 'utilisateur')
+            //->where('roles.name', '!=', 'utilisateur')
             ->allowedFilters('id', 'username')
             ->relationships('roles')
             ->activateFiltering(new User);
