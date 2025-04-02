@@ -21,6 +21,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
 
     // Private routes
     Route::middleware('auth:sanctum')->group(function () {
+
         // Vinyls
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
         Route::get('vinyls/recommended', [VinylController::class, 'getRecommended']);
