@@ -13,6 +13,8 @@ class GenreController extends BaseController
     {
         $this->allowedTo('genres-view-any');
 
-        return $this($request)->activateFiltering(new Genre());
+        return $this($request)
+        ->filterOnModel(new Genre)
+        ->startFiltering();
     }
 }

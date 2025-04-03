@@ -22,7 +22,8 @@ class VinylController extends BaseController
         return $this($request)->where('deleted_at', '=', null)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('artists','genres','categories','publishers')
-            ->activateFiltering(new Vinyl());
+            ->filterOnModel(new Vinyl)
+            ->startFiltering();
     }
 
     /**
@@ -94,7 +95,8 @@ class VinylController extends BaseController
 
         return $this($request)->where('id', '=', $id)
             ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
-            ->activateFiltering(new Vinyl());
+            ->filterOnModel(new Vinyl)
+            ->startFiltering();
     }
 
     /**
@@ -208,6 +210,7 @@ class VinylController extends BaseController
         return $this($request)->where('deleted_at', '=', null)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('artists','genres','categories','publishers')
-            ->activateFiltering(new Vinyl());
+            ->filterOnModel(new Vinyl)
+            ->startFiltering();
     }
 }

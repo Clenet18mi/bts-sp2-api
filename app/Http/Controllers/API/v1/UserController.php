@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\API\v1;
 
-use App\Models\Agent;
-use App\Models\Client;
-use App\Models\Company;
 use App\Models\Loan;
 use App\Models\user;
+use App\Models\Vinyl;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use \Illuminate\Http\JsonResponse;
@@ -25,16 +23,18 @@ class UserController extends BaseController
         return $this($request)->where('deleted_at', '=', null)
             ->allowedFilters('user_id')
             ->relationships('user','copy')
-            ->activateFiltering(new loan());
+            ->filterOnModel(new loan)
+            ->startFiltering();
     }
 
     public function all(Request $request): JsonResponse
     {
         return $this($request)
-            //->where('roles.name', '=', 'utilisateur')
+            ->where('roles.name', '=', 'utlisateur')
             ->allowedFilters('id', 'username')
             ->relationships('roles')
-            ->activateFiltering(new User);
+            ->filterOnModel(new User)
+            ->startFiltering();
     }
 
     public function index(Request $request): JsonResponse

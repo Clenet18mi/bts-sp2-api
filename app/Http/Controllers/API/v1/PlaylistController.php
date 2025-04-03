@@ -17,6 +17,7 @@ class PlaylistController extends BaseController
         return $this($request)->where('deleted_at', '=', null)
             ->allowedFilters()
             ->relationships('vinyls','vinyls.artists','vinyls.genres','vinyls.categories','vinyls.publishers')
-            ->activateFiltering(new Playlist());
+            ->filterOnModel(new Playlist)
+            ->startFiltering();
     }
 }
