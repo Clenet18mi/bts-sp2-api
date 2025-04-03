@@ -30,24 +30,116 @@ class ResponseFormatter
             $response[$config['errors_key'] ?? 'errors'] = $errors;
         }
 
-        if (Config::get('siftify.meta.enabled', true)) {
-            $response[$config['meta_key'] ?? 'meta'] = $this->getMetaData($results);
+        // Handle meta data according to parameters
+        if (Config::get('siftify.meta.enabled', true) && !$this->isMetaExcluded()) {
+            $metaData = $this->getMetaData($results);
+
+            // Apply meta_ignore parameter
+            $metaIgnored = $this->siftify->getMetaIgnored();
+            if (!empty($metaIgnored)) {
+                foreach ($metaIgnored as $ignoredKey) {
+                    $this->removeNestedKey($metaData, $ignoredKey);
+                }
+            }
+
+            // Add meta to response
+            $response[$config['meta_key'] ?? 'meta'] = $metaData;
         }
 
+        // Handle appends
         $appends = $this->siftify->getAppends();
         if (!empty($appends)) {
             $response = array_merge($response, $appends);
         }
 
+        // Return only meta if requested
+        if ($this->siftify->isOnlyMeta()) {
+            // Keep only success, message, errors and meta
+            $keysToKeep = [
+                $config['success_key'] ?? 'success',
+                $config['message_key'] ?? 'message',
+                $config['errors_key'] ?? 'errors',
+                $config['meta_key'] ?? 'meta'
+            ];
+            $response = array_intersect_key($response, array_flip($keysToKeep));
+            return $response;
+        }
+
+        // Format and add data
+        $responseData = $this->formatResponseData($results);
+
+        // Add data to response
         if ($config['wrap_data'] ?? true) {
-            $response[$config['data_key'] ?? 'data'] = $results instanceof LengthAwarePaginator ?
-                $results->items() : $results->toArray();
+            $response[$config['data_key'] ?? 'data'] = $responseData;
         } else {
-            $response = array_merge($response, $results instanceof LengthAwarePaginator ?
-                $results->items() : $results->toArray());
+            $response = array_merge($response, $responseData);
         }
 
         return $response;
+    }
+
+    protected function formatResponseData($results)
+    {
+        if ($results instanceof LengthAwarePaginator) {
+            $data = $results->items();
+        } else {
+            $data = $results->toArray();
+        }
+
+        return $data;
+    }
+
+    /**
+     * Set a value in an array using dot notation for the key
+     */
+    protected function setNestedValue(array &$array, string $path, $value): void
+    {
+        $keys = explode('.', $path);
+        $current = &$array;
+
+        foreach ($keys as $i => $key) {
+            if ($i === count($keys) - 1) {
+                $current[$key] = $value;
+                return;
+            }
+
+            if (!isset($current[$key]) || !is_array($current[$key])) {
+                $current[$key] = [];
+            }
+
+            $current = &$current[$key];
+        }
+    }
+
+    protected function isIndexedArray(array $array): bool
+    {
+        return array_keys($array) === range(0, count($array) - 1);
+    }
+
+    protected function removeNestedKey(array &$array, string $path): void
+    {
+        $keys = explode('.', $path);
+        $lastKey = array_pop($keys);
+        $pointer = &$array;
+
+        foreach ($keys as $key) {
+            if (!isset($pointer[$key]) || !is_array($pointer[$key])) {
+                return;
+            }
+            $pointer = &$pointer[$key];
+        }
+
+        unset($pointer[$lastKey]);
+    }
+
+    protected function isMetaExcluded(): bool
+    {
+        // Check if we should exclude all meta
+        if ($this->siftify->isMetaCountOnly()) {
+            return false; // We still return meta but only count info
+        }
+
+        return false;
     }
 
     public function formatErrorResponse(): array
@@ -57,22 +149,32 @@ class ResponseFormatter
 
         $response = [
                 $config['success_key'] ?? 'success' => false,
-                $config['message_key'] ?? 'message' => $config['success_message'] ?? 'Error processing request',
+                $config['message_key'] ?? 'message' => $config['error_message'] ?? 'Error processing request',
                 $config['errors_key'] ?? 'errors' => $errors,
                 $config['data_key'] ?? 'data' => []
         ];
 
-        if (Config::get('siftify.meta.enabled', true)) {
-            $response[$config['meta_key'] ?? 'meta'] = [
+        if (Config::get('siftify.meta.enabled', true) && !$this->isMetaExcluded()) {
+            $metaData = [
                 'request_details' => [
                     'processing_time' => round(microtime(true) - $this->siftify->getStartTime(), 4) . ' seconds',
                     'payload_size' => $this->formatBytes($this->siftify->getPayloadSize()),
                     'filter_params' => array_diff_key(
                         $this->siftify->getRequest()->all(),
-                        array_flip(Config::get('siftify.standard_parameters', []))
+                        array_flip($this->siftify->getStandardParameters())
                     )
                 ]
             ];
+
+            // Apply meta_ignore parameter
+            $metaIgnored = $this->siftify->getMetaIgnored();
+            if (!empty($metaIgnored)) {
+                foreach ($metaIgnored as $ignoredKey) {
+                    $this->removeNestedKey($metaData, $ignoredKey);
+                }
+            }
+
+            $response[$config['meta_key'] ?? 'meta'] = $metaData;
         }
 
         return $response;
@@ -81,6 +183,14 @@ class ResponseFormatter
     public function getMetaData($results): array
     {
         $metaConfig = Config::get('siftify.meta', []);
+
+        // Handle meta_count_only parameter
+        if ($this->siftify->isMetaCountOnly()) {
+            if ($results instanceof LengthAwarePaginator) {
+                return ['count' => $results->total()];
+            }
+            return ['count' => $results->count()];
+        }
 
         if ($results instanceof LengthAwarePaginator) {
             $meta = [
@@ -116,7 +226,7 @@ class ResponseFormatter
             if ($metaConfig['include_filter_params'] ?? true) {
                 $requestDetails['filter_params'] = array_diff_key(
                     $this->siftify->getRequest()->all(),
-                    array_flip(Config::get('siftify.standard_parameters', []))
+                    array_flip($this->siftify->getStandardParameters())
                 );
             }
 
@@ -135,21 +245,22 @@ class ResponseFormatter
             $meta['includes'] = explode(',', $this->siftify->getRequest()->input('include'));
         }
 
-        if (!empty($this->allowedFilters)) {
-            $meta['allowed_filters'] = $this->allowedFilters;
+        // Add information about used standard parameters
+        $usedStandardParams = [];
+        foreach ($this->siftify->getStandardParameters() as $param) {
+            if ($this->siftify->getRequest()->has($param)) {
+                $usedStandardParams[$param] = $this->siftify->getRequest()->input($param);
+            }
         }
 
-        if (!empty($this->relationships)) {
-            $meta['loaded_relationships'] = $this->relationships;
+        if (!empty($usedStandardParams)) {
+            $meta['standard_parameters'] = $usedStandardParams;
         }
 
-        // Add model information
-        if (isset($this->model)) {
-            $meta['model_info'] = [
-                'class' => get_class($this->model),
-                'table' => $this->model->getTable(),
-                'connection' => $this->model->getConnectionName() ?: 'default',
-            ];
+        // Add information about group by if used
+        $groupByFields = $this->siftify->getGroupByFields();
+        if (!empty($groupByFields)) {
+            $meta['group_by'] = $groupByFields;
         }
 
         return $meta;

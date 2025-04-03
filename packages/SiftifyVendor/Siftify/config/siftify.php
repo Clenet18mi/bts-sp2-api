@@ -64,13 +64,11 @@ return [
         'order',
         'page',
         'per_page',
-
-        //todo
-        'ignore',
         'only',
         'meta_ignore',
         'meta_count_only',
         'only_meta',
+        // TODO
         'group_by',
     ],
 ];

@@ -52,7 +52,6 @@ return [
         'validate_all_filters' => true,
         'strict_column_checking' => true,
         'strict_relationship_checking' => true,
-        'max_filter_depth' => 3,
     ],
 
     /*
@@ -65,14 +64,11 @@ return [
         'order',
         'page',
         'per_page',
-        'ignore',
         'only',
         'meta_ignore',
         'meta_count_only',
         'only_meta',
+        // TODO
         'group_by',
-        'include',
-        'fields',
-        'filter',
     ],
 ];
