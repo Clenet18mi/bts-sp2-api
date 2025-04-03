@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use SiftifyVendor\Siftify\Siftify;
 
 class GenreController extends BaseController
 {
@@ -13,8 +14,9 @@ class GenreController extends BaseController
     {
         $this->allowedTo('genres-view-any');
 
-        return $this($request)
-        ->filterOnModel(new Genre)
-        ->startFiltering();
+        return Siftify::for($request)
+            ->filterOnModel(new Genre)
+            ->paginate()
+            ->get()->toJson();
     }
 }

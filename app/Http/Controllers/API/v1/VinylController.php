@@ -7,23 +7,27 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use SiftifyVendor\Siftify\Siftify;
 
 class VinylController extends BaseController
 {
 
     /**
      * @param Request $request
-     * @return JsonResponse
      */
     public function index(Request $request)
     {
         $this->allowedTo('vinyls-view-any');
 
-        return $this($request)->where('deleted_at', '=', null)
+        return Siftify::for($request)
+            ->filterOnModel(new Vinyl)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('artists','genres','categories','publishers')
-            ->filterOnModel(new Vinyl)
-            ->startFiltering();
+            ->withWhereConditions(
+                ['deleted_at', null],
+            )
+            ->paginate()
+            ->get()->toJson();
     }
 
     /**
@@ -87,16 +91,20 @@ class VinylController extends BaseController
     /**
      * @param $id
      * @param Request $request
-     * @return JsonResponse
+     * @return string
      */
     public function show($id, Request $request)
     {
         $this->allowedTo('vinyls-read');
 
-        return $this($request)->where('id', '=', $id)
-            ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
+        return Siftify::for($request)
             ->filterOnModel(new Vinyl)
-            ->startFiltering();
+            ->allowedFilters('release_date','avg_rating')
+            ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
+            ->withWhereConditions(
+                ['id', $id],
+            )
+            ->get()->toJson();
     }
 
     /**
@@ -207,10 +215,14 @@ class VinylController extends BaseController
     {
         $this->allowedTo('vinyls-view-any');
 
-        return $this($request)->where('deleted_at', '=', null)
+        return Siftify::for($request)
+            ->filterOnModel(new Vinyl)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('artists','genres','categories','publishers')
-            ->filterOnModel(new Vinyl)
-            ->startFiltering();
+            ->withWhereConditions(
+                ['deleted_at', null],
+            )
+            ->paginate()
+            ->get()->toJson();
     }
 }

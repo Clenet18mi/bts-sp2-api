@@ -1,11 +1,11 @@
 meta {
-  name: update1
+  name: all
   type: http
-  seq: 5
+  seq: 1
 }
 
-patch {
-  url: {{url}}/vinyls/{vynil}
+get {
+  url: {{url}}/user/all
   body: none
   auth: bearer
 }

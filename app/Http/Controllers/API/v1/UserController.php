@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Sanctum\PersonalAccessToken;
+use SiftifyVendor\Siftify\Siftify;
 use function Laravel\Prompts\table;
 
 class UserController extends BaseController
@@ -20,21 +21,28 @@ class UserController extends BaseController
     {
 //        $this->allowedTo('vinyls-view-any');
 
-        return $this($request)->where('deleted_at', '=', null)
+        return Siftify::for($request)
+            ->filterOnModel(new loan)
             ->allowedFilters('user_id')
             ->relationships('user','copy')
-            ->filterOnModel(new loan)
-            ->startFiltering();
+            ->withWhereConditions(
+                ['deleted_at', null],
+            )
+            ->paginate()
+            ->get()->toJson();
     }
 
-    public function all(Request $request): JsonResponse
+    public function all(Request $request): string
     {
-        return $this($request)
-            ->where('roles.name', '=', 'utlisateur')
-            ->allowedFilters('id', 'username')
-            ->relationships('roles')
+        return Siftify::for($request)
             ->filterOnModel(new User)
-            ->startFiltering();
+            ->allowedFilters('id', 'username', 'roles.name')
+            ->relationships('roles')
+            ->withWhereConditions(
+                ['roles.name', 'utilisateur'],
+            )
+            ->paginate()
+            ->get()->toJson();
     }
 
     public function index(Request $request): JsonResponse

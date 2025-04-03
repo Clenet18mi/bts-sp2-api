@@ -6,6 +6,7 @@ use App\Models\Loan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use SiftifyVendor\Siftify\Siftify;
 
 class LoanController extends BaseController
 {
@@ -16,10 +17,11 @@ class LoanController extends BaseController
     {
         $this->allowedTo('loan-view-any');
 
-        return $this($request)
-            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+        return Siftify::for($request)
             ->filterOnModel(new Loan)
-            ->startFiltering();
+            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->paginate()
+            ->get()->toJson();
     }
 
     /**
@@ -27,12 +29,13 @@ class LoanController extends BaseController
      */
     public function show($id, Request $request)
     {
-        $this->allowedTo('loan-read');
-
-        return $this($request)
-            ->where('id', '=', $id)
-            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl', 'copy.vinyl.artists')
+        return Siftify::for($request)
             ->filterOnModel(new Loan)
-            ->startFiltering();
+            ->allowedFilters('release_date','avg_rating')
+            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl', 'copy.vinyl.artists')
+            ->withWhereConditions(
+                ['id', $id],
+            )
+            ->get()->toJson();
     }
 }
