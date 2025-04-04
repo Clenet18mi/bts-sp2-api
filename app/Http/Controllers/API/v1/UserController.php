@@ -32,7 +32,7 @@ class UserController extends BaseController
             ->get()->toJson();
     }
 
-    public function all(Request $request): string
+    public function all(Request $request): JsonResponse
     {
         return Siftify::for($request)
             ->filterOnModel(new User)
