@@ -72,4 +72,29 @@ class UserController extends BaseController
             return $this->sendError('Invalid token', null, 401);
         }
     }
+
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $userData = $request->only([
+                 'username', 'email', 'password', 'last_name', 'first_name',
+                 'phone', 'address', 'birth_date', 'status', 'profile_image', 'is_active'
+             ]);
+            if (isset($userData['password'])) {
+                $userData['password'] = Hash::make($userData['password']);
+            }
+            $userData['registration_date'] = now();
+            $user = User::create($userData);
+            $user->assignRole('utilisateur');
+            DB::commit();
+            return $this->sendResponse(
+                $user->fresh(['roles']),
+                'User created successfully.'
+            );
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return $this->sendError('An error occurred while creating the user.', $e->getMessage(), 500);
+        }
+    }
 }
