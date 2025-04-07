@@ -6,7 +6,7 @@ use App\Models\Loan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use SiftifyVendor\Siftify\Siftify;
+use strawberrydev\Siftify\Siftify;
 
 class LoanController extends BaseController
 {

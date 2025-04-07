@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Sanctum\PersonalAccessToken;
-use SiftifyVendor\Siftify\Siftify;
+use strawberrydev\Siftify\Siftify;
 use function Laravel\Prompts\table;
 
 class UserController extends BaseController

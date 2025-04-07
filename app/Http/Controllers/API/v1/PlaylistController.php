@@ -5,7 +5,7 @@ namespace App\Http\Controllers\API\v1;
 use App\Models\Playlist;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use SiftifyVendor\Siftify\Siftify;
+use strawberrydev\Siftify\Siftify;
 
 class PlaylistController extends BaseController
 {

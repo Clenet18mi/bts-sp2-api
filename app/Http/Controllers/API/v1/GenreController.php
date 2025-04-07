@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use SiftifyVendor\Siftify\Siftify;
+use strawberrydev\Siftify\Siftify;
 
 class GenreController extends BaseController
 {
