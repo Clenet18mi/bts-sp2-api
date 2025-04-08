@@ -21,20 +21,27 @@ class ReservationNotificationsSeeder extends SeederTemplate
         $reservations = DB::table('reservations')->pluck('id')->toArray();
 
         $notifications = [];
-        $batchSize = 500;
+        $batchSize = 250;
+        $now = Carbon::now()->timezone('UTC');
 
         for ($i = 0; $i < $this->totalItems; $i++) {
+            // If it's not in UTC, cause crash for some reason, due to date validation ?
+            $sentAt = (clone $now)
+                ->subDays(rand(0, 365))
+                ->subHours(rand(0, 23))
+                ->subMinutes(rand(0, 59))
+                ->toDateTimeString();
+
             $notifications[] = [
                 'reservation_id' => $reservations[array_rand($reservations)],
                 'type' => $faker->randomElement(['reservation_created', 'reservation_reminder']),
-                'sent_at' => $faker->dateTimeThisYear(),
+                'sent_at' => $sentAt,
                 'status' => $faker->randomElement(['sent', 'pending', 'failed']),
                 'message' => $faker->sentence(),
-                'created_at' => Carbon::now(),
-                'updated_at' => Carbon::now(),
+                'created_at' => $now->toDateTimeString(),
+                'updated_at' => $now->toDateTimeString(),
             ];
 
-            // Insert in batches to avoid memory issues
             if (($i + 1) % $batchSize === 0 || $i === $this->totalItems - 1) {
                 $this->batchInsert('reservation_notifications', $notifications);
                 $notifications = [];
