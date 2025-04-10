@@ -35,4 +35,14 @@ class Loan extends Model
         return $this->belongsTo(VinylCopy::class, 'copy_id', 'id');
 
     }
+
+    public function penalties()
+    {
+        return $this->hasMany(Penalty::class);
+    }
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by_user_id');
+    }
 }

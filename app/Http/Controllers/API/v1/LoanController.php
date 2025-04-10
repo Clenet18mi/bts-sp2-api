@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\v1;
 
 use App\Models\Loan;
+use App\Models\Penalty;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -58,6 +59,12 @@ class LoanController extends BaseController
             ->get()->toJson();
     }
 
+    /**
+     * Process a vinyl return
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
     public function return(Request $request)
     {
         // Validate the request
@@ -75,12 +82,14 @@ class LoanController extends BaseController
             ], 422);
         }
 
+        DB::beginTransaction();
+
         try {
             // Find the loan
             $loan = Loan::findOrFail($request->loan_id);
 
             // Check if already returned
-            if ($loan->return_date !== null) {
+            if ($loan->return_date !== null || $loan->status !== 'active') {
                 return response()->json([
                     'success' => false,
                     'message' => 'This vinyl has already been returned'
@@ -90,31 +99,50 @@ class LoanController extends BaseController
             // Process the return
             $returnDate = Carbon::parse($request->return_date);
             $loan->return_date = $returnDate;
-            $loan->return_notes = $request->notes;
+            $loan->notes = $request->notes;
+            $loan->status = 'returned';
+            $loan->save();
+
+            // Update vinyl availability - use status instead of is_available
+            $loan->copy()->update(['status' => 'available']);
 
             // Calculate late fee if applicable
             $lateFee = 0;
-            if ($returnDate > $loan->due_date) {
-                $daysLate = $returnDate->diffInDays($loan->due_date);
+            $dueDate = Carbon::parse($loan->due_date);
+
+            if ($returnDate > $dueDate) {
+                $daysLate = $returnDate->diffInDays($dueDate);
                 $lateFee = $daysLate * 0.50;
+
+                // Create a penalty record if there's a late fee
+                if ($lateFee > 0) {
+                    Penalty::create([
+                        'user_id' => $loan->user_id,
+                        'loan_id' => $loan->id,
+                        'type' => 'late_return',
+                        'amount' => $lateFee,
+                        'reason' => 'Late return: ' . $daysLate . ' day(s) overdue',
+                        'issue_date' => now(),
+                        'due_date' => now()->addDays(14), // Give 14 days to pay the penalty
+                        'status' => 'pending',
+                        'issued_by_user_id' => auth()->id() ?? 1 // Use authenticated user or default admin
+                    ]);
+                }
             }
 
-            $loan->late_fee = $lateFee;
-            $loan->save();
-
-            // Update vinyl availability
-            $loan->copy()->update(['is_available' => true]);
+            DB::commit();
 
             return response()->json([
                 'success' => true,
                 'message' => 'Vinyl returned successfully',
                 'data' => [
-                    'loan' => $loan,
+                    'loan' => $loan->fresh(['user', 'copy.vinyl']),
                     'late_fee' => $lateFee
                 ]
             ]);
-
         } catch (\Exception $e) {
+            DB::rollBack();
+
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to process return',
