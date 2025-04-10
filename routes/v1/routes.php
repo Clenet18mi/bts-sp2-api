@@ -26,7 +26,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
         Route::get('vinyls/recommended', [VinylController::class, 'getRecommended']);
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
-        Route::post('/vinyls/store', [VinylController::class, 'store'])->name('vinyls.store');
+        Route::post('vinyls/store', [VinylController::class, 'store'])->name('vinyls.store');
         Route::get('vinyls/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
         Route::put('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
         Route::patch('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
@@ -40,6 +40,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
 
         // Loans
         Route::get('loans',[LoanController::class , 'index'])->name('loans');
+        Route::get('loans/active',[LoanController::class , 'active'])->name('loans');
         Route::get('loans/{id}',[LoanController::class , 'show'])->name('loans');
 
         // Users

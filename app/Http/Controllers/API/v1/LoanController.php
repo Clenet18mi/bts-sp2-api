@@ -25,6 +25,23 @@ class LoanController extends BaseController
     }
 
     /**
+     * Display a listing of the resource.
+     */
+    public function active(Request $request)
+    {
+        $this->allowedTo('loan-view-any');
+
+        return Siftify::for($request)
+            ->filterOnModel(new Loan)
+            ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->withWhereConditions(
+                ["status", "!=", "returned"]
+            )
+            ->paginate()
+            ->get()->toJson();
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show($id, Request $request)
