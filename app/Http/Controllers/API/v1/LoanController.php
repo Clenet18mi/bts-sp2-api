@@ -55,4 +55,11 @@ class LoanController extends BaseController
             )
             ->get()->toJson();
     }
+
+    public function return(Request $request)
+    {
+        // dd($request);
+
+        return true;
+    }
 }
