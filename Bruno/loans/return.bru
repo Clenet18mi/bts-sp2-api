@@ -6,10 +6,17 @@ meta {
 
 post {
   url: {{url}}/loans/return
-  body: none
+  body: multipartForm
   auth: bearer
 }
 
 auth:bearer {
   token: {{token}}
+}
+
+body:multipart-form {
+  loan_id: 1
+  return_date: 2025-04-10
+  lateFee: 
+  notes: 
 }

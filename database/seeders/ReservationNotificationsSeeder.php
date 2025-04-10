@@ -1,12 +1,9 @@
 <?php
-
 namespace Database\Seeders;
-
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Faker\Factory as Faker;
-
 class ReservationNotificationsSeeder extends SeederTemplate
 {
     protected function prepare(): void
@@ -14,22 +11,21 @@ class ReservationNotificationsSeeder extends SeederTemplate
         $reservations = DB::table('reservations')->pluck('id')->toArray();
         $this->totalItems = round(count($reservations) * 3); // 3 times the number of reservations
     }
-
     protected function seed(): void
     {
         $faker = Faker::create('fr_FR');
         $reservations = DB::table('reservations')->pluck('id')->toArray();
-
         $notifications = [];
         $batchSize = 250;
         $now = Carbon::now()->timezone('UTC');
 
+        // Get a safe past date that's at least 1 year in the past to avoid future dates
+        $maxDate = Carbon::now()->subDay()->timezone('UTC');
+
         for ($i = 0; $i < $this->totalItems; $i++) {
-            // If it's not in UTC, cause crash for some reason, due to date validation ?
-            $sentAt = (clone $now)
-                ->subDays(rand(0, 365))
-                ->subHours(rand(0, 23))
-                ->subMinutes(rand(0, 59))
+            // Generate a date between 1 year ago and yesterday
+            $sentAt = Carbon::parse($faker->dateTimeBetween('-1 year', $maxDate))
+                ->timezone('UTC')
                 ->toDateTimeString();
 
             $notifications[] = [
@@ -41,7 +37,6 @@ class ReservationNotificationsSeeder extends SeederTemplate
                 'created_at' => $now->toDateTimeString(),
                 'updated_at' => $now->toDateTimeString(),
             ];
-
             if (($i + 1) % $batchSize === 0 || $i === $this->totalItems - 1) {
                 $this->batchInsert('reservation_notifications', $notifications);
                 $notifications = [];
