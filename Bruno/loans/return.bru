@@ -1,0 +1,15 @@
+meta {
+  name: return
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{url}}/loans/return
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
