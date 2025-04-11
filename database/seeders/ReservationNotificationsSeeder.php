@@ -19,11 +19,12 @@ class ReservationNotificationsSeeder extends SeederTemplate
         $batchSize = 250;
         $now = Carbon::now()->timezone('UTC');
 
-        // Get a safe past date that's at least 1 year in the past to avoid future dates
-        $maxDate = Carbon::now()->subDay()->timezone('UTC');
+        // Make sure we only use past dates to avoid the MySQL datetime validation error
+        // Use "now" as the maximum date instead of a future date
+        $maxDate = $now->copy();
 
         for ($i = 0; $i < $this->totalItems; $i++) {
-            // Generate a date between 1 year ago and yesterday
+            // Generate a date between 1 year ago and now
             $sentAt = Carbon::parse($faker->dateTimeBetween('-1 year', $maxDate))
                 ->timezone('UTC')
                 ->toDateTimeString();
@@ -37,6 +38,7 @@ class ReservationNotificationsSeeder extends SeederTemplate
                 'created_at' => $now->toDateTimeString(),
                 'updated_at' => $now->toDateTimeString(),
             ];
+
             if (($i + 1) % $batchSize === 0 || $i === $this->totalItems - 1) {
                 $this->batchInsert('reservation_notifications', $notifications);
                 $notifications = [];
