@@ -19,7 +19,7 @@ class VinylCopiesSeeder extends SeederTemplate
     protected array $statuses = [
         'disponible' => 'disponible',
         'emprunté' => 'borrowed',
-        'en_réparation' => 'under_repair',
+        'en réparation' => 'under_repair',
         'perdu' => 'lost'
     ];
 

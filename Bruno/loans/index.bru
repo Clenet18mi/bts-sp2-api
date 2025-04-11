@@ -5,9 +5,13 @@ meta {
 }
 
 get {
-  url: {{url}}/loans
+  url: {{url}}/loans?abstract_search=a
   body: none
   auth: bearer
+}
+
+params:query {
+  abstract_search: a
 }
 
 auth:bearer {

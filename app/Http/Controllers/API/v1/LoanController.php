@@ -23,6 +23,7 @@ class LoanController extends BaseController
         return Siftify::for($request)
             ->filterOnModel(new Loan)
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->allowedFilters('user.last_name', 'user.first_name', 'copy.vinyl.title', 'copy.vinyl.album')
             ->paginate()
             ->get()->toJson();
     }
@@ -37,6 +38,7 @@ class LoanController extends BaseController
         return Siftify::for($request)
             ->filterOnModel(new Loan)
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
+            ->allowedFilters('user.last_name', 'user.first_name', 'copy.vinyl.title', 'copy.vinyl.album')
             ->withWhereConditions(
                 ["status", "!=", "returned"]
             )
@@ -51,7 +53,7 @@ class LoanController extends BaseController
     {
         return Siftify::for($request)
             ->filterOnModel(new Loan)
-            ->allowedFilters('release_date','avg_rating')
+            ->allowedFilters('release_date', 'avg_rating')
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl', 'copy.vinyl.artists')
             ->withWhereConditions(
                 ['id', $id],

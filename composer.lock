@@ -4478,16 +4478,16 @@
         },
         {
             "name": "strawberrydev/siftify",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/strawberry-development/Siftify.git",
-                "reference": "003bc7ed6dbd7e6de2c79eb46d7956cd1e72d8bb"
+                "reference": "22144e1cfb1599767d6ba396c1fb8adcca98a4e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/strawberry-development/Siftify/zipball/003bc7ed6dbd7e6de2c79eb46d7956cd1e72d8bb",
-                "reference": "003bc7ed6dbd7e6de2c79eb46d7956cd1e72d8bb",
+                "url": "https://api.github.com/repos/strawberry-development/Siftify/zipball/22144e1cfb1599767d6ba396c1fb8adcca98a4e1",
+                "reference": "22144e1cfb1599767d6ba396c1fb8adcca98a4e1",
                 "shasum": ""
             },
             "require": {
@@ -4523,9 +4523,9 @@
             "description": "Laravel package for managing HTTP request filtering.",
             "support": {
                 "issues": "https://github.com/strawberry-development/Siftify/issues",
-                "source": "https://github.com/strawberry-development/Siftify/tree/v1.0.0"
+                "source": "https://github.com/strawberry-development/Siftify/tree/v1.0.1"
             },
-            "time": "2025-04-07T12:24:48+00:00"
+            "time": "2025-04-11T10:19:37+00:00"
         },
         {
             "name": "symfony/clock",
