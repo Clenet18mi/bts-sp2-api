@@ -152,4 +152,78 @@ class LoanController extends BaseController
             ], 500);
         }
     }
+
+    /**
+     * Store a newly created loan in storage.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function store(Request $request)
+    {
+        $this->allowedTo('loan-create');
+
+        // Validate the request
+        $validator = Validator::make($request->all(), [
+            'user_id' => 'required|exists:users,id',
+            'copy_id' => 'required|exists:vinyl_copies,id',
+            'loan_date' => 'required|date|before_or_equal:today',
+            'due_date' => 'required|date|after_or_equal:loan_date',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation errors',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        DB::beginTransaction();
+
+        try {
+            // Check if vinyl copy is available
+            $copy = DB::table('vinyl_copies')->where('id', $request->copy_id)->first();
+
+            if (!$copy || $copy->status !== 'available') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'This vinyl copy is not available for loan'
+                ], 400);
+            }
+
+            // Create new loan
+            $loan = Loan::create([
+                'user_id' => $request->user_id,
+                'copy_id' => $request->copy_id,
+                'loan_date' => $request->loan_date,
+                'due_date' => $request->due_date,
+                'status' => 'active',
+                'notes' => $request->notes,
+                'created_by_user_id' => auth()->id() ?? 1
+            ]);
+
+            // Update vinyl copy status
+            DB::table('vinyl_copies')
+                ->where('id', $request->copy_id)
+                ->update(['status' => 'on_loan', 'circulation_count' => DB::raw('circulation_count + 1')]);
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Loan created successfully',
+                'data' => $loan->fresh(['user', 'copy.vinyl'])
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to create loan',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

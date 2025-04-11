@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API\v1;
 
 use App\Models\Vinyl;
+use App\Models\VinylCopy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -115,6 +116,24 @@ class VinylController extends BaseController
         $this->allowedTo('vinyls-edit');
 
         return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
+    }
+
+    /**
+     * Display a listing of available vinyl copies.
+     */
+    public function available(Request $request)
+    {
+        $this->allowedTo('vinyl-copy-view-any');
+
+        return Siftify::for($request)
+            ->filterOnModel(new VinylCopy)
+            ->relationships('vinyl', 'vinyl.artists')
+            ->allowedFilters('vinyl.title', 'vinyl.album', 'vinyl.catalog_number', 'barcode')
+            ->withWhereConditions(
+                ["status", "=", "available"]
+            )
+            ->paginate()
+            ->get()->toJson();
     }
 
     /**
