@@ -130,7 +130,7 @@ class VinylController extends BaseController
             ->relationships('vinyl', 'vinyl.artists')
             ->allowedFilters('vinyl.title', 'vinyl.album', 'vinyl.catalog_number', 'barcode')
             ->withWhereConditions(
-                ["status", "=", "available"]
+                ["status", "=", "disponible"]
             )
             ->paginate()
             ->get()->toJson();

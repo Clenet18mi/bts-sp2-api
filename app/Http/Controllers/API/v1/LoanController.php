@@ -186,7 +186,7 @@ class LoanController extends BaseController
             // Check if vinyl copy is available
             $copy = DB::table('vinyl_copies')->where('id', $request->copy_id)->first();
 
-            if (!$copy || $copy->status !== 'available') {
+            if (!$copy || $copy->status !== 'disponible') {
                 return response()->json([
                     'success' => false,
                     'message' => 'This vinyl copy is not available for loan'
