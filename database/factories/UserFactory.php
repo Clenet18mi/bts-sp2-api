@@ -27,13 +27,13 @@ class UserFactory extends Factory
                 'postal_code' => $this->faker->postcode,
             ]),
             'birth_date' => $this->faker->date('Y-m-d', '-18 years'),
-            'registration_date' => $this->faker->dateTimeBetween('-1 year', '-1 day'),
-            'last_login' => $this->faker->dateTimeBetween('-1 month', '-1 hour'),
+            'registration_date' => $this->faker->dateTimeBetween('-1 year', '-2 months'),
+            'last_login' => $this->faker->dateTimeBetween('-2 months', '-1 day'),
             'status' => $this->faker->randomElement(['active', 'inactive', 'pending']),
             'profile_image' => "https://dummyimage.com/420x420/eee/aa",
             'is_active' => 1,
             'activation_token' => Str::random(60),
-            'email_verified_at' => now()->subDay(), // Modified to be in the past
+            'email_verified_at' => now()->subDays(2), // Modified to be firmly in the past
             'remember_token' => Str::random(10),
         ];
     }

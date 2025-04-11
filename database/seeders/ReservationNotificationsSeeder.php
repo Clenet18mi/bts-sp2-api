@@ -9,8 +9,9 @@ class ReservationNotificationsSeeder extends SeederTemplate
     protected function prepare(): void
     {
         $reservations = DB::table('reservations')->pluck('id')->toArray();
-        $this->totalItems = round(count($reservations) * 3); // 3 times the number of reservations
+        $this->totalItems = round(count($reservations) * 0.75);
     }
+
     protected function seed(): void
     {
         $faker = Faker::create('fr_FR');
@@ -19,12 +20,12 @@ class ReservationNotificationsSeeder extends SeederTemplate
         $batchSize = 250;
         $now = Carbon::now()->timezone('UTC');
 
-        // Make sure we only use past dates to avoid the MySQL datetime validation error
-        // Use "now" as the maximum date instead of a future date
-        $maxDate = $now->copy();
+        // Set the max date to the current date to avoid future dates
+        // Additionally, use a reference date to ensure we don't generate dates in the future
+        $maxDate = Carbon::now()->subDay(); // Use yesterday as the max date to be extra safe
 
         for ($i = 0; $i < $this->totalItems; $i++) {
-            // Generate a date between 1 year ago and now
+            // Generate a date between 1 year ago and yesterday
             $sentAt = Carbon::parse($faker->dateTimeBetween('-1 year', $maxDate))
                 ->timezone('UTC')
                 ->toDateTimeString();

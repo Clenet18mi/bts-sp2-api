@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('reservation_id')->constrained('reservations', 'id')->onDelete('cascade');
             $table->string('type');
             $table->string('message');
-            $table->timestamp('sent_at')->nullable();
+            $table->date('sent_at')->nullable();
             $table->string('status')->default('sent');
             $table->timestamps();
         });

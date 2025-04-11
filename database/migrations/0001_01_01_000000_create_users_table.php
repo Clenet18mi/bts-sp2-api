@@ -23,7 +23,7 @@ return new class extends Migration
             $table->date('birth_date')->nullable();
             $table->date('registration_date')->nullable();
             $table->date('last_connexion')->nullable();
-            $table->timestamp('last_login')->nullable();
+            $table->date('last_login')->nullable();
             $table->string('status')->default('active');
             $table->string('profile_image')->nullable();
             $table->boolean('is_active')->default(true);
