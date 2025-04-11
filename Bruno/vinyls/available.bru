@@ -1,0 +1,20 @@
+meta {
+  name: available
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{url}}/vinyls?sort=avg_rating&order=desc
+  body: none
+  auth: bearer
+}
+
+params:query {
+  sort: avg_rating
+  order: desc
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -25,11 +25,11 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         // Vinyls
         Route::get('vinyls', [VinylController::class, 'index'])->name('vinyls.index');
         Route::get('vinyls/recommended', [VinylController::class, 'getRecommended']);
+        Route::get('vinyls/available', [VinylController::class, 'available'])->name('vinyls.edit');
         Route::get('vinyls/{id}', [VinylController::class, 'show'])->name('vinyls.show');
         Route::get('vinyls/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
-        Route::get('vinyls/available', [VinylController::class, 'available'])->name('vinyls.edit');
-        Route::post('vinyls/store', [VinylController::class, 'store'])->name('vinyls.store');
         Route::put('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
+        Route::post('vinyls/store', [VinylController::class, 'store'])->name('vinyls.store');
         Route::patch('vinyls/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
         Route::delete('vinyls/{vinyl}', [VinylController::class, 'destroy'])->name('vinyls.destroy');
 

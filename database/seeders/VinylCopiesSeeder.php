@@ -63,7 +63,7 @@ class VinylCopiesSeeder extends SeederTemplate
         $env = config('app.env_seed');
 
         $vinylCounts = [
-            'light' => 2000,
+            'light' => 3500,
             'full' => 35000,
         ];
 
