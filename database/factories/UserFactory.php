@@ -34,7 +34,7 @@ class UserFactory extends Factory
             'last_login' => $this->faker->dateTimeBetween('-1 month', 'now'),
             'status' => $this->faker->randomElement(['active', 'inactive', 'pending']),
             'profile_image' => "https://dummyimage.com/420x420/eee/aa",
-            'is_active' => $this->faker->boolean(80), // 80% will be active
+            'is_active' => 1,
             'activation_token' => Str::random(60),
             'email_verified_at' => now(),
             'remember_token' => Str::random(10),
