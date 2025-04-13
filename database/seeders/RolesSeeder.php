@@ -122,6 +122,19 @@ class RolesSeeder extends SeederTemplate
             'gestionnaire' => [
                 'vinyl-view-any',
                 'vinyl-read',
+                'vinyl-create',
+                'vinyl-update',
+                'vinyl-delete',
+                'vinyl-restore',
+                'vinyl-force-delete',
+
+                'vinyl-copy-view-any',
+                'vinyl-copy-read',
+                'vinyl-copy-create',
+                'vinyl-copy-update',
+                'vinyl-copy-delete',
+                'vinyl-copy-restore',
+                'vinyl-copy-force-delete',
 
                 'loan-view-any',
                 'loan-read',

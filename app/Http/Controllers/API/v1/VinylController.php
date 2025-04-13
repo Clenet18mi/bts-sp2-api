@@ -98,7 +98,7 @@ class VinylController extends BaseController
      */
     public function show($id, Request $request)
     {
-        $this->verifyPolicies(Vinyl::class, 'view');
+        $this->verifyPolicies(Vinyl::class, 'view', Vinyl::find($id));
 
         $data = Siftify::for($request)
             ->filterOnModel(new Vinyl)
@@ -113,21 +113,11 @@ class VinylController extends BaseController
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Vinyl $vinyl)
-    {
-        $this->verifyPolicies(Vinyl::class, 'update');
-
-        return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, Vinyl $vinyl)
     {
-        $this->verifyPolicies(Vinyl::class, 'update');
+        $this->verifyPolicies(Vinyl::class, 'update', $vinyl);
 
         DB::beginTransaction();
 

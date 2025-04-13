@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers\API\v1;
 
 use App\Http\Controllers\Controller as Controller;
@@ -35,17 +36,19 @@ abstract class BaseController extends Controller
     /**
      * Verify if the current user is authorized to perform the given abilities on the model.
      *
-     * @param string|object $model The model or model class to check policies against
-     * @param mixed ...$abilities The abilities to check
+     * @param object|string $model The model or model class to check policies against
+     * @param string $ability
+     * @param object|null $instance
      * @return bool|JsonResponse
      */
-    public function verifyPolicies($model, ...$abilities)
+    public function verifyPolicies(object|string $model, string $ability, object $instance = null)
     {
         try {
-            foreach ($abilities as $ability) {
-                if (!$this->authorize($ability, $model)->allowed()) {
-                    abort($this->sendError('Not allowed to perform this action.', null, 403));
-                }
+            if($instance){
+                $model = [$model, $instance];
+            }
+            if (!$this->authorize($ability, $model)->allowed()) {
+                abort($this->sendError('Not allowed to perform this action.', null, 403));
             }
 
             // Mark that policy verification has been performed
@@ -92,7 +95,7 @@ abstract class BaseController extends Controller
             'message' => $message,
         ];
 
-        if(!empty($error)){
+        if (!empty($error)) {
             $response['error'] = $error;
         }
 
