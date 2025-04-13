@@ -20,16 +20,16 @@ class UserController extends BaseController
 {
     public function index(Request $request): JsonResponse
     {
+        $this->IgnorePolicyVerified();
+
         $token = $request->bearerToken();
 
         if (!$token) {
-            return response()->json(['message' => 'No token provided'], 401);
+            return $this-> sendError(null , 'No token provided', 403);
         }
 
         try {
             if (Auth::guard('sanctum')->check()) {
-                $this->verifyPolicies(User::class, 'view');
-
                 $user = Auth::user();
 
                 $roles = $user->roles;
