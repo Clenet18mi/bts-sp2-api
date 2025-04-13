@@ -18,14 +18,16 @@ class LoanController extends BaseController
      */
     public function index(Request $request)
     {
-        $this->allowedTo('loan-view-any');
+        $this->verifyPolicies(Loan::class, 'viewAny');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Loan)
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
             ->allowedFilters('user.last_name', 'user.first_name', 'copy.vinyl.title', 'copy.vinyl.album')
             ->paginate()
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 
     /**
@@ -33,9 +35,9 @@ class LoanController extends BaseController
      */
     public function active(Request $request)
     {
-        $this->allowedTo('loan-view-any');
+        $this->verifyPolicies(Loan::class, 'viewAny');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Loan)
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl')
             ->allowedFilters('user.last_name', 'user.first_name', 'copy.vinyl.title', 'copy.vinyl.album')
@@ -43,7 +45,9 @@ class LoanController extends BaseController
                 ["status", "!=", "returned"]
             )
             ->paginate()
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 
     /**
@@ -51,14 +55,18 @@ class LoanController extends BaseController
      */
     public function show($id, Request $request)
     {
-        return Siftify::for($request)
+        $this->verifyPolicies(Loan::class, 'view');
+
+        $data = Siftify::for($request)
             ->filterOnModel(new Loan)
             ->allowedFilters('release_date', 'avg_rating')
             ->relationships('user', 'createdByUser', 'copy', 'copy.vinyl', 'copy.vinyl.artists')
             ->withWhereConditions(
                 ['id', $id],
             )
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 
     /**
@@ -69,6 +77,8 @@ class LoanController extends BaseController
      */
     public function return(Request $request)
     {
+        $this->verifyPolicies(Loan::class, 'update');
+
         // Validate the request
         $validator = Validator::make($request->all(), [
             'loan_id' => 'required|exists:loans,id',
@@ -77,11 +87,7 @@ class LoanController extends BaseController
         ]);
 
         if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Validation errors',
-                'errors' => $validator->errors()
-            ], 422);
+            return $this->sendError($validator->errors(), 'Validation errors', 422);
         }
 
         DB::beginTransaction();
@@ -92,10 +98,7 @@ class LoanController extends BaseController
 
             // Check if already returned
             if ($loan->return_date !== null || $loan->status !== 'active') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'This vinyl has already been returned'
-                ], 400);
+                return $this->sendError($validator->errors(), 'This vinyl has already been returned', 400);
             }
 
             // Process the return
@@ -134,22 +137,15 @@ class LoanController extends BaseController
 
             DB::commit();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Vinyl returned successfully',
-                'data' => [
-                    'loan' => $loan->fresh(['user', 'copy.vinyl']),
-                    'late_fee' => $lateFee
-                ]
-            ]);
+            return $this->sendResponse(
+                ['loan' => $loan->fresh(['user', 'copy.vinyl']),
+                    'late_fee' => $lateFee],
+                'Vinyl returned successfully'
+            );
         } catch (\Exception $e) {
             DB::rollBack();
 
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to process return',
-                'error' => $e->getMessage()
-            ], 500);
+            return $this->sendError($e->getMessage(), 'Failed to process return', 500);
         }
     }
 
@@ -161,7 +157,7 @@ class LoanController extends BaseController
      */
     public function store(Request $request)
     {
-        $this->allowedTo('loan-create');
+        $this->verifyPolicies(Loan::class, 'create');
 
         // Validate the request
         $validator = Validator::make($request->all(), [
@@ -173,11 +169,7 @@ class LoanController extends BaseController
         ]);
 
         if ($validator->fails()) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Validation errors',
-                'errors' => $validator->errors()
-            ], 422);
+            return $this->sendError($validator->errors(), 'Validation errors', 422);
         }
 
         DB::beginTransaction();
@@ -187,10 +179,7 @@ class LoanController extends BaseController
             $copy = DB::table('vinyl_copies')->where('id', $request->copy_id)->first();
 
             if (!$copy || $copy->status !== 'disponible') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'This vinyl copy is not available for loan'
-                ], 400);
+                return $this->sendError(null, 'This vinyl copy is not available for loan', 400);
             }
 
             // Create new loan
@@ -211,19 +200,14 @@ class LoanController extends BaseController
 
             DB::commit();
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Loan created successfully',
-                'data' => $loan->fresh(['user', 'copy.vinyl'])
-            ]);
+            return $this->sendResponse(
+                $loan->fresh(['user', 'copy.vinyl']),
+                'Loan created successfully'
+            );
         } catch (\Exception $e) {
             DB::rollBack();
 
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to create loan',
-                'error' => $e->getMessage()
-            ], 500);
+            return $this->sendError($e->getMessage(), 'Failed to create loan', 500);
         }
     }
 }

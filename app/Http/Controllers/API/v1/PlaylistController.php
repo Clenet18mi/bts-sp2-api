@@ -11,11 +11,9 @@ class PlaylistController extends BaseController
 {
     public function index(Request $request)
     {
-        if (!Auth::user()->can('playlist-view-any')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->verifyPolicies(Playlist::class, 'viewAny');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Playlist)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('vinyls','vinyls.artists','vinyls.genres','vinyls.categories','vinyls.publishers')
@@ -23,6 +21,8 @@ class PlaylistController extends BaseController
                 ['deleted_at', null],
             )
             ->paginate()
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 }

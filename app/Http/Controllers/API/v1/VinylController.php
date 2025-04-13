@@ -18,9 +18,9 @@ class VinylController extends BaseController
      */
     public function index(Request $request)
     {
-        $this->allowedTo('vinyls-view-any');
+        $this->verifyPolicies(Vinyl::class, 'viewAny');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Vinyl)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('artists','genres','categories','publishers')
@@ -28,7 +28,9 @@ class VinylController extends BaseController
                 ['deleted_at', null],
             )
             ->paginate()
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 
     /**
@@ -47,7 +49,7 @@ class VinylController extends BaseController
      */
     public function store(Request $request)
     {
-        $this->allowedTo('vinyls-create');
+        $this->verifyPolicies(Vinyl::class, 'create');
 
         DB::beginTransaction();
         try {
@@ -96,16 +98,18 @@ class VinylController extends BaseController
      */
     public function show($id, Request $request)
     {
-        $this->allowedTo('vinyls-read');
+        $this->verifyPolicies(Vinyl::class, 'view');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Vinyl)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('genres', 'artists', 'categories', 'publishers', 'tags')
             ->withWhereConditions(
                 ['id', $id],
             )
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 
     /**
@@ -113,27 +117,9 @@ class VinylController extends BaseController
      */
     public function edit(Vinyl $vinyl)
     {
-        $this->allowedTo('vinyls-edit');
+        $this->verifyPolicies(Vinyl::class, 'update');
 
         return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
-    }
-
-    /**
-     * Display a listing of available vinyl copies.
-     */
-    public function available(Request $request)
-    {
-        $this->allowedTo('vinyl-copy-view-any');
-
-        return Siftify::for($request)
-            ->filterOnModel(new VinylCopy)
-            ->relationships('vinyl', 'vinyl.artists')
-            ->allowedFilters('vinyl.title', 'vinyl.album', 'vinyl.catalog_number', 'barcode')
-            ->withWhereConditions(
-                ["status", "=", "disponible"]
-            )
-            ->paginate()
-            ->get()->toJson();
     }
 
     /**
@@ -141,7 +127,7 @@ class VinylController extends BaseController
      */
     public function update(Request $request, Vinyl $vinyl)
     {
-        $this->allowedTo('vinyls-update');
+        $this->verifyPolicies(Vinyl::class, 'update');
 
         DB::beginTransaction();
 
@@ -216,9 +202,8 @@ class VinylController extends BaseController
      */
     public function destroy(Vinyl $vinyl)
     {
-        if (!Auth::user()->can('vinyls-delete')) {
-            return $this->sendError('Not allowed to perform this action.', null, 405);
-        }
+        $this->verifyPolicies(Vinyl::class, 'delete');
+
         DB::beginTransaction();
         try {
             $vinyl->update(['deleted_at' => now()]);
@@ -232,9 +217,9 @@ class VinylController extends BaseController
 
     public function getRecommended(Request $request) // TODO faire cette méthode car elle ne marche pas
     {
-        $this->allowedTo('vinyls-view-any');
+        $this->verifyPolicies(Vinyl::class, 'viewAny');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Vinyl)
             ->allowedFilters('release_date','avg_rating')
             ->relationships('artists','genres','categories','publishers')
@@ -242,6 +227,7 @@ class VinylController extends BaseController
                 ['deleted_at', null],
             )
             ->paginate()
-            ->get()->toJson();
-    }
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);    }
 }

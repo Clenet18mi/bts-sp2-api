@@ -12,11 +12,13 @@ class GenreController extends BaseController
 {
     public function index(Request $request)
     {
-        $this->allowedTo('genres-view-any');
+        $this->verifyPolicies(Genre::class, 'viewAny');
 
-        return Siftify::for($request)
+        $data = Siftify::for($request)
             ->filterOnModel(new Genre)
             ->paginate()
-            ->get()->toJson();
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 }

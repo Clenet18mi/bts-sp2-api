@@ -1,8 +1,9 @@
 <?php
-
 namespace App\Http\Controllers\API\v1;
 
 use App\Http\Controllers\Controller as Controller;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Model;
@@ -16,38 +17,106 @@ use Illuminate\Support\Facades\Auth;
  */
 abstract class BaseController extends Controller
 {
+    use AuthorizesRequests;
+
+    /**
+     * Flag to track if policy verification has been performed
+     */
+    protected $policyVerified = false;
+
+    /**
+     * Constructor to reset the policy verification flag
+     */
+    public function __construct()
+    {
+        $this->policyVerified = false;
+    }
+
+    /**
+     * Verify if the current user is authorized to perform the given abilities on the model.
+     *
+     * @param string|object $model The model or model class to check policies against
+     * @param mixed ...$abilities The abilities to check
+     * @return bool|JsonResponse
+     */
+    public function verifyPolicies($model, ...$abilities)
+    {
+        try {
+            foreach ($abilities as $ability) {
+                if (!$this->authorize($ability, $model)->allowed()) {
+                    abort($this->sendError('Not allowed to perform this action.', null, 403));
+                }
+            }
+
+            // Mark that policy verification has been performed
+            $this->policyVerified = true;
+            return true;
+        } catch (AuthorizationException $e) {
+            abort($this->sendError('Not allowed to perform this action.', null, 403));
+        }
+    }
+
+    /**
+     * Check if policies have been verified, and return error if not
+     *
+     * @return bool|JsonResponse
+     */
+    protected function checkPolicyVerification()
+    {
+        if (!$this->policyVerified) {
+            return $this->sendError('Policy verification required but not performed.', null, 403);
+        }
+        return true;
+    }
+
     /**
      * Send a standardized JSON response with comprehensive metadata.
      *
-     * @param mixed $result The primary data to be returned
+     * @param mixed $data The primary data to be returned
      * @param string|null $message Optional message describing the result
      * @param array $meta Optional additional metadata
      * @return JsonResponse
      */
-    protected function sendResponse($result, ?string $message = "success", array $meta = []): JsonResponse
+    protected function sendResponse($data, ?string $message = "success", array $meta = [], $error = null, $success = true): JsonResponse
     {
+        // Check if policy verification has been performed
+        $policyCheck = $this->checkPolicyVerification();
+
+        if ($policyCheck !== true) {
+            return $policyCheck;
+        }
+
         // Prepare the base response structure
         $response = [
-            'success' => true,
+            'success' => $success,
             'message' => $message,
         ];
+
+        if(!empty($error)){
+            $response['error'] = $error;
+        }
 
         // Add metadata if provided
         if (!empty($meta)) {
             $response['meta'] = $meta;
         }
 
-        if ($result !== null) {
-            // Add data to the request
-            $response['data'] = $result;
+        if ($data !== null) {
+            // Add data to the response
+            $response['data'] = $data;
+        } else {
+            $response['data'] = [];
         }
 
         return response()->json($response);
     }
 
     /**
-     * return error response.
+     * Return error response.
      *
+     * @param string $error
+     * @param mixed $errorMessages
+     * @param int $code
      * @return \Illuminate\Http\JsonResponse
      */
     public function sendError($error, $errorMessages = [], $code = 404)
@@ -64,13 +133,13 @@ abstract class BaseController extends Controller
         return response()->json($response, $code);
     }
 
-    public function allowedTo(...$abilities)
+    public function sendSiftifyData($data): JsonResponse
     {
-        foreach ($abilities as $ability) {
-            if (!Auth::user()->can($ability)) {
-                return $this->sendError('Not allowed to perform this action.', null, 405);
-            }
-        }
-        return true;
+        return $this->sendResponse($data['data'], $data['message'], $data['meta'] ?? null, $data['error'] ?? null, $data['success']);
+    }
+
+    public function IgnorePolicyVerified()
+    {
+        $this->policyVerified = true;
     }
 }

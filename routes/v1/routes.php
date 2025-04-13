@@ -8,6 +8,7 @@ use App\Http\Controllers\API\v1\VinylController;
 use App\Http\Controllers\API\v1\UserController;
 use App\Http\Controllers\API\v1\LoanController;
 
+use App\Http\Controllers\API\v1\VinylCopyController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -26,7 +27,6 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::prefix('vinyls')->group(function () {
             Route::get('/', [VinylController::class, 'index'])->name('vinyls.index');
             Route::get('/recommended', [VinylController::class, 'getRecommended']);
-            Route::get('/available', [VinylController::class, 'available'])->name('vinyls.available');
             Route::get('/{id}', [VinylController::class, 'show'])->name('vinyls.show');
             Route::get('/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
             Route::put('/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
@@ -34,6 +34,11 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
             Route::patch('/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
             Route::delete('/{vinyl}', [VinylController::class, 'destroy'])->name('vinyls.destroy');
         });
+
+        Route::prefix('vinyls-copies')->group(function () {
+            Route::get('/available', [VinylCopyController::class, 'available'])->name('vinyls.available');
+        });
+
 
         //Playlists
         Route::prefix('playlists')->group(function () {

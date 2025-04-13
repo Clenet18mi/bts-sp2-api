@@ -48,6 +48,8 @@ class AuthController extends BaseController
 
     public function login(Request $request): JsonResponse
     {
+        $this->IgnorePolicyVerified();
+
         try {
             // Validate the request data
             $validator = Validator::make($request->all(), [

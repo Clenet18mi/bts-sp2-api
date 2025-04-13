@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\v1;
 use App\Models\Loan;
 use App\Models\user;
 use App\Models\Vinyl;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use \Illuminate\Http\JsonResponse;
@@ -17,34 +18,6 @@ use function Laravel\Prompts\table;
 
 class UserController extends BaseController
 {
-    public function loans(int $id,Request $request): JsonResponse
-    {
-//        $this->allowedTo('vinyls-view-any');
-
-        return Siftify::for($request)
-            ->filterOnModel(new loan)
-            ->allowedFilters('user_id')
-            ->relationships('user','copy')
-            ->withWhereConditions(
-                ['deleted_at', null],
-            )
-            ->paginate()
-            ->get()->toJson();
-    }
-
-    public function all(Request $request): JsonResponse
-    {
-        return Siftify::for($request)
-            ->filterOnModel(new User)
-            ->allowedFilters('id', 'username', 'roles.name')
-            ->relationships('roles')
-            ->withWhereConditions(
-                ['roles.name', 'utilisateur'],
-            )
-            ->paginate()
-            ->get()->toJson();
-    }
-
     public function index(Request $request): JsonResponse
     {
         $token = $request->bearerToken();
@@ -55,6 +28,8 @@ class UserController extends BaseController
 
         try {
             if (Auth::guard('sanctum')->check()) {
+                $this->verifyPolicies(User::class, 'view');
+
                 $user = Auth::user();
 
                 $roles = $user->roles;
@@ -73,14 +48,53 @@ class UserController extends BaseController
         }
     }
 
+    /**
+     * @throws AuthorizationException
+     */
+    public function loans(int $id, Request $request): JsonResponse
+    {
+        $this->verifyPolicies(User::class, 'viewAny');
+
+        $data = Siftify::for($request)
+            ->filterOnModel(new loan)
+            ->allowedFilters('user_id')
+            ->relationships('user', 'copy')
+            ->withWhereConditions(
+                ['deleted_at', null],
+            )
+            ->paginate()
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
+    }
+
+    public function all(Request $request): JsonResponse
+    {
+        $this->verifyPolicies(User::class, 'vieawAny');
+
+        $data = Siftify::for($request)
+            ->filterOnModel(new User)
+            ->allowedFilters('id', 'username', 'roles.name')
+            ->relationships('roles')
+            ->withWhereConditions(
+                ['roles.name', 'utilisateur'],
+            )
+            ->paginate()
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
+    }
+
     public function store(Request $request)
     {
+        $this->verifyPolicies(User::class, 'create');
+
         DB::beginTransaction();
         try {
             $userData = $request->only([
-                 'username', 'email', 'password', 'last_name', 'first_name',
-                 'phone', 'address', 'birth_date', 'status', 'profile_image', 'is_active'
-             ]);
+                'username', 'email', 'password', 'last_name', 'first_name',
+                'phone', 'address', 'birth_date', 'status', 'profile_image', 'is_active'
+            ]);
             if (isset($userData['password'])) {
                 $userData['password'] = Hash::make($userData['password']);
             }

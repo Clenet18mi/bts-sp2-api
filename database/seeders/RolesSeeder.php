@@ -60,25 +60,37 @@ class RolesSeeder extends SeederTemplate
     private function getPermissions(): array
     {
         return [
-            'rate-view-any',
-            'rate-read',
-            'rate-create',
-            'rate-update',
-            'rate-delete',
-            'rate-restore',
-            'rate-force-delete',
+            'review-view-any',
+            'review-read',
+            'review-create',
+            'review-update',
+            'review-delete',
+            'review-restore',
+            'review-force-delete',
 
-            'vinyls-view-any',
-            'vinyls-read',
-            'vinyls-create',
-            'vinyls-update',
-            'vinyls-delete',
-            'vinyls-restore',
-            'vinyls-force-delete',
+            'vinyl-view-any',
+            'vinyl-read',
+            'vinyl-create',
+            'vinyl-update',
+            'vinyl-delete',
+            'vinyl-restore',
+            'vinyl-force-delete',
+
+            'vinyl-copy-view-any',
+            'vinyl-copy-read',
+            'vinyl-copy-create',
+            'vinyl-copy-update',
+            'vinyl-copy-delete',
+            'vinyl-copy-restore',
+            'vinyl-copy-force-delete',
 
             'loan-view-any',
             'loan-read',
             'loan-create',
+            'loan-update',
+            'loan-delete',
+            'loan-restore',
+            'loan-force-delete',
 
             'genres-view-any',
             'genres-read',
@@ -88,6 +100,14 @@ class RolesSeeder extends SeederTemplate
             'playlist-create',
             'playlist-update',
             'playlist-delete',
+
+            'user-view-any',
+            'user-read',
+            'user-create',
+            'user-update',
+            'user-delete',
+            'user-restore',
+            'user-force-delete',
         ];
     }
 
@@ -100,31 +120,55 @@ class RolesSeeder extends SeederTemplate
     {
         return [
             'gestionnaire' => [
-                'vinyls-view-any',
-                'vinyls-read',
+                'vinyl-view-any',
+                'vinyl-read',
 
                 'loan-view-any',
-                'loan-read'
+                'loan-read',
+
+                'user-view-any',
+                'user-read',
+                'user-create',
+                'user-update',
+                'user-delete',
+                'user-restore',
+                'user-force-delete',
             ],
+
             'personnel' => [
-                'vinyls-view-any',
-                'vinyls-read',
-                'vinyls-create',
-                'vinyls-update',
-                'vinyls-delete',
+                'vinyl-view-any',
+                'vinyl-read',
+                'vinyl-create',
+                'vinyl-update',
+                'vinyl-delete',
+                'vinyl-restore',
+                'vinyl-force-delete',
+
+                'vinyl-copy-view-any',
+                'vinyl-copy-read',
+                'vinyl-copy-create',
+                'vinyl-copy-update',
+                'vinyl-copy-delete',
+                'vinyl-copy-restore',
+                'vinyl-copy-force-delete',
 
                 'genres-view-any',
-                'genres-read'
+                'genres-read',
+
+                'user-read'
             ],
+
             'utilisateur' => [
-                'vinyls-view-any',
-                'vinyls-read',
+                'vinyl-view-any',
+                'vinyl-read',
 
                 'genres-view-any',
                 'genres-read',
 
                 'playlist-view-any',
                 'playlist-read',
+
+                'user-read'
             ]
         ];
     }
