@@ -70,7 +70,7 @@ class UserController extends BaseController
 
     public function all(Request $request): JsonResponse
     {
-        $this->verifyPolicies(User::class, 'vieawAny');
+        $this->verifyPolicies(User::class, 'viewAny');
 
         $data = Siftify::for($request)
             ->filterOnModel(new User)
