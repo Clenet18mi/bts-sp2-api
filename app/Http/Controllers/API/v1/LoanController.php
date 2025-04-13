@@ -55,7 +55,7 @@ class LoanController extends BaseController
      */
     public function show($id, Request $request)
     {
-        $this->verifyPolicies(Loan::class, 'view');
+        $this->verifyPolicies(Loan::class, 'view', Loan::find($id));
 
         $data = Siftify::for($request)
             ->filterOnModel(new Loan)
@@ -77,8 +77,6 @@ class LoanController extends BaseController
      */
     public function return(Request $request)
     {
-        $this->verifyPolicies(Loan::class, 'update');
-
         // Validate the request
         $validator = Validator::make($request->all(), [
             'loan_id' => 'required|exists:loans,id',
@@ -95,6 +93,9 @@ class LoanController extends BaseController
         try {
             // Find the loan
             $loan = Loan::findOrFail($request->loan_id);
+
+            $this->verifyPolicies(Loan::class, 'update', $loan);
+
 
             // Check if already returned
             if ($loan->return_date !== null || $loan->status !== 'active') {

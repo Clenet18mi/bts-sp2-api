@@ -119,7 +119,16 @@ class RolesSeeder extends SeederTemplate
     private function getRoles(): array
     {
         return [
+            // TODO DO NOT LET EVERYONE WITH EVERY RIGHT !
             'gestionnaire' => [
+                'review-view-any',
+                'review-read',
+                'review-create',
+                'review-update',
+                'review-delete',
+                'review-restore',
+                'review-force-delete',
+
                 'vinyl-view-any',
                 'vinyl-read',
                 'vinyl-create',
@@ -138,6 +147,20 @@ class RolesSeeder extends SeederTemplate
 
                 'loan-view-any',
                 'loan-read',
+                'loan-create',
+                'loan-update',
+                'loan-delete',
+                'loan-restore',
+                'loan-force-delete',
+
+                'genres-view-any',
+                'genres-read',
+
+                'playlist-view-any',
+                'playlist-read',
+                'playlist-create',
+                'playlist-update',
+                'playlist-delete',
 
                 'user-view-any',
                 'user-read',
@@ -149,6 +172,14 @@ class RolesSeeder extends SeederTemplate
             ],
 
             'personnel' => [
+                'review-view-any',
+                'review-read',
+                'review-create',
+                'review-update',
+                'review-delete',
+                'review-restore',
+                'review-force-delete',
+
                 'vinyl-view-any',
                 'vinyl-read',
                 'vinyl-create',
@@ -165,23 +196,81 @@ class RolesSeeder extends SeederTemplate
                 'vinyl-copy-restore',
                 'vinyl-copy-force-delete',
 
-                'genres-view-any',
-                'genres-read',
-
-                'user-read'
-            ],
-
-            'utilisateur' => [
-                'vinyl-view-any',
-                'vinyl-read',
+                'loan-view-any',
+                'loan-read',
+                'loan-create',
+                'loan-update',
+                'loan-delete',
+                'loan-restore',
+                'loan-force-delete',
 
                 'genres-view-any',
                 'genres-read',
 
                 'playlist-view-any',
                 'playlist-read',
+                'playlist-create',
+                'playlist-update',
+                'playlist-delete',
 
-                'user-read'
+                'user-view-any',
+                'user-read',
+                'user-create',
+                'user-update',
+                'user-delete',
+                'user-restore',
+                'user-force-delete',
+            ],
+
+            'utilisateur' => [
+                'review-view-any',
+                'review-read',
+                'review-create',
+                'review-update',
+                'review-delete',
+                'review-restore',
+                'review-force-delete',
+
+                'vinyl-view-any',
+                'vinyl-read',
+                'vinyl-create',
+                'vinyl-update',
+                'vinyl-delete',
+                'vinyl-restore',
+                'vinyl-force-delete',
+
+                'vinyl-copy-view-any',
+                'vinyl-copy-read',
+                'vinyl-copy-create',
+                'vinyl-copy-update',
+                'vinyl-copy-delete',
+                'vinyl-copy-restore',
+                'vinyl-copy-force-delete',
+
+                'loan-view-any',
+                'loan-read',
+                'loan-create',
+                'loan-update',
+                'loan-delete',
+                'loan-restore',
+                'loan-force-delete',
+
+                'genres-view-any',
+                'genres-read',
+
+                'playlist-view-any',
+                'playlist-read',
+                'playlist-create',
+                'playlist-update',
+                'playlist-delete',
+
+                'user-view-any',
+                'user-read',
+                'user-create',
+                'user-update',
+                'user-delete',
+                'user-restore',
+                'user-force-delete',
             ]
         ];
     }
