@@ -95,7 +95,7 @@ class VinylController extends BaseController
      */
     public function edit(Vinyl $vinyl)
     {
-        $this->verifyPolicies(Vinyl::class, 'update');
+        $this->verifyPolicies(Vinyl::class, 'view');
 
         return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
     }
@@ -201,7 +201,7 @@ class VinylController extends BaseController
      */
     public function destroy(Vinyl $vinyl)
     {
-        $this->verifyPolicies(Vinyl::class, 'delete');
+        $this->verifyPolicies(Vinyl::class, 'delete', $vinyl);
 
         DB::beginTransaction();
         try {

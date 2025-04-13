@@ -53,8 +53,7 @@ class UserController extends BaseController
      */
     public function loans(int $id, Request $request): JsonResponse
     {
-        $this->IgnorePolicyVerified();
-        //$this->verifyPolicies(User::class, 'viewAny');
+        $this->verifyPolicies(User::class, 'viewAny');
 
         $data = Siftify::for($request)
             ->filterOnModel(new loan)
