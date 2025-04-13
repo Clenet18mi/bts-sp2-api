@@ -26,6 +26,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         // Vinyls
         Route::prefix('vinyls')->group(function () {
             Route::get('/', [VinylController::class, 'index'])->name('vinyls.index');
+            Route::get('/popular', [VinylController::class, 'popular'])->name('vinyls.popular');
             Route::get('/recommended', [VinylController::class, 'getRecommended']);
             Route::get('/{id}', [VinylController::class, 'show'])->name('vinyls.show');
             Route::get('/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');

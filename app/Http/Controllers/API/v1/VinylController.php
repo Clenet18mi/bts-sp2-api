@@ -228,5 +228,23 @@ class VinylController extends BaseController
             ->paginate()
             ->get()->toArray();
 
-        return $this->sendSiftifyData($data);    }
+        return $this->sendSiftifyData($data);
+    }
+
+    public function popular(Request $request)
+    {
+        $this->verifyPolicies(Vinyl::class, 'viewAny');
+
+        $data = Siftify::for($request)
+            ->filterOnModel(new Vinyl)
+            ->relationships('artists','genres','categories','publishers')
+            ->orderBy('avg_rating', 'desc')
+            ->withWhereConditions(
+                ['deleted_at', null],
+            )
+            ->limit(10)
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
+    }
 }

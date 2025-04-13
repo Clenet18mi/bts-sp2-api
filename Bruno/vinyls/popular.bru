@@ -5,14 +5,9 @@ meta {
 }
 
 get {
-  url: {{url}}/vinyls?sort=avg_rating&order=desc
+  url: {{url}}/vinyls/popular
   body: none
   auth: bearer
-}
-
-params:query {
-  sort: avg_rating
-  order: desc
 }
 
 auth:bearer {
