@@ -90,6 +90,15 @@ class VinylController extends BaseController
         }
     }
 
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Vinyl $vinyl)
+    {
+        $this->verifyPolicies(Vinyl::class, 'update');
+
+        return $this->sendResponse($vinyl->load(['genres', 'artists', 'categories', 'publishers', 'tags']), 'Vinyl retrieved successfully.');
+    }
 
     /**
      * @param $id

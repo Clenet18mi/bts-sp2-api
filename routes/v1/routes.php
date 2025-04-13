@@ -28,6 +28,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
             Route::get('/', [VinylController::class, 'index'])->name('vinyls.index');
             Route::get('/recommended', [VinylController::class, 'getRecommended']);
             Route::get('/{id}', [VinylController::class, 'show'])->name('vinyls.show');
+            Route::get('/{vinyl}/edit', [VinylController::class, 'edit'])->name('vinyls.edit');
             Route::put('/{vinyl}', [VinylController::class, 'update'])->name('vinyls.update');
             Route::post('/store', [VinylController::class, 'store'])->name('vinyls.store');
             Route::patch('/{vinyl}', [VinylController::class, 'update'])->name('vinyls.patch');
