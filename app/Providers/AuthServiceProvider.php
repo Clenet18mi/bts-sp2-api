@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Models\Rate;
 use App\Models\Review;
 use App\Models\User;
 use App\Models\Vinyl;
@@ -10,7 +9,6 @@ use App\Models\Loan;
 use App\Models\Genre;
 use App\Models\Playlist;
 use App\Models\VinylCopy;
-use App\Policies\RatePolicy;
 use App\Policies\ReviewPolicy;
 use App\Policies\UserPolicy;
 use App\Policies\VinylCopyPolicy;
