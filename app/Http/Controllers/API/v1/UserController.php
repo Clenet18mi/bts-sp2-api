@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API\v1;
 
 use App\Models\Loan;
-use App\Models\user;
+use App\Models\User;
 use App\Models\Vinyl;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
@@ -70,8 +70,7 @@ class UserController extends BaseController
 
     public function all(Request $request): JsonResponse
     {
-        $this->IgnorePolicyVerified();
-        //$this->verifyPolicies(User::class, 'vieawAny');
+        $this->verifyPolicies(User::class, 'viewAny');
 
         $data = Siftify::for($request)
             ->filterOnModel(new User)
@@ -88,8 +87,7 @@ class UserController extends BaseController
 
     public function store(Request $request)
     {
-        $this->IgnorePolicyVerified();
-//        $this->verifyPolicies(User::class, 'create');
+        $this->verifyPolicies(User::class, 'create');
 
         DB::beginTransaction();
         try {
