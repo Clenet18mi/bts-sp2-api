@@ -74,7 +74,7 @@ class UserController extends BaseController
 
         $data = Siftify::for($request)
             ->filterOnModel(new User)
-            ->allowedFilters('id', 'username', 'roles.name')
+            ->allowedFilters('id', 'username', 'roles.name', 'email')
             ->relationships('roles')
             ->withWhereConditions(
                 ['roles.name', 'utilisateur'],
