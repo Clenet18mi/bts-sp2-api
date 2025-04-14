@@ -18,7 +18,6 @@ class VinylCopyPolicy
      */
     public function viewAny(User $user)
     {
-        dd($user->can('vinyl-copy-view-any'));
         return $user->can('vinyl-copy-view-any');
     }
 
