@@ -92,8 +92,8 @@ class RolesSeeder extends SeederTemplate
             'loan-restore',
             'loan-force-delete',
 
-            'genres-view-any',
-            'genres-read',
+            'genre-view-any',
+            'genre-read',
 
             'playlist-view-any',
             'playlist-read',
@@ -153,8 +153,8 @@ class RolesSeeder extends SeederTemplate
                 'loan-restore',
                 'loan-force-delete',
 
-                'genres-view-any',
-                'genres-read',
+                'genre-view-any',
+                'genre-read',
 
                 'playlist-view-any',
                 'playlist-read',
@@ -204,8 +204,8 @@ class RolesSeeder extends SeederTemplate
                 'loan-restore',
                 'loan-force-delete',
 
-                'genres-view-any',
-                'genres-read',
+                'genre-view-any',
+                'genre-read',
 
                 'playlist-view-any',
                 'playlist-read',
@@ -255,8 +255,8 @@ class RolesSeeder extends SeederTemplate
                 'loan-restore',
                 'loan-force-delete',
 
-                'genres-view-any',
-                'genres-read',
+                'genre-view-any',
+                'genre-read',
 
                 'playlist-view-any',
                 'playlist-read',

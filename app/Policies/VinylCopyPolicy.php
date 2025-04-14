@@ -18,7 +18,8 @@ class VinylCopyPolicy
      */
     public function viewAny(User $user)
     {
-        return $user->can('vinyls-copy-view-any');
+        dd($user->can('vinyl-copy-view-any'));
+        return $user->can('vinyl-copy-view-any');
     }
 
     /**
@@ -30,7 +31,7 @@ class VinylCopyPolicy
      */
     public function view(User $user, VinylCopy $vinylCopy)
     {
-        return $user->can('vinyls-copy-read');
+        return $user->can('vinyl-copy-read');
     }
 
     /**
@@ -41,7 +42,7 @@ class VinylCopyPolicy
      */
     public function create(User $user)
     {
-        return $user->can('vinyls-copy-create');
+        return $user->can('vinyl-copy-create');
     }
 
     /**
@@ -53,7 +54,7 @@ class VinylCopyPolicy
      */
     public function update(User $user, VinylCopy $vinylCopy)
     {
-        return $user->can('vinyls-copy-update');
+        return $user->can('vinyl-copy-update');
     }
 
     /**
@@ -65,7 +66,7 @@ class VinylCopyPolicy
      */
     public function delete(User $user, VinylCopy $vinylCopy)
     {
-        return $user->can('vinyls-copy-delete');
+        return $user->can('vinyl-copy-delete');
     }
 
     /**
@@ -77,7 +78,7 @@ class VinylCopyPolicy
      */
     public function restore(User $user, VinylCopy $vinylCopy)
     {
-        return $user->can('vinyls-copy-restore');
+        return $user->can('vinyl-copy-restore');
     }
 
     /**
@@ -89,6 +90,6 @@ class VinylCopyPolicy
      */
     public function forceDelete(User $user, VinylCopy $vinylCopy)
     {
-        return $user->can('vinyls-copy-force-delete');
+        return $user->can('vinyl-copy-force-delete');
     }
 }

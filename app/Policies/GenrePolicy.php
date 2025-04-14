@@ -18,7 +18,7 @@ class GenrePolicy
      */
     public function viewAny(User $user)
     {
-        return $user->can('genres-view-any');
+        return $user->can('genre-view-any');
     }
 
     /**
@@ -30,6 +30,6 @@ class GenrePolicy
      */
     public function view(User $user, Genre $genre)
     {
-        return $user->can('genres-read');
+        return $user->can('genre-read');
     }
 }
