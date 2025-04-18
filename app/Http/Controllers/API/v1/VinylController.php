@@ -22,7 +22,7 @@ class VinylController extends BaseController
 
         $data = Siftify::for($request)
             ->filterOnModel(new Vinyl)
-            ->allowedFilters('release_date','avg_rating')
+            ->allowedFilters('release_date','avg_rating', 'title')
             ->relationships('artists','genres','categories','publishers')
             ->withWhereConditions(
                 ['deleted_at', null],

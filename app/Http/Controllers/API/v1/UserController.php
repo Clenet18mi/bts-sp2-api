@@ -85,6 +85,24 @@ class UserController extends BaseController
         return $this->sendSiftifyData($data);
     }
 
+    public function allActive(Request $request): JsonResponse
+    {
+        $this->verifyPolicies(User::class, 'viewAny');
+
+        $data = Siftify::for($request)
+            ->filterOnModel(new User)
+            ->allowedFilters('id', 'username', 'roles.name', 'email', 'last_name', 'first_name')
+            ->relationships('roles')
+            ->withWhereConditions(
+                ['roles.name', 'utilisateur'],
+                ['is_active', 1]
+            )
+            ->paginate()
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
+    }
+
     public function store(Request $request)
     {
         $this->verifyPolicies(User::class, 'create');

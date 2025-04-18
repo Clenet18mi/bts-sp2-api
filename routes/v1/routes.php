@@ -65,6 +65,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::prefix('users')->group(function () {
             Route::get('/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
             Route::get('/all', [App\Http\Controllers\API\v1\UserController::class, 'all']);
+            Route::get('/all/active', [App\Http\Controllers\API\v1\UserController::class, 'allActive']);
             Route::post('/store', [UserController::class, 'store']);
         });
     });

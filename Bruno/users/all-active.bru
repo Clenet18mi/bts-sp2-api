@@ -1,0 +1,15 @@
+meta {
+  name: all-active
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{url}}/users/all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
