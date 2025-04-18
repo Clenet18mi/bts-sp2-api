@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\API\v1;
 
 use App\Models\Loan;
+use App\Models\Reservation;
 use App\Models\User;
 use App\Models\Vinyl;
+use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -51,16 +53,19 @@ class UserController extends BaseController
     /**
      * @throws AuthorizationException
      */
-    public function loans(int $id, Request $request): JsonResponse
+    public function reservations(Request $request): JsonResponse
     {
         $this->verifyPolicies(User::class, 'viewAny');
-
+        $id = Auth::user()->id;
         $data = Siftify::for($request)
-            ->filterOnModel(new loan)
-            ->allowedFilters('user_id')
-            ->relationships('user', 'copy')
+            ->filterOnModel(new Reservation())
+            ->allowedFilters()
+            ->relationships('user', 'vinyl')
             ->withWhereConditions(
                 ['deleted_at', null],
+                ['user_id', $id],
+                ['reservation_date','>',Carbon::now()->format("Y-m-d H:i:s")],
+                ['status', 'pending']
             )
             ->paginate()
             ->get()->toArray();
@@ -128,5 +133,41 @@ class UserController extends BaseController
             DB::rollBack();
             return $this->sendError('An error occurred while creating the user.', $e->getMessage(), 500);
         }
+    }
+    public function loansCurrent(Request $request): JsonResponse
+    {
+        $this->verifyPolicies(User::class, 'viewAny');
+        $id = Auth::user()->id;
+        $data = Siftify::for($request)
+            ->filterOnModel(new loan)
+            ->allowedFilters('user_id')
+            ->relationships('user', 'copy')
+            ->withWhereConditions(
+                ['deleted_at', null],
+                ['user_id', $id],
+                ['status','active']
+            )
+            ->paginate()
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
+    }
+    public function loansHistory(Request $request): JsonResponse
+    {
+        $this->verifyPolicies(User::class, 'viewAny');
+        $id = Auth::user()->id;
+        $data = Siftify::for($request)
+            ->filterOnModel(new loan)
+            ->allowedFilters('user_id')
+            ->relationships('user', 'copy')
+            ->withWhereConditions(
+                ['deleted_at', null],
+                ['user_id', $id],
+                ['status','returned']
+            )
+            ->paginate()
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
     }
 }

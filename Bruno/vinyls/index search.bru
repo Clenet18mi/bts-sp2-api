@@ -1,0 +1,19 @@
+meta {
+  name: index search
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{url}}/vinyls?title:like=ABCD
+  body: none
+  auth: bearer
+}
+
+params:query {
+  title:like: ABCD
+}
+
+auth:bearer {
+  token: {{token}}
+}

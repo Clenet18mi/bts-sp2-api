@@ -23,11 +23,12 @@ class ReservationsSeeder extends SeederTemplate
         $batchSize = 500;
 
         for ($i = 0; $i < $this->totalItems; $i++) {
+            $reservationsDate = Carbon::now()->addDays(rand(0, 365));
             $reservations[] = [
                 'user_id' => $userIds[array_rand($userIds)],
                 'vinyl_id' => $vinylIds[array_rand($vinylIds)],
-                'reservation_date' => Carbon::now(),
-                'expiration_date' => Carbon::now()->addDays(rand(5, 10)),
+                'reservation_date' => $reservationsDate,
+                'expiration_date' => $reservationsDate->addDays(rand(5, 10)),
                 'priority' => $i === 0 ? 1 : 2,
                 'status' => $i === 0 ? 'pending' : 'active',
                 'notes' => $i === 0 ? 'First reservation request' : 'High priority reservation',

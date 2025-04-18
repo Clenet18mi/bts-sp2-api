@@ -28,7 +28,7 @@ class PlaylistPolicy
      * @param  \App\Models\Playlist  $playlist
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, Playlist $playlist)
+    public function view(User $user,)
     {
         return $user->can('playlist-read');
     }

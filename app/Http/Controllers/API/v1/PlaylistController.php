@@ -25,4 +25,22 @@ class PlaylistController extends BaseController
 
         return $this->sendSiftifyData($data);
     }
+
+    public function show(Request $request)
+    {
+        $this->verifyPolicies(Playlist::class, 'view');
+        $id = Auth::user()->id;
+
+        $data = Siftify::for($request)
+            ->filterOnModel(new Playlist)
+            ->allowedFilters()
+            ->relationships('vinyls','vinyls.artists','vinyls.genres','vinyls.categories','vinyls.publishers')
+            ->withWhereConditions(
+                ['user_id', $id]
+            )
+            ->paginate()
+            ->get()->toArray();
+
+        return $this->sendSiftifyData($data);
+    }
 }

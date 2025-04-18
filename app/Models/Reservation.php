@@ -3,10 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Reservation extends Model
 {
-    public function vinyls(){
-        return $this->belongsTo(Vinyl::class,'vinyl_id');
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
+
+    public function vinyl(): BelongsTo
+    {
+        return $this->belongsTo(Vinyl::class, 'vinyl_id', 'id');
+    }
+
 }

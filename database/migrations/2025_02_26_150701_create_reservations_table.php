@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('priority')->default(0);
             $table->string('status')->default('pending');
             $table->text('notes')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

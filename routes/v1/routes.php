@@ -63,11 +63,17 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         // Users
         Route::get('user', [App\Http\Controllers\API\v1\UserController::class, 'index']);
         Route::prefix('users')->group(function () {
-            Route::get('/{id}/loans',[UserController::class , 'loans'])->name('user.loans');
+            Route::get('/reservations',[UserController::class , 'reservations'])->name('user.reservations');
+            Route::get('/loans/history',[UserController::class , 'loansHistory'])->name('user.loansHistory');
+            Route::get('/loans/current',[UserController::class , 'loansCurrent'])->name('user.loansCurrent');
             Route::get('/all', [App\Http\Controllers\API\v1\UserController::class, 'all']);
             Route::get('/all/active', [App\Http\Controllers\API\v1\UserController::class, 'allActive']);
             Route::post('/store', [UserController::class, 'store']);
+            Route::get('/wishlist', [PlaylistController::class, 'show'])->name('playlists.show');
+
         });
+        Route::get('profile', [App\Http\Controllers\API\v1\UserController::class, 'profile']);
+
     });
 });
 

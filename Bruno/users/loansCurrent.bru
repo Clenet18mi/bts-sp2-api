@@ -1,0 +1,15 @@
+meta {
+  name: loansCurrent
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{url}}/users/loans/history
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
