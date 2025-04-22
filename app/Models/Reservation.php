@@ -7,6 +7,16 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Reservation extends Model
 {
+    protected $fillable =[
+        'deleted_at',
+        'vinyl_id',
+        'user_id',
+        'expiration_date',
+        'status',
+        'reservation_date',
+        'priority',
+        'notes'
+    ];
 
     public function user(): BelongsTo
     {

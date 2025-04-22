@@ -60,11 +60,10 @@ class UserController extends BaseController
         $data = Siftify::for($request)
             ->filterOnModel(new Reservation())
             ->allowedFilters()
-            ->relationships('user', 'vinyl')
+            ->relationships('user', 'vinyl','vinyl.artists')
             ->withWhereConditions(
                 ['deleted_at', null],
                 ['user_id', $id],
-                ['reservation_date','>',Carbon::now()->format("Y-m-d H:i:s")],
                 ['status', 'pending']
             )
             ->paginate()
@@ -141,7 +140,7 @@ class UserController extends BaseController
         $data = Siftify::for($request)
             ->filterOnModel(new loan)
             ->allowedFilters('user_id')
-            ->relationships('user', 'copy')
+            ->relationships('user', 'copy','copy.vinyl','copy.vinyl.artists')
             ->withWhereConditions(
                 ['deleted_at', null],
                 ['user_id', $id],

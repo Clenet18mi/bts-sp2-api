@@ -108,6 +108,14 @@ class RolesSeeder extends SeederTemplate
             'user-delete',
             'user-restore',
             'user-force-delete',
+
+            'reservation-view-any',
+            'reservation-read',
+            'reservation-create',
+            'reservation-update',
+            'reservation-delete',
+            'reservation-restore',
+            'reservation-force-delete',
         ];
     }
 
@@ -271,6 +279,10 @@ class RolesSeeder extends SeederTemplate
                 'user-delete',
                 'user-restore',
                 'user-force-delete',
+
+                'reservation-read',
+                'reservation-create',
+                'reservation-delete',
             ]
         ];
     }

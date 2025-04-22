@@ -2,12 +2,12 @@
 
 use App\Http\Controllers\API\v1\AuthController;
 use App\Http\Controllers\API\v1\GenreController;
-use App\Http\Controllers\API\v1\PlaylistController;
-use App\Http\Controllers\API\v1\URLDecodeController;
-use App\Http\Controllers\API\v1\VinylController;
-use App\Http\Controllers\API\v1\UserController;
 use App\Http\Controllers\API\v1\LoanController;
-
+use App\Http\Controllers\API\v1\PlaylistController;
+use App\Http\Controllers\API\v1\ReservationController;
+use App\Http\Controllers\API\v1\URLDecodeController;
+use App\Http\Controllers\API\v1\UserController;
+use App\Http\Controllers\API\v1\VinylController;
 use App\Http\Controllers\API\v1\VinylCopyController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -70,10 +70,14 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
             Route::get('/all/active', [App\Http\Controllers\API\v1\UserController::class, 'allActive']);
             Route::post('/store', [UserController::class, 'store']);
             Route::get('/wishlist', [PlaylistController::class, 'show'])->name('playlists.show');
+            Route::post('/wishlist/{id}', [PlaylistController::class, 'manageWishlist'])->name('playlists.manageWishlist');
 
         });
         Route::get('profile', [App\Http\Controllers\API\v1\UserController::class, 'profile']);
-
+        Route::prefix('reservations')->group(function () {
+            Route::delete('/{id}', [ReservationController::class, 'destroy'])->name('reservations.destroy');
+            Route::post('/{id}', [ReservationController::class, 'store'])->name('reservations.store');
+        });
     });
 });
 

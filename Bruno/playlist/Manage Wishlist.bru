@@ -1,0 +1,21 @@
+meta {
+  name: Manage Wishlist
+  type: http
+  seq: 3
+}
+
+post {
+  url: bool isInWishlist(int vinylId) {
+  return _wishlist.any((vinyl) => vinyl.id == vinylId);
+}bool isInWishlist(int vinylId) {
+  return _wishlist.any((vinyl) => vinyl.id == vinylId);
+}bool isInWishlist(int vinylId) {
+  return _wishlist.any((vinyl) => vinyl.id == vinylId);
+}{{url}}/users/wishlist/5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
