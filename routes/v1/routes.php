@@ -77,6 +77,7 @@ Route::prefix('v1')->namespace('App\Http\Controllers\API\v1')->group(function ()
         Route::prefix('reservations')->group(function () {
             Route::delete('/{id}', [ReservationController::class, 'destroy'])->name('reservations.destroy');
             Route::post('/{id}', [ReservationController::class, 'store'])->name('reservations.store');
+            Route::put('/{id}', [ReservationController::class, 'update'])->name('reservations.update');
         });
     });
 });

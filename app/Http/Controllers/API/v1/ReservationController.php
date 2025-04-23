@@ -64,4 +64,36 @@ class ReservationController extends BaseController
             return $this->sendError('An error occurred while creating the reservation.', $e->getMessage(), 500);
         }
     }
+    public function update(Request $request,int $id)
+    {
+        $this->verifyPolicies(Reservation::class, 'update');
+//        return $this->sendResponse(['notes' => $request->get('notes')]);
+//        return $this->sendResponse(dd($request));
+
+        DB::beginTransaction();
+        try {
+
+
+            $reservation = Reservation::find($id);
+
+            $reservation->update(['notes' => $request->get('notes')]);
+
+            DB::commit();
+
+            $data = Siftify::for($request)
+                ->filterOnModel(new Reservation())
+                ->allowedFilters()
+                ->relationships('user', 'vinyl','vinyl.artists')
+                ->withWhereConditions(
+                    ['id', $id],
+                )
+                ->paginate()
+                ->get()->toArray();
+
+            return $this->sendSiftifyData($data);
+        }catch (\Exception $e) {
+            DB::rollBack();
+            return $this->sendError('An error occurred while update the reservation.', $e->getMessage(), 500);
+        }
+    }
 }

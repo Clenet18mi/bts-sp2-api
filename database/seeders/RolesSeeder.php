@@ -283,6 +283,7 @@ class RolesSeeder extends SeederTemplate
                 'reservation-read',
                 'reservation-create',
                 'reservation-delete',
+                'reservation-update',
             ]
         ];
     }

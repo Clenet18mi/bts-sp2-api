@@ -1,0 +1,23 @@
+meta {
+  name: update
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{url}}/reservations/651
+  body: formUrlEncoded
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:form-urlencoded {
+  notes: azebced
+}
+
+body:multipart-form {
+  notes: ABCDEFGHIJKLMNOP
+}
